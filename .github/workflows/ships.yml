@@ -43,9 +43,12 @@ jobs:
     timeout-minutes: 90
     defaults:
       run:
+        # A login shell, for the conda environment. Steps that do not need it use plain bash: in this login shell an
+        # `exit 0` returned 1 (run 48268044136, the commit step after a successful push; ledger L52).
         shell: bash -el {0}
     steps:
       - name: Disk before
+        shell: bash
         run: df -h / /tmp; date -u +%FT%TZ
       - uses: actions/checkout@v7.0.1
         with:
@@ -73,10 +76,12 @@ jobs:
           python tools/run.py "${ARGS[@]}" 2>&1 | tee /tmp/run.log
       - name: Disk after
         if: ${{ !cancelled() }}
+        shell: bash
         run: df -h / /tmp; du -sh /tmp/run || true; date -u +%FT%TZ
       - name: Check that no record holds the S3 keys
         id: keys
         if: ${{ !cancelled() }}
+        shell: bash
         env:
           CDSE_S3_ACCESS_KEY: ${{ secrets.CDSE_S3_ACCESS_KEY }}
           CDSE_S3_SECRET_KEY: ${{ secrets.CDSE_S3_SECRET_KEY }}
@@ -108,6 +113,7 @@ jobs:
         # Also after a failed run: the history only ever gains scenes that were processed in full, so the scenes done
         # before a failure are kept and the next run starts from the one that failed.
         if: ${{ !cancelled() && steps.keys.outcome == 'success' }}
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.run_id }}

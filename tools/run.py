@@ -268,8 +268,8 @@ def main() -> None:
             counts, need, w = history.flag(pts, history.read_scenes(hist_dir), history.read_points(hist_dir), info)
             n_rec = history.write_flag(str(gpkg), counts, need)
             entry["recurring"] = {"points": n_rec, "scenes_needed": need, "window": w}
-            print(f"--- D7 flag: {n_rec} of {len(pts)} points recurring (a place needs {need} of {len(w) + 1} "
-                  f"{info['orbit_state']} scenes)", flush=True)
+            print(f"--- D7 flag: {n_rec} of {len(pts)} points recurring (window: {len(w)} earlier {info['orbit_state']} "
+                  f"scene(s) and this one; a place needs {need})", flush=True)
         if a.add_to_history:
             history.add(hist_dir, info, pts)
             entry["added_to_history"] = True
