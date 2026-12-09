@@ -60,7 +60,7 @@ jobs:
             -c conda-forge python=3.14 gdal=3.12.3 numpy=2.5.4 scipy=1.18.1
           cache-environment: false
       - name: Versions
-        run: python -c "import numpy, scipy; from osgeo import gdal; print('numpy', numpy.__version__, 'scipy', scipy.__version__, 'gdal', gdal.__version__)"
+        run: python -c "import numpy, scipy; from osgeo import gdal; print('numpy', numpy.__version__, 'scipy', scipy.__version__, 'gdal', gdal.__version__, 'WEBP driver', gdal.GetDriverByName('WEBP') is not None)"
       - name: Run steps 1 to 9
         env:
           CDSE_S3_ACCESS_KEY: ${{ secrets.CDSE_S3_ACCESS_KEY }}
@@ -87,7 +87,8 @@ jobs:
           CDSE_S3_SECRET_KEY: ${{ secrets.CDSE_S3_SECRET_KEY }}
         run: |
           # Everything that is uploaded or committed is searched for the two keys. They are compared, never printed.
-          files=(inputs/history/scenes.csv inputs/history/points.csv)
+          files=()
+          while IFS= read -r f; do files+=("$f"); done < <(find inputs/history -type f)
           [ -f /tmp/run.log ] && files+=(/tmp/run.log)
           if [ -d /tmp/run ]; then
             while IFS= read -r f; do files+=("$f"); done < <(find /tmp/run \( -name 'run*.json' -o -name targets.gpkg \))

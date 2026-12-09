@@ -23,7 +23,8 @@ run stops if `tools/check_frozen.py` does not say so):
   9    points, azimuth ghosts dropped. Step 9 reads the scene's annotation over S3 too; tools/ambiguity.py does not give
        GDAL the S3 keys itself, so they are passed, with the endpoint, in the environment of that step only (ledger L43)
 then the recurring-place flag of PLAN D7 (rule for M4, tools/history.py), and with --add-to-history the scene and its
-points are appended to the history, so the next scene of the same run already counts it.
+points are appended to the history, so the next scene of the same run already counts it, with an 80 m radar image of
+the box for the map (decision D8; if the image fails, the run goes on without it).
 
 --reuse skips a step whose output is in the scene's folder, but only if that folder's record names the same scene and
 shows the step ended with exit code 0. A step that fails has its output deleted, so a half-written file is never reused.
@@ -188,7 +189,7 @@ def main() -> None:
     ap.add_argument("--id", help="process this scene only")
     ap.add_argument("--days", type=int, default=40, help="how far back to search, days")
     ap.add_argument("--max-scenes", type=int, default=3, help="at most this many new scenes in one run")
-    ap.add_argument("--history", default=str(history.HISTORY), help="folder of scenes.csv and points.csv")
+    ap.add_argument("--history", default=str(history.HISTORY), help="folder of scenes.csv, points.csv, images.csv and images/")
     ap.add_argument("--add-to-history", action="store_true")
     ap.add_argument("--reuse", action="store_true", help="skip steps whose output is in the scene folder (see above)")
     ap.add_argument("--dry-run", action="store_true", help="stop after step 1 and list the scenes to process")
@@ -274,6 +275,14 @@ def main() -> None:
             history.add(hist_dir, info, pts)
             entry["added_to_history"] = True
             print(f"--- history: added {info['scene']} with {len(pts)} points", flush=True)
+            # The radar image for the map (D8). It is extra: if it fails, the run goes on and the scene has no image.
+            try:
+                r = history.add_image(hist_dir, info["scene"], str(sc.folder / "utm_sigma0_VV.tif"))
+                entry["image"] = {"bytes": r["bytes"], "res_m": r["res_m"]}
+                print(f"--- history: image {r['bytes'] / 1024:.0f} KB at {r['res_m']:.0f} m", flush=True)
+            except Exception as e:  # noqa: BLE001
+                entry["image"] = f"not made: {e}"
+                print(f"    WARNING: no image for {info['scene']}: {e}", flush=True)
         sc.rec.update(points=len(pts), finished=now(), work_mb_peak=max(st.get("work_mb", 0) for st in sc.rec["steps"]))
         sc.save()
         run.save()

@@ -2,6 +2,7 @@
 
 Usage:
   python tools/history.py show [--history inputs/history]
+  python tools/history.py image SCENE utm_sigma0_VV.tif [--history inputs/history]
 
 The history is a folder of two CSV files, committed to the repository (decision D5, ledger L50):
 
@@ -10,7 +11,13 @@ The history is a folder of two CSV files, committed to the repository (decision 
   points.csv  one row per point of step 9: scene id, x and y on the UTM grid of the box (EPSG:32647), lon and lat,
               max_z, and the peaks in VV and VH
 
-Rows are only ever appended, so each commit adds lines and changes none. A scene already in scenes.csv is refused.
+  images.csv  one row per radar image kept (decision D8, ledger L55): scene id, pixel size, the dB range of the grey
+              levels, the image's extent in lon/lat (west, south, east, north), its size in bytes, time added (UTC)
+  images/     the images: sigma0 VV of step 5 averaged to 80 m on Web Mercator (EPSG:3857), in dB, stretched from -25 to
+              -5 dB to grey levels 1 to 255 (no data transparent), WebP quality 75, about 100 to 200 KB each
+
+Rows are only ever appended, so each commit adds lines and changes none. A scene already in scenes.csv is refused, and
+so is a second image of a scene. SCENE of `image` is a scene id of the history or its date (YYYYMMDD).
 
 The flag (PLAN D7, "Rule for M4"): for a new scene, W is the newest 10 processed scenes of the history with the same pass
 direction, acquired before it (scenes without points included). A point of the new scene is `recurring` when, among the
@@ -25,14 +32,19 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
-from osgeo import ogr
+from osgeo import gdal, ogr, osr
 
+gdal.UseExceptions()
 ogr.UseExceptions()
 
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY = ROOT / "inputs" / "history"
 SCENE_FIELDS = ["scene", "datetime", "orbit_state", "relative_orbit", "status", "points", "added"]
 POINT_FIELDS = ["scene", "x", "y", "lon", "lat", "max_z", "peak_vv_db", "peak_vh_db"]
+IMAGE_FIELDS = ["scene", "res_m", "db_low", "db_high", "west", "south", "east", "north", "bytes", "added"]
+IMAGE_RES = 80.0
+IMAGE_DB = (-25.0, -5.0)
+IMAGE_QUALITY = 75
 RADIUS = 150.0
 MIN_SCENES = 3
 WINDOW = 10
@@ -104,6 +116,67 @@ def add(folder: Path, info: dict, points: list[dict], status: str = "processed")
     return len(points)
 
 
+def read_images(folder: Path = HISTORY) -> list[dict]:
+    return _read(Path(folder) / "images.csv")
+
+
+def make_image(src: str, out: Path, res: float = IMAGE_RES, db: tuple = IMAGE_DB, quality: int = IMAGE_QUALITY) -> list:
+    """Write the WebP image of a georeferenced sigma0 raster and return its extent (west, south, east, north) in lon/lat.
+    It is made on Web Mercator, the grid a web map draws on, so the extent places it exactly."""
+    ds = gdal.Warp("", src, format="MEM", dstSRS="EPSG:3857", xRes=res, yRes=res, resampleAlg="average",
+                   srcNodata=np.nan, dstNodata=np.nan)
+    a = ds.GetRasterBand(1).ReadAsArray()
+    ok = np.isfinite(a) & (a > 0)
+    lo, hi = db
+    grey = np.zeros(a.shape, "uint8")
+    grey[ok] = np.clip(1 + (10 * np.log10(a[ok]) - lo) / (hi - lo) * 254, 1, 255).astype("uint8")
+    rgba = gdal.GetDriverByName("MEM").Create("", a.shape[1], a.shape[0], 4, gdal.GDT_Byte)  # WebP needs RGBA
+    for i in (1, 2, 3):
+        rgba.GetRasterBand(i).WriteArray(grey)
+    rgba.GetRasterBand(4).WriteArray(np.where(ok, 255, 0).astype("uint8"))
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.stem + ".part.webp")
+    gdal.GetDriverByName("WEBP").CreateCopy(str(tmp), rgba, options=[f"QUALITY={quality}"])
+    for aux in out.parent.glob(tmp.name + ".aux.xml"):
+        aux.unlink()
+    tmp.replace(out)
+    x0, dx, _, y0, _, dy = ds.GetGeoTransform()
+    merc, ll = osr.SpatialReference(), osr.SpatialReference()
+    merc.ImportFromEPSG(3857)
+    ll.ImportFromEPSG(4326)
+    ll.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
+    t = osr.CoordinateTransformation(merc, ll)
+    w, n = t.TransformPoint(x0, y0)[:2]
+    e, s = t.TransformPoint(x0 + dx * a.shape[1], y0 + dy * a.shape[0])[:2]
+    return [round(v, 6) for v in (w, s, e, n)]
+
+
+def add_image(folder: Path, scene: str, src: str) -> dict:
+    """Make the image of a scene of the history and append it to images.csv. Raises ValueError if the scene is not in
+    the history or already has an image."""
+    folder = Path(folder)
+    if scene not in {r["scene"] for r in read_scenes(folder)}:
+        raise ValueError(f"{scene} is not in {folder / 'scenes.csv'}")
+    if scene in {r["scene"] for r in read_images(folder)}:
+        raise ValueError(f"{scene} already has an image in {folder / 'images.csv'}")
+    out = folder / "images" / f"{scene}.webp"
+    w, s, e, n = make_image(src, out)
+    row = {"scene": scene, "res_m": IMAGE_RES, "db_low": IMAGE_DB[0], "db_high": IMAGE_DB[1], "west": w, "south": s,
+           "east": e, "north": n, "bytes": out.stat().st_size,
+           "added": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    _append(folder / "images.csv", IMAGE_FIELDS, [row])
+    return row
+
+
+def find_scene(key: str, scenes: list[dict]) -> str:
+    """A scene id of the history from its id or its date (YYYYMMDD)."""
+    hits = [s["scene"] for s in scenes if s["scene"] == key or f"_{key}T" in s["scene"]]
+    if len(hits) != 1:
+        raise SystemExit(f"{key}: {len(hits)} scenes of the history match")
+    return hits[0]
+
+
 def window(scenes: list[dict], info: dict) -> list[dict]:
     """W of the rule: the newest WINDOW processed scenes with the new scene's pass direction, acquired before it."""
     t = when(info["datetime"])
@@ -153,13 +226,25 @@ def write_flag(targets: str, counts: list[int], need: int) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("action", choices=["show"])
+    ap.add_argument("action", choices=["show", "image"])
+    ap.add_argument("scene", nargs="?", help="image: scene id or date (YYYYMMDD)")
+    ap.add_argument("src", nargs="?", help="image: the georeferenced sigma0 VV of step 5 (utm_sigma0_VV.tif)")
     ap.add_argument("--history", default=str(HISTORY))
     a = ap.parse_args()
     rows = read_scenes(Path(a.history))
+    if a.action == "image":
+        if not (a.scene and a.src):
+            ap.error("image needs SCENE and SRC")
+        try:
+            r = add_image(Path(a.history), find_scene(a.scene, rows), a.src)
+        except ValueError as e:
+            raise SystemExit(str(e))
+        print(f"image {r['scene']}: {r['bytes'] / 1024:.0f} KB, extent {r['west']} {r['south']} {r['east']} {r['north']}")
+        return
+    imgs = {r["scene"] for r in read_images(Path(a.history))}
     for r in rows:
         print(f"  {r['scene']}  {r['orbit_state']:<10} orbit {r['relative_orbit']:>3}  {r['status']:<10} "
-              f"{r['points']:>4} points")
+              f"{r['points']:>4} points{'  image' if r['scene'] in imgs else ''}")
     print(f"{len(rows)} scenes, {sum(r['points'] for r in rows)} points")
 
 
