@@ -1,0 +1,24 @@
+== container 2026-12-09T08:22:10Z 2026-12-09T08:26:19Z
+  1 Set up job | success | 2026-12-09T08:22:11Z 2026-12-09T08:22:15Z
+  2 Initialize containers | success | 2026-12-09T08:22:15Z 2026-12-09T08:22:27Z
+  3 Disk before | success | 2026-12-09T08:22:27Z 2026-12-09T08:22:28Z
+  4 Run actions/checkout@v7.0.1 | success | 2026-12-09T08:22:28Z 2026-12-09T08:22:34Z
+  5 Add scipy (the image has GDAL, its Python bindings and numpy) | success | 2026-12-09T08:22:34Z 2026-12-09T08:23:25Z
+  6 Run steps 1 to 9 | success | 2026-12-09T08:23:25Z 2026-12-09T08:26:13Z
+  7 Disk after | success | 2026-12-09T08:26:13Z 2026-12-09T08:26:13Z
+  8 Run actions/upload-artifact@v7.0.2 | success | 2026-12-09T08:26:13Z 2026-12-09T08:26:15Z
+  15 Post Run actions/checkout@v7.0.1 | success | 2026-12-09T08:26:15Z 2026-12-09T08:26:15Z
+  16 Stop containers | success | 2026-12-09T08:26:15Z 2026-12-09T08:26:17Z
+  17 Complete job | success | 2026-12-09T08:26:17Z 2026-12-09T08:26:17Z
+== conda 2026-12-09T08:26:22Z 2026-12-09T08:29:20Z
+  1 Set up job | success | 2026-12-09T08:26:23Z 2026-12-09T08:26:24Z
+  2 Disk before | success | 2026-12-09T08:26:24Z 2026-12-09T08:26:24Z
+  3 Run actions/checkout@v7.0.1 | success | 2026-12-09T08:26:24Z 2026-12-09T08:26:25Z
+  4 Run mamba-org/setup-micromamba@v3.2.1 | success | 2026-12-09T08:26:25Z 2026-12-09T08:26:44Z
+  5 Versions | success | 2026-12-09T08:26:44Z 2026-12-09T08:26:44Z
+  6 Run steps 1 to 9 | success | 2026-12-09T08:26:44Z 2026-12-09T08:29:16Z
+  7 Disk after | success | 2026-12-09T08:29:16Z 2026-12-09T08:29:17Z
+  8 Run actions/upload-artifact@v7.0.2 | success | 2026-12-09T08:29:17Z 2026-12-09T08:29:18Z
+  15 Post Run mamba-org/setup-micromamba@v3.2.1 | success | 2026-12-09T08:29:18Z 2026-12-09T08:29:18Z
+  16 Post Run actions/checkout@v7.0.1 | success | 2026-12-09T08:29:18Z 2026-12-09T08:29:18Z
+  17 Complete job | success | 2026-12-09T08:29:18Z 2026-12-09T08:29:18Z

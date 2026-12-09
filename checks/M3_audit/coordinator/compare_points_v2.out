@@ -1,0 +1,11 @@
+reference: H:/temp/s1-data/m3/run1/targets.gpkg
+== H:/temp/s1-data/m3/runner_48260163905/run-container/run/targets.gpkg
+   points 134 vs 134; same fields: True; same coordinate system: True
+   fields equal in all points: ['id', 'pixels', 'x', 'y', 'length_m', 'width_m', 'axis_deg', 'peak_vv_db', 'mean_vv_db', 'peak_vh_db', 'mean_vh_db', 'max_z', 'ghost_of', 'lon', 'lat', 'recurring', 'recur_scenes']
+   fields that differ (points equal, largest difference): {}
+   geometries equal: 134 of 134
+== H:/temp/s1-data/m3/runner_48260163905/run-conda/run/targets.gpkg
+   points 134 vs 134; same fields: True; same coordinate system: True
+   fields equal in all points: ['id', 'pixels', 'x', 'y', 'length_m', 'width_m', 'axis_deg', 'peak_vv_db', 'mean_vv_db', 'peak_vh_db', 'mean_vh_db', 'max_z', 'ghost_of', 'lon', 'lat', 'recurring', 'recur_scenes']
+   fields that differ (points equal, largest difference): {}
+   geometries equal: 134 of 134

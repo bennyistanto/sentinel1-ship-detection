@@ -1,0 +1,6 @@
+added 134 -> scenes 7 rows 526
+second add refused: S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG is already in h_copy.gpkg
+rows after refused add 526
+after adding a scene with 0 points: 'ZERO_POINT_SCENE_COG' in scenes(): False
+adding the zero-point scene again: accepted (not refused)
+new file rows 134

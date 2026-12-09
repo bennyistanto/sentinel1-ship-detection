@@ -1,0 +1,5 @@
+BOX (100.25, 2.35, 101.15, 3.0)
+outline larger than box: True
+outline = box exactly: True
+outline missing 0.01 deg in the north: False
+multipolygon of two touching halves: True

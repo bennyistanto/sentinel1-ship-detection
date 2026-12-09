@@ -1,0 +1,21 @@
+layers ['targets'] fields [('id', 'Integer'), ('pixels', 'Integer'), ('x', 'Real'), ('y', 'Real'), ('length_m', 'Real'), ('width_m', 'Real'), ('axis_deg', 'Real'), ('peak_vv_db', 'Real'), ('mean_vv_db', 'Real'), ('peak_vh_db', 'Real'), ('mean_vh_db', 'Real'), ('max_z', 'Real'), ('ghost_of', 'Integer'), ('lon', 'Real'), ('lat', 'Real'), ('recurring', 'Integer'), ('recur_scenes', 'Integer')]
+== runner_48260163905/run-container/run/targets.gpkg
+ layers same True names True types True metadata True srs True
+ n 134 134
+ fids same order True
+ attrs identical (ordered) True
+ geometry WKB identical (ordered) False
+ max |geom - lon/lat field| deg 4.956394934474417e-07
+ set of (attrs,geom) same False
+ content hash 7cc4005d1bf1
+== runner_48260163905/run-conda/run/targets.gpkg
+ layers same True names True types True metadata True srs True
+ n 134 134
+ fids same order True
+ attrs identical (ordered) True
+ geometry WKB identical (ordered) False
+ max |geom - lon/lat field| deg 4.956394934474417e-07
+ set of (attrs,geom) same False
+ content hash 7cc4005d1bf1
+ ref content hash 3094e341d5f4
+ref ids sorted True unique True [1, 2, 3, 4, 5] [135, 136, 137]

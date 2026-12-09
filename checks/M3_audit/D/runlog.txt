@@ -1,0 +1,1008 @@
+container	Set up job	﻿2026-12-09T08:22:11.8404886Z Current runner version: '2.338.2'
+container	Set up job	2026-12-09T08:22:11.8429405Z ##[group]Runner Image Provisioner
+container	Set up job	2026-12-09T08:22:11.8430410Z Hosted Compute Agent
+container	Set up job	2026-12-09T08:22:11.8431318Z Version: 20261111.635
+container	Set up job	2026-12-09T08:22:11.8432004Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+container	Set up job	2026-12-09T08:22:11.8432751Z Build Date: 2026-11-11T01:49:01Z
+container	Set up job	2026-12-09T08:22:11.8433430Z Worker ID: {de824254-d064-421e-9f6e-60fdad1f6a05}
+container	Set up job	2026-12-09T08:22:11.8434202Z Region: us-west-2
+container	Set up job	2026-12-09T08:22:11.8434751Z Cloud: AWS
+container	Set up job	2026-12-09T08:22:11.8435352Z ##[endgroup]
+container	Set up job	2026-12-09T08:22:11.8436903Z ##[group]Operating System
+container	Set up job	2026-12-09T08:22:11.8437533Z Ubuntu
+container	Set up job	2026-12-09T08:22:11.8438098Z 24.04.5
+container	Set up job	2026-12-09T08:22:11.8438595Z LTS
+container	Set up job	2026-12-09T08:22:11.8439097Z ##[endgroup]
+container	Set up job	2026-12-09T08:22:11.8439664Z ##[group]Runner Image
+container	Set up job	2026-12-09T08:22:11.8440229Z Image: ubuntu-24.04
+container	Set up job	2026-12-09T08:22:11.8441225Z Version: 20261129.29.1
+container	Set up job	2026-12-09T08:22:11.8442312Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+container	Set up job	2026-12-09T08:22:11.8444129Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+container	Set up job	2026-12-09T08:22:11.8445332Z ##[endgroup]
+container	Set up job	2026-12-09T08:22:11.8446492Z ##[group]GITHUB_TOKEN Permissions
+container	Set up job	2026-12-09T08:22:11.8448750Z Contents: read
+container	Set up job	2026-12-09T08:22:11.8449326Z Metadata: read
+container	Set up job	2026-12-09T08:22:11.8449853Z ##[endgroup]
+container	Set up job	2026-12-09T08:22:11.8452402Z Secret source: Actions
+container	Set up job	2026-12-09T08:22:11.8453367Z Cache mode: write
+container	Set up job	2026-12-09T08:22:11.8454188Z Prepare workflow directory
+container	Set up job	2026-12-09T08:22:11.9014833Z Prepare all required actions
+container	Set up job	2026-12-09T08:22:11.9091751Z Getting action download info
+container	Set up job	2026-12-09T08:22:12.4052462Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+container	Set up job	2026-12-09T08:22:14.5013674Z Download action repository 'actions/upload-artifact@v7.0.2' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+container	Set up job	2026-12-09T08:22:15.7735992Z Complete job name: container
+container	Initialize containers	﻿2026-12-09T08:22:15.8246878Z ##[group]Checking docker version
+container	Initialize containers	2026-12-09T08:22:15.8257500Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+container	Initialize containers	2026-12-09T08:22:18.2487420Z '1.48'
+container	Initialize containers	2026-12-09T08:22:18.2500453Z Docker daemon API version: '1.48'
+container	Initialize containers	2026-12-09T08:22:18.2501528Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+container	Initialize containers	2026-12-09T08:22:18.2639828Z '1.48'
+container	Initialize containers	2026-12-09T08:22:18.2648468Z Docker client API version: '1.48'
+container	Initialize containers	2026-12-09T08:22:18.2653004Z ##[endgroup]
+container	Initialize containers	2026-12-09T08:22:18.2654627Z ##[group]Clean up resources from previous jobs
+container	Initialize containers	2026-12-09T08:22:18.2658356Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=78f42f"
+container	Initialize containers	2026-12-09T08:22:18.2804278Z ##[command]/usr/bin/docker network prune --force --filter "label=78f42f"
+container	Initialize containers	2026-12-09T08:22:18.2912227Z ##[endgroup]
+container	Initialize containers	2026-12-09T08:22:18.2912612Z ##[group]Create local container network
+container	Initialize containers	2026-12-09T08:22:18.2919489Z ##[command]/usr/bin/docker network create --label 78f42f github_network_403227e89a214e76921688eff9d7c7e9
+container	Initialize containers	2026-12-09T08:22:18.3437086Z 22a09dde1d726ae80c7e179e789306e0f7653a63791116154938c49e4e41417b
+container	Initialize containers	2026-12-09T08:22:18.3449147Z ##[endgroup]
+container	Initialize containers	2026-12-09T08:22:18.3470032Z ##[group]Starting job container
+container	Initialize containers	2026-12-09T08:22:18.3487630Z ##[command]/usr/bin/docker --config /home/runner/work/_temp/.docker_6c684c09-d3b4-4afd-8979-a21715a67e38 login ghcr.io -u bennyistanto --password-stdin
+container	Initialize containers	2026-12-09T08:22:18.7969909Z ##[command]/usr/bin/docker --config /home/runner/work/_temp/.docker_6c684c09-d3b4-4afd-8979-a21715a67e38 pull ghcr.io/osgeo/gdal:ubuntu-small-3.12.3-r1
+container	Initialize containers	2026-12-09T08:22:19.4125564Z ubuntu-small-3.12.3-r1: Pulling from osgeo/gdal
+container	Initialize containers	2026-12-09T08:22:19.6385819Z 817807f3c64e: Pulling fs layer
+container	Initialize containers	2026-12-09T08:22:19.6389000Z 4f4fb700ef54: Pulling fs layer
+container	Initialize containers	2026-12-09T08:22:19.6389783Z f4e0489ebccb: Pulling fs layer
+container	Initialize containers	2026-12-09T08:22:19.6391732Z 1cef8f159dfd: Pulling fs layer
+container	Initialize containers	2026-12-09T08:22:19.6392458Z 1cd0696d1b29: Pulling fs layer
+container	Initialize containers	2026-12-09T08:22:19.6392820Z 0e198be4a861: Pulling fs layer
+container	Initialize containers	2026-12-09T08:22:19.6393222Z fccb7b4b5f37: Pulling fs layer
+container	Initialize containers	2026-12-09T08:22:19.6393914Z 7e76d34cc248: Pulling fs layer
+container	Initialize containers	2026-12-09T08:22:19.6394306Z 54471010f2b6: Pulling fs layer
+container	Initialize containers	2026-12-09T08:22:19.6394650Z 5398515422fb: Pulling fs layer
+container	Initialize containers	2026-12-09T08:22:19.6395011Z 0d88b64f107c: Pulling fs layer
+container	Initialize containers	2026-12-09T08:22:19.6395378Z da990e21b996: Pulling fs layer
+container	Initialize containers	2026-12-09T08:22:19.6395711Z b062c78519f2: Pulling fs layer
+container	Initialize containers	2026-12-09T08:22:19.6396164Z e89c0a23482a: Pulling fs layer
+container	Initialize containers	2026-12-09T08:22:19.6396502Z 94251d294fb3: Pulling fs layer
+container	Initialize containers	2026-12-09T08:22:19.6397023Z 54471010f2b6: Waiting
+container	Initialize containers	2026-12-09T08:22:19.6397385Z 5398515422fb: Waiting
+container	Initialize containers	2026-12-09T08:22:19.6397764Z 1cef8f159dfd: Waiting
+container	Initialize containers	2026-12-09T08:22:19.6398148Z 1cd0696d1b29: Waiting
+container	Initialize containers	2026-12-09T08:22:19.6398505Z 0e198be4a861: Waiting
+container	Initialize containers	2026-12-09T08:22:19.6398935Z fccb7b4b5f37: Waiting
+container	Initialize containers	2026-12-09T08:22:19.6399352Z 7e76d34cc248: Waiting
+container	Initialize containers	2026-12-09T08:22:19.6399714Z e89c0a23482a: Waiting
+container	Initialize containers	2026-12-09T08:22:19.6400036Z 94251d294fb3: Waiting
+container	Initialize containers	2026-12-09T08:22:19.6400346Z da990e21b996: Waiting
+container	Initialize containers	2026-12-09T08:22:19.6400696Z b062c78519f2: Waiting
+container	Initialize containers	2026-12-09T08:22:19.7690705Z 4f4fb700ef54: Verifying Checksum
+container	Initialize containers	2026-12-09T08:22:19.7691581Z 4f4fb700ef54: Download complete
+container	Initialize containers	2026-12-09T08:22:20.1649103Z 1cef8f159dfd: Verifying Checksum
+container	Initialize containers	2026-12-09T08:22:20.1652514Z 1cef8f159dfd: Download complete
+container	Initialize containers	2026-12-09T08:22:20.3898036Z 817807f3c64e: Verifying Checksum
+container	Initialize containers	2026-12-09T08:22:20.3898733Z 817807f3c64e: Download complete
+container	Initialize containers	2026-12-09T08:22:20.6178617Z 0e198be4a861: Verifying Checksum
+container	Initialize containers	2026-12-09T08:22:20.6179326Z 0e198be4a861: Download complete
+container	Initialize containers	2026-12-09T08:22:20.8365219Z 1cd0696d1b29: Verifying Checksum
+container	Initialize containers	2026-12-09T08:22:20.8366133Z 1cd0696d1b29: Download complete
+container	Initialize containers	2026-12-09T08:22:20.8567780Z fccb7b4b5f37: Verifying Checksum
+container	Initialize containers	2026-12-09T08:22:20.8572121Z fccb7b4b5f37: Download complete
+container	Initialize containers	2026-12-09T08:22:21.0403124Z 817807f3c64e: Pull complete
+container	Initialize containers	2026-12-09T08:22:21.1439573Z 7e76d34cc248: Verifying Checksum
+container	Initialize containers	2026-12-09T08:22:21.1440307Z 7e76d34cc248: Download complete
+container	Initialize containers	2026-12-09T08:22:21.1723194Z 4f4fb700ef54: Pull complete
+container	Initialize containers	2026-12-09T08:22:21.5559833Z 5398515422fb: Verifying Checksum
+container	Initialize containers	2026-12-09T08:22:21.5562515Z 5398515422fb: Download complete
+container	Initialize containers	2026-12-09T08:22:21.5645348Z 54471010f2b6: Verifying Checksum
+container	Initialize containers	2026-12-09T08:22:21.5646822Z 54471010f2b6: Download complete
+container	Initialize containers	2026-12-09T08:22:21.8135866Z 0d88b64f107c: Download complete
+container	Initialize containers	2026-12-09T08:22:21.8489924Z da990e21b996: Verifying Checksum
+container	Initialize containers	2026-12-09T08:22:21.8491912Z da990e21b996: Download complete
+container	Initialize containers	2026-12-09T08:22:22.0583883Z e89c0a23482a: Verifying Checksum
+container	Initialize containers	2026-12-09T08:22:22.0595130Z e89c0a23482a: Download complete
+container	Initialize containers	2026-12-09T08:22:22.2317471Z f4e0489ebccb: Verifying Checksum
+container	Initialize containers	2026-12-09T08:22:22.2318426Z f4e0489ebccb: Download complete
+container	Initialize containers	2026-12-09T08:22:22.2664695Z 94251d294fb3: Verifying Checksum
+container	Initialize containers	2026-12-09T08:22:22.2665500Z 94251d294fb3: Download complete
+container	Initialize containers	2026-12-09T08:22:22.3574705Z b062c78519f2: Verifying Checksum
+container	Initialize containers	2026-12-09T08:22:22.3575676Z b062c78519f2: Download complete
+container	Initialize containers	2026-12-09T08:22:23.4250422Z f4e0489ebccb: Pull complete
+container	Initialize containers	2026-12-09T08:22:23.4726908Z 1cef8f159dfd: Pull complete
+container	Initialize containers	2026-12-09T08:22:23.5231249Z 1cd0696d1b29: Pull complete
+container	Initialize containers	2026-12-09T08:22:23.5302063Z 0e198be4a861: Pull complete
+container	Initialize containers	2026-12-09T08:22:23.5372082Z fccb7b4b5f37: Pull complete
+container	Initialize containers	2026-12-09T08:22:23.5704801Z 7e76d34cc248: Pull complete
+container	Initialize containers	2026-12-09T08:22:23.5755314Z 54471010f2b6: Pull complete
+container	Initialize containers	2026-12-09T08:22:23.5994777Z 5398515422fb: Pull complete
+container	Initialize containers	2026-12-09T08:22:23.6165717Z 0d88b64f107c: Pull complete
+container	Initialize containers	2026-12-09T08:22:23.6631341Z da990e21b996: Pull complete
+container	Initialize containers	2026-12-09T08:22:23.8151349Z b062c78519f2: Pull complete
+container	Initialize containers	2026-12-09T08:22:23.8188522Z e89c0a23482a: Pull complete
+container	Initialize containers	2026-12-09T08:22:23.8229737Z 94251d294fb3: Pull complete
+container	Initialize containers	2026-12-09T08:22:23.8274849Z Digest: sha256:2838e9cb4f63b3c1033eb6315c7f2b01420a014adb3e7cdc3498ac7636818d06
+container	Initialize containers	2026-12-09T08:22:23.8282517Z Status: Downloaded newer image for ghcr.io/osgeo/gdal:ubuntu-small-3.12.3-r1
+container	Initialize containers	2026-12-09T08:22:23.8289505Z ghcr.io/osgeo/gdal:ubuntu-small-3.12.3-r1
+container	Initialize containers	2026-12-09T08:22:23.8353598Z ##[command]/usr/bin/docker create --name eb2350738c3947be856ba5e98339b0e1_ghcrioosgeogdalubuntusmall3123r1_9c95f1 --label 78f42f --workdir /__w/sentinel1-ship-detection/sentinel1-ship-detection --network github_network_403227e89a214e76921688eff9d7c7e9  -e "HOME=/github/home" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work":"/__w" -v "/home/runner/actions-runner/cached/2.338.2/externals":"/__e":ro -v "/home/runner/work/_temp":"/__w/_temp" -v "/home/runner/work/_actions":"/__w/_actions" -v "/opt/hostedtoolcache":"/__t" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" --entrypoint "tail" ghcr.io/osgeo/gdal:ubuntu-small-3.12.3-r1 "-f" "/dev/null"
+container	Initialize containers	2026-12-09T08:22:27.0797833Z bbe95161cde7f0f7efbe97ae6b8e0954e4c68ec3f66920087c0dbef76a3c426b
+container	Initialize containers	2026-12-09T08:22:27.0815326Z ##[command]/usr/bin/docker start bbe95161cde7f0f7efbe97ae6b8e0954e4c68ec3f66920087c0dbef76a3c426b
+container	Initialize containers	2026-12-09T08:22:27.9529063Z bbe95161cde7f0f7efbe97ae6b8e0954e4c68ec3f66920087c0dbef76a3c426b
+container	Initialize containers	2026-12-09T08:22:27.9542939Z ##[command]/usr/bin/docker ps --all --filter id=bbe95161cde7f0f7efbe97ae6b8e0954e4c68ec3f66920087c0dbef76a3c426b --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+container	Initialize containers	2026-12-09T08:22:27.9646695Z bbe95161cde7f0f7efbe97ae6b8e0954e4c68ec3f66920087c0dbef76a3c426b Up Less than a second
+container	Initialize containers	2026-12-09T08:22:27.9659502Z ##[command]/usr/bin/docker inspect --format "{{range .Config.Env}}{{println .}}{{end}}" bbe95161cde7f0f7efbe97ae6b8e0954e4c68ec3f66920087c0dbef76a3c426b
+container	Initialize containers	2026-12-09T08:22:27.9761148Z HOME=/github/home
+container	Initialize containers	2026-12-09T08:22:27.9761694Z GITHUB_ACTIONS=true
+container	Initialize containers	2026-12-09T08:22:27.9762082Z CI=true
+container	Initialize containers	2026-12-09T08:22:27.9762508Z PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+container	Initialize containers	2026-12-09T08:22:27.9763004Z LD_PRELOAD=libtcmalloc_minimal.so.4
+container	Initialize containers	2026-12-09T08:22:27.9774414Z ##[endgroup]
+container	Initialize containers	2026-12-09T08:22:27.9781998Z ##[group]Waiting for all services to be ready
+container	Initialize containers	2026-12-09T08:22:27.9783401Z ##[endgroup]
+container	Disk before	﻿2026-12-09T08:22:27.9938322Z ##[group]Run df -h / /tmp; date -u +%FT%TZ
+container	Disk before	2026-12-09T08:22:27.9938787Z ^[[36;1mdf -h / /tmp; date -u +%FT%TZ^[[0m
+container	Disk before	2026-12-09T08:22:27.9942332Z shell: bash --noprofile --norc -e -o pipefail {0}
+container	Disk before	2026-12-09T08:22:27.9942827Z ##[endgroup]
+container	Disk before	2026-12-09T08:22:28.0896461Z Filesystem      Size  Used Avail Use% Mounted on
+container	Disk before	2026-12-09T08:22:28.0897330Z overlay          72G   57G   15G  80% /
+container	Disk before	2026-12-09T08:22:28.0897752Z overlay          72G   57G   15G  80% /
+container	Disk before	2026-12-09T08:22:28.0918051Z 2026-12-09T08:22:28Z
+container	Run actions/checkout@v7.0.1	﻿2026-12-09T08:22:28.1089522Z ##[group]Run actions/checkout@v7.0.1
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1089836Z with:
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1090133Z   repository: bennyistanto/sentinel1-ship-detection
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1092399Z   token: ***
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1092621Z   ssh-strict: true
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1092838Z   ssh-user: git
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1093066Z   persist-credentials: true
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1093333Z   clean: true
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1093574Z   sparse-checkout-cone-mode: true
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1093822Z   fetch-depth: 1
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1094031Z   fetch-tags: false
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1094297Z   show-progress: true
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1094511Z   lfs: false
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1094727Z   submodules: false
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1094944Z   set-safe-directory: true
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1095187Z   allow-unsafe-pr-checkout: false
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1095526Z ##[endgroup]
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:28.1133820Z ##[command]/usr/bin/docker exec  bbe95161cde7f0f7efbe97ae6b8e0954e4c68ec3f66920087c0dbef76a3c426b sh -c "cat /etc/*release | grep ^ID"
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:31.5646363Z Syncing repository: bennyistanto/sentinel1-ship-detection
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:31.5648262Z ##[group]Getting Git version info
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:31.5648880Z Working directory is '/__w/sentinel1-ship-detection/sentinel1-ship-detection'
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:31.5649787Z ##[endgroup]
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:31.5650281Z Deleting the contents of '/__w/sentinel1-ship-detection/sentinel1-ship-detection'
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:31.5651176Z The repository will be downloaded using the GitHub REST API
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:31.5651788Z To create a local Git repository instead, add Git 2.18 or higher to the PATH
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:31.5652658Z Downloading the archive
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:34.0358418Z Writing archive to disk
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:34.0487308Z Extracting the archive
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:34.0595559Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /__w/sentinel1-ship-detection/sentinel1-ship-detection/ba6867ba-4688-45c2-8614-9ead55cf9976 -f /__w/sentinel1-ship-detection/sentinel1-ship-detection/ba6867ba-4688-45c2-8614-9ead55cf9976.tar.gz
+container	Run actions/checkout@v7.0.1	2026-12-09T08:22:34.1258589Z Resolved version bennyistanto-sentinel1-ship-detection-7b7f1022f3367a52937dfe12420ff2665516f0e5
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	﻿2026-12-09T08:22:34.1417083Z ##[group]Run apt-get update -qq
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:22:34.1417791Z ^[[36;1mapt-get update -qq^[[0m
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:22:34.1418281Z ^[[36;1mDEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends python3-scipy^[[0m
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:22:34.1418947Z ^[[36;1mpython3 -c "import numpy, scipy; from osgeo import gdal; print('numpy', numpy.__version__, 'scipy', scipy.__version__, 'gdal', gdal.__version__)"^[[0m
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:22:34.1419608Z shell: bash --noprofile --norc -e -o pipefail {0}
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:22:34.1419874Z ##[endgroup]
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.6855898Z debconf: delaying package configuration, since apt-utils is not installed
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7232154Z Selecting previously unselected package liblbfgsb0:amd64.
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7240350Z (Reading database ... 
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7243413Z (Reading database ... 5%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7244364Z (Reading database ... 10%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7244889Z (Reading database ... 15%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7245321Z (Reading database ... 20%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7245781Z (Reading database ... 25%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7246405Z (Reading database ... 30%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7252163Z (Reading database ... 35%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7254400Z (Reading database ... 40%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7255082Z (Reading database ... 45%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7263242Z (Reading database ... 50%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7280050Z (Reading database ... 55%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7282633Z (Reading database ... 60%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7283280Z (Reading database ... 65%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7283729Z (Reading database ... 70%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7285729Z (Reading database ... 75%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7286385Z (Reading database ... 80%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7286843Z (Reading database ... 85%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7288906Z (Reading database ... 90%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7289404Z (Reading database ... 95%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7289820Z (Reading database ... 100%
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7290382Z (Reading database ... 8272 files and directories currently installed.)
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7291318Z Preparing to unpack .../liblbfgsb0_3.0+dfsg.4-1build1_amd64.deb ...
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7292008Z Unpacking liblbfgsb0:amd64 (3.0+dfsg.4-1build1) ...
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7472587Z Selecting previously unselected package python3-decorator.
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7478636Z Preparing to unpack .../python3-decorator_5.1.1-5_all.deb ...
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7486373Z Unpacking python3-decorator (5.1.1-5) ...
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7650702Z Selecting previously unselected package python3-scipy.
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7673944Z Preparing to unpack .../python3-scipy_1.11.4-6build1_amd64.deb ...
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.7679710Z Unpacking python3-scipy (1.11.4-6build1) ...
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:23.9799657Z Setting up python3-decorator (5.1.1-5) ...
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:24.0586639Z Setting up liblbfgsb0:amd64 (3.0+dfsg.4-1build1) ...
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:24.0597734Z Setting up python3-scipy (1.11.4-6build1) ...
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:25.7634499Z Processing triggers for libc-bin (2.39-0ubuntu8.7) ...
+container	Add scipy (the image has GDAL, its Python bindings and numpy)	2026-12-09T08:23:25.8774116Z numpy 1.26.4 scipy 1.11.4 gdal 3.12.3
+container	Run steps 1 to 9	﻿2026-12-09T08:23:25.9008888Z ##[group]Run set -o pipefail
+container	Run steps 1 to 9	2026-12-09T08:23:25.9009210Z ^[[36;1mset -o pipefail^[[0m
+container	Run steps 1 to 9	2026-12-09T08:23:25.9009561Z ^[[36;1mID=(); if [ -n "$SCENE" ]; then ID=(--id "$SCENE"); fi^[[0m
+container	Run steps 1 to 9	2026-12-09T08:23:25.9009977Z ^[[36;1mpython3 tools/run.py --work /tmp/run --days "$DAYS" "${ID[@]}" 2>&1 | tee /tmp/run.log^[[0m
+container	Run steps 1 to 9	2026-12-09T08:23:25.9010555Z shell: bash --noprofile --norc -e -o pipefail {0}
+container	Run steps 1 to 9	2026-12-09T08:23:25.9011256Z env:
+container	Run steps 1 to 9	2026-12-09T08:23:25.9011579Z   CDSE_S3_ACCESS_KEY: ***
+container	Run steps 1 to 9	2026-12-09T08:23:25.9011928Z   CDSE_S3_SECRET_KEY: ***
+container	Run steps 1 to 9	2026-12-09T08:23:25.9012233Z   SCENE: S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG
+container	Run steps 1 to 9	2026-12-09T08:23:25.9012589Z   DAYS: 40
+container	Run steps 1 to 9	2026-12-09T08:23:25.9012786Z ##[endgroup]
+container	Run steps 1 to 9	2026-12-09T08:23:26.0807146Z --- frozen pipeline: /usr/bin/python3 /__w/sentinel1-ship-detection/sentinel1-ship-detection/tools/check_frozen.py /__w/sentinel1-ship-detection/sentinel1-ship-detection/checks/M2_frozen.json
+container	Run steps 1 to 9	2026-12-09T08:23:26.1081479Z   same     tools/calibrate.py
+container	Run steps 1 to 9	2026-12-09T08:23:26.1082737Z   same     tools/env_file.py
+container	Run steps 1 to 9	2026-12-09T08:23:26.1089170Z   same     tools/search_scenes.py
+container	Run steps 1 to 9	2026-12-09T08:23:26.1101772Z   same     tools/detect.py
+container	Run steps 1 to 9	2026-12-09T08:23:26.1102443Z   same     tools/points.py
+container	Run steps 1 to 9	2026-12-09T08:23:26.1102912Z   same     tools/ambiguity.py
+container	Run steps 1 to 9	2026-12-09T08:23:26.1103410Z   same     inputs/land_osm.geojson
+container	Run steps 1 to 9	2026-12-09T08:23:26.1103873Z all 7 files as frozen on 2026-12-09
+container	Run steps 1 to 9	2026-12-09T08:23:26.1138013Z     0.0 s, work folder 0.0 MB
+container	Run steps 1 to 9	2026-12-09T08:23:27.3508733Z --- 1 search: 7 COG scenes over the Malacca point in the last 40 days
+container	Run steps 1 to 9	2026-12-09T08:23:27.3509995Z     scene S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG
+container	Run steps 1 to 9	2026-12-09T08:23:27.3511256Z     S3    /vsis3/eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2026/11/07/S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG.SAFE
+container	Run steps 1 to 9	2026-12-09T08:23:27.3512936Z --- 3-4 calibrate VV: /usr/bin/python3 /__w/sentinel1-ship-detection/sentinel1-ship-detection/tools/calibrate.py /vsis3/eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2026/11/07/S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG.SAFE VV --bbox --out box_sigma0_VV.tif
+container	Run steps 1 to 9	2026-12-09T08:23:57.0713844Z written:  box_sigma0_VV.tif  11394 x 9065 of 25547 x 16769, window from column 5730, line 7251, 30 s
+container	Run steps 1 to 9	2026-12-09T08:23:57.0715392Z network:  118.5 MB in 60 requests
+container	Run steps 1 to 9	2026-12-09T08:23:57.0716852Z pixels where the noise was larger than the signal (set to 0): 5234763 of 103286610 (5.07 %)
+container	Run steps 1 to 9	2026-12-09T08:23:57.1070247Z     29.8 s, work folder 338.3 MB
+container	Run steps 1 to 9	2026-12-09T08:23:57.1072286Z --- 3 calibrate VV, noise kept: /usr/bin/python3 /__w/sentinel1-ship-detection/sentinel1-ship-detection/tools/calibrate.py /vsis3/eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2026/11/07/S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG.SAFE VV --bbox --keep-noise --out box_sigma0n_VV.tif
+container	Run steps 1 to 9	2026-12-09T08:24:24.0986579Z written:  box_sigma0n_VV.tif  11394 x 9065 of 25547 x 16769, window from column 5730, line 7251, 27 s
+container	Run steps 1 to 9	2026-12-09T08:24:24.0987756Z network:  118.1 MB in 59 requests
+container	Run steps 1 to 9	2026-12-09T08:24:24.1324004Z     27.0 s, work folder 672.7 MB
+container	Run steps 1 to 9	2026-12-09T08:24:24.1327161Z --- 3-4 calibrate VH: /usr/bin/python3 /__w/sentinel1-ship-detection/sentinel1-ship-detection/tools/calibrate.py /vsis3/eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2026/11/07/S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG.SAFE VH --bbox --out box_sigma0_VH.tif
+container	Run steps 1 to 9	2026-12-09T08:24:54.0342780Z written:  box_sigma0_VH.tif  11394 x 9065 of 25547 x 16769, window from column 5730, line 7251, 30 s
+container	Run steps 1 to 9	2026-12-09T08:24:54.0343731Z network:  100.8 MB in 59 requests
+container	Run steps 1 to 9	2026-12-09T08:24:54.0344198Z pixels where the noise was larger than the signal (set to 0): 50380594 of 103286610 (48.78 %)
+container	Run steps 1 to 9	2026-12-09T08:24:54.0695796Z     29.9 s, work folder 943.6 MB
+container	Run steps 1 to 9	2026-12-09T08:24:54.0696890Z --- 3 calibrate VH, noise kept: /usr/bin/python3 /__w/sentinel1-ship-detection/sentinel1-ship-detection/tools/calibrate.py /vsis3/eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2026/11/07/S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG.SAFE VH --bbox --keep-noise --out box_sigma0n_VH.tif
+container	Run steps 1 to 9	2026-12-09T08:25:20.5946901Z written:  box_sigma0n_VH.tif  11394 x 9065 of 25547 x 16769, window from column 5730, line 7251, 26 s
+container	Run steps 1 to 9	2026-12-09T08:25:20.5948087Z network:  100.4 MB in 58 requests
+container	Run steps 1 to 9	2026-12-09T08:25:20.6285137Z     26.6 s, work folder 1273.1 MB
+container	Run steps 1 to 9	2026-12-09T08:25:20.6287124Z --- 5 georeference sigma0_VV: gdalwarp -q -overwrite -tps -t_srs EPSG:32647 -te 638910 259800 739100 331830 -tr 10 10 -r near -dstnodata nan -multi -wo NUM_THREADS=ALL_CPUS -co TILED=YES -co COMPRESS=ZSTD -co PREDICTOR=3 box_sigma0_VV.tif utm_sigma0_VV.tif
+container	Run steps 1 to 9	2026-12-09T08:25:26.4754885Z     5.8 s, work folder 1509.3 MB
+container	Run steps 1 to 9	2026-12-09T08:25:26.4757310Z --- 5 georeference sigma0_VH: gdalwarp -q -overwrite -tps -t_srs EPSG:32647 -te 638910 259800 739100 331830 -tr 10 10 -r near -dstnodata nan -multi -wo NUM_THREADS=ALL_CPUS -co TILED=YES -co COMPRESS=ZSTD -co PREDICTOR=3 box_sigma0_VH.tif utm_sigma0_VH.tif
+container	Run steps 1 to 9	2026-12-09T08:25:33.7497668Z     7.3 s, work folder 1696.1 MB
+container	Run steps 1 to 9	2026-12-09T08:25:33.7498908Z --- 5 georeference sigma0n_VV: gdalwarp -q -overwrite -tps -t_srs EPSG:32647 -te 638910 259800 739100 331830 -tr 10 10 -r near -dstnodata nan -multi -wo NUM_THREADS=ALL_CPUS -co TILED=YES -co COMPRESS=ZSTD -co PREDICTOR=3 box_sigma0n_VV.tif utm_sigma0n_VV.tif
+container	Run steps 1 to 9	2026-12-09T08:25:39.4777063Z     5.7 s, work folder 1929.7 MB
+container	Run steps 1 to 9	2026-12-09T08:25:39.4778252Z --- 5 georeference sigma0n_VH: gdalwarp -q -overwrite -tps -t_srs EPSG:32647 -te 638910 259800 739100 331830 -tr 10 10 -r near -dstnodata nan -multi -wo NUM_THREADS=ALL_CPUS -co TILED=YES -co COMPRESS=ZSTD -co PREDICTOR=3 box_sigma0n_VH.tif utm_sigma0n_VH.tif
+container	Run steps 1 to 9	2026-12-09T08:25:45.1969240Z     5.7 s, work folder 2157.9 MB
+container	Run steps 1 to 9	2026-12-09T08:25:45.1970652Z --- 6 land to UTM: ogr2ogr -overwrite -f GPKG land_utm.gpkg /__w/sentinel1-ship-detection/sentinel1-ship-detection/inputs/land_osm.geojson -nln land -t_srs EPSG:32647
+container	Run steps 1 to 9	2026-12-09T08:25:45.2304696Z     0.0 s, work folder 2158.0 MB
+container	Run steps 1 to 9	2026-12-09T08:25:45.2306399Z --- 6 land mask: gdal_rasterize -q -burn 1 -init 0 -a_nodata 255 -ot Byte -te 638910 259800 739100 331830 -tr 10 10 -co TILED=YES -co COMPRESS=ZSTD -l land land_utm.gpkg land.tif
+container	Run steps 1 to 9	2026-12-09T08:25:45.3623997Z     0.1 s, work folder 2158.1 MB
+container	Run steps 1 to 9	2026-12-09T08:25:45.3626318Z --- 6 distance from land: gdal_proximity -q land.tif distance.tif -values 1 -distunits GEO -maxdist 10000 -ot UInt16 -co TILED=YES -co COMPRESS=ZSTD
+container	Run steps 1 to 9	2026-12-09T08:25:47.6871550Z     2.3 s, work folder 2163.5 MB
+container	Run steps 1 to 9	2026-12-09T08:25:47.6873147Z --- 8 detect: /usr/bin/python3 /__w/sentinel1-ship-detection/sentinel1-ship-detection/tools/detect.py utm_sigma0n_VV.tif utm_sigma0n_VH.tif distance.tif --channel vvvh --z 80 --out targets.tif --score-out score.tif
+container	Run steps 1 to 9	2026-12-09T08:26:07.7236710Z vvvh: threshold z = 80.00; 3947 target pixels in 185 groups; 85 sea pixels without a score (ring under 0.25 sea)
+container	Run steps 1 to 9	2026-12-09T08:26:07.7238380Z written: targets.tif
+container	Run steps 1 to 9	2026-12-09T08:26:07.7239191Z written: score.tif
+container	Run steps 1 to 9	2026-12-09T08:26:07.8099203Z     20.1 s, work folder 2407.2 MB
+container	Run steps 1 to 9	2026-12-09T08:26:07.8115479Z --- 9 points: /usr/bin/python3 /__w/sentinel1-ship-detection/sentinel1-ship-detection/tools/points.py targets.tif score.tif utm_sigma0_VV.tif utm_sigma0_VH.tif --scene /vsis3/eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2026/11/07/S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG.SAFE --out targets.gpkg
+container	Run steps 1 to 9	2026-12-09T08:26:13.3506685Z z low 10, join 100 m: 137 objects from 3947 target pixels; kept 137 (at least 1 px, at most 600 m)
+container	Run steps 1 to 9	2026-12-09T08:26:13.3508760Z   ghost: point 82 lies 4797 m along the flight direction from point 101 (expected 4720 m)
+container	Run steps 1 to 9	2026-12-09T08:26:13.3510080Z   ghost: point 89 lies 4788 m along the flight direction from point 104 (expected 4736 m)
+container	Run steps 1 to 9	2026-12-09T08:26:13.3511411Z   ghost: point 90 lies 4779 m along the flight direction from point 106 (expected 4732 m)
+container	Run steps 1 to 9	2026-12-09T08:26:13.3512165Z   azimuth ambiguities: 3; points left: 134
+container	Run steps 1 to 9	2026-12-09T08:26:13.3512762Z written: targets.gpkg
+container	Run steps 1 to 9	2026-12-09T08:26:13.4082029Z     5.6 s, work folder 2407.4 MB
+container	Run steps 1 to 9	2026-12-09T08:26:13.4320443Z --- D7 flag: 8 of 134 points recurring (a place needs 4 scenes; history 6 scenes)
+container	Run steps 1 to 9	2026-12-09T08:26:13.4321689Z done: 134 points in /tmp/run/targets.gpkg; 167.4 s; record /tmp/run/run.json
+container	Disk after	﻿2026-12-09T08:26:13.4689179Z ##[group]Run df -h / /tmp; du -sh /tmp/run || true; date -u +%FT%TZ
+container	Disk after	2026-12-09T08:26:13.4689595Z ^[[36;1mdf -h / /tmp; du -sh /tmp/run || true; date -u +%FT%TZ^[[0m
+container	Disk after	2026-12-09T08:26:13.4690090Z shell: bash --noprofile --norc -e -o pipefail {0}
+container	Disk after	2026-12-09T08:26:13.4690447Z ##[endgroup]
+container	Disk after	2026-12-09T08:26:13.5139744Z Filesystem      Size  Used Avail Use% Mounted on
+container	Disk after	2026-12-09T08:26:13.5141137Z overlay          72G   60G   13G  83% /
+container	Disk after	2026-12-09T08:26:13.5141755Z overlay          72G   60G   13G  83% /
+container	Disk after	2026-12-09T08:26:13.5169736Z 2.3G	/tmp/run
+container	Disk after	2026-12-09T08:26:13.5198012Z 2026-12-09T08:26:13Z
+container	Run actions/upload-artifact@v7.0.2	﻿2026-12-09T08:26:13.5273057Z ##[group]Run actions/upload-artifact@v7.0.2
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.5273427Z with:
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.5273646Z   name: run-container
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.5273927Z   path: /tmp/run.log
+container	Run actions/upload-artifact@v7.0.2	/tmp/run/run.json
+container	Run actions/upload-artifact@v7.0.2	/tmp/run/targets.gpkg
+container	Run actions/upload-artifact@v7.0.2	
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.5274271Z   if-no-files-found: warn
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.5274517Z   retention-days: 30
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.5274739Z   compression-level: 6
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.5274971Z   overwrite: false
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.5275212Z   include-hidden-files: false
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.5275471Z   archive: true
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.5275702Z ##[endgroup]
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.5279561Z ##[command]/usr/bin/docker exec  bbe95161cde7f0f7efbe97ae6b8e0954e4c68ec3f66920087c0dbef76a3c426b sh -c "cat /etc/*release | grep ^ID"
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.7512817Z Multiple search paths detected. Calculating the least common ancestor of all paths
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.7591875Z The least common ancestor is /tmp. This will be the root directory of the artifact
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.7592732Z With the provided path, there will be 3 files uploaded
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.7631597Z Artifact name is valid!
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:13.7651641Z Root directory input is valid!
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:14.3457804Z Uploading artifact: run-container.zip
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:14.3485525Z Beginning upload of artifact content to blob storage
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:14.8500369Z Uploaded bytes 20876
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:14.9419214Z Finished uploading artifact content to blob storage!
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:14.9419956Z SHA256 digest of uploaded artifact is 2acaba7212cf722617e260bf8e16fd344316fd69dc86e3bd3492c0ea3cc37fb0
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:14.9420539Z Finalizing artifact upload
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:15.5884104Z Artifact run-container successfully finalized. Artifact ID 16263116262
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:15.5884885Z Artifact run-container has been successfully uploaded! Final size is 20876 bytes. Artifact ID is 16263116262
+container	Run actions/upload-artifact@v7.0.2	2026-12-09T08:26:15.5885757Z Artifact download URL: https://github.com/bennyistanto/sentinel1-ship-detection/actions/runs/48260163905/artifacts/16263116262
+container	Post Run actions/checkout@v7.0.1	﻿2026-12-09T08:26:15.6074153Z Post job cleanup.
+container	Post Run actions/checkout@v7.0.1	2026-12-09T08:26:15.6082117Z ##[command]/usr/bin/docker exec  bbe95161cde7f0f7efbe97ae6b8e0954e4c68ec3f66920087c0dbef76a3c426b sh -c "cat /etc/*release | grep ^ID"
+container	Stop containers	﻿2026-12-09T08:26:15.7588300Z Stop and remove container: eb2350738c3947be856ba5e98339b0e1_ghcrioosgeogdalubuntusmall3123r1_9c95f1
+container	Stop containers	2026-12-09T08:26:15.7593737Z ##[command]/usr/bin/docker rm --force bbe95161cde7f0f7efbe97ae6b8e0954e4c68ec3f66920087c0dbef76a3c426b
+container	Stop containers	2026-12-09T08:26:17.2772516Z bbe95161cde7f0f7efbe97ae6b8e0954e4c68ec3f66920087c0dbef76a3c426b
+container	Stop containers	2026-12-09T08:26:17.2796161Z Remove container network: github_network_403227e89a214e76921688eff9d7c7e9
+container	Stop containers	2026-12-09T08:26:17.2799466Z ##[command]/usr/bin/docker network rm github_network_403227e89a214e76921688eff9d7c7e9
+container	Stop containers	2026-12-09T08:26:17.3543160Z github_network_403227e89a214e76921688eff9d7c7e9
+container	Complete job	﻿2026-12-09T08:26:17.3614900Z Cleaning up orphan processes
+conda	Set up job	﻿2026-12-09T08:26:23.0149523Z Current runner version: '2.338.2'
+conda	Set up job	2026-12-09T08:26:23.0230785Z ##[group]Runner Image Provisioner
+conda	Set up job	2026-12-09T08:26:23.0232410Z Hosted Compute Agent
+conda	Set up job	2026-12-09T08:26:23.0233502Z Version: 20261111.635
+conda	Set up job	2026-12-09T08:26:23.0234923Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+conda	Set up job	2026-12-09T08:26:23.0236335Z Build Date: 2026-11-11T01:49:01Z
+conda	Set up job	2026-12-09T08:26:23.0237600Z Worker ID: {4bb0be1b-bbce-430f-9ddd-6b0b4d97b433}
+conda	Set up job	2026-12-09T08:26:23.0239061Z Region: eastus
+conda	Set up job	2026-12-09T08:26:23.0240335Z Cloud: Azure
+conda	Set up job	2026-12-09T08:26:23.0241434Z ##[endgroup]
+conda	Set up job	2026-12-09T08:26:23.0244187Z ##[group]Operating System
+conda	Set up job	2026-12-09T08:26:23.0245349Z Ubuntu
+conda	Set up job	2026-12-09T08:26:23.0246464Z 24.04.5
+conda	Set up job	2026-12-09T08:26:23.0247559Z LTS
+conda	Set up job	2026-12-09T08:26:23.0249070Z ##[endgroup]
+conda	Set up job	2026-12-09T08:26:23.0270507Z ##[group]Runner Image
+conda	Set up job	2026-12-09T08:26:23.0271778Z Image: ubuntu-24.04
+conda	Set up job	2026-12-09T08:26:23.0272865Z Version: 20261129.29.1
+conda	Set up job	2026-12-09T08:26:23.0274809Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+conda	Set up job	2026-12-09T08:26:23.0278059Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+conda	Set up job	2026-12-09T08:26:23.0290405Z ##[endgroup]
+conda	Set up job	2026-12-09T08:26:23.0292420Z ##[group]GITHUB_TOKEN Permissions
+conda	Set up job	2026-12-09T08:26:23.0295730Z Contents: read
+conda	Set up job	2026-12-09T08:26:23.0296917Z Metadata: read
+conda	Set up job	2026-12-09T08:26:23.0298076Z ##[endgroup]
+conda	Set up job	2026-12-09T08:26:23.0316134Z Secret source: Actions
+conda	Set up job	2026-12-09T08:26:23.0317942Z Cache mode: write
+conda	Set up job	2026-12-09T08:26:23.0319720Z Prepare workflow directory
+conda	Set up job	2026-12-09T08:26:23.1303767Z Prepare all required actions
+conda	Set up job	2026-12-09T08:26:23.1406305Z Getting action download info
+conda	Set up job	2026-12-09T08:26:23.5123943Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+conda	Set up job	2026-12-09T08:26:23.6396825Z Download action repository 'mamba-org/setup-micromamba@v3.2.1' (SHA:f457c30a868e4760d3a6fcea5f25dc655b8edf39)
+conda	Set up job	2026-12-09T08:26:23.8801972Z Download action repository 'actions/upload-artifact@v7.0.2' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+conda	Set up job	2026-12-09T08:26:24.0682339Z Complete job name: conda
+conda	Disk before	﻿2026-12-09T08:26:24.1474768Z ##[group]Run df -h / /tmp; date -u +%FT%TZ
+conda	Disk before	2026-12-09T08:26:24.1475518Z ^[[36;1mdf -h / /tmp; date -u +%FT%TZ^[[0m
+conda	Disk before	2026-12-09T08:26:24.1520877Z shell: /usr/bin/bash -el {0}
+conda	Disk before	2026-12-09T08:26:24.1521819Z ##[endgroup]
+conda	Disk before	2026-12-09T08:26:24.4590025Z Filesystem      Size  Used Avail Use% Mounted on
+conda	Disk before	2026-12-09T08:26:24.4594097Z /dev/root        72G   60G   13G  84% /
+conda	Disk before	2026-12-09T08:26:24.4606397Z /dev/root        72G   60G   13G  84% /
+conda	Disk before	2026-12-09T08:26:24.4607615Z 2026-12-09T08:26:24Z
+conda	Run actions/checkout@v7.0.1	﻿2026-12-09T08:26:24.4855007Z ##[group]Run actions/checkout@v7.0.1
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4855704Z with:
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4856250Z   repository: bennyistanto/sentinel1-ship-detection
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4860491Z   token: ***
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4860984Z   ssh-strict: true
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4861466Z   ssh-user: git
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4861958Z   persist-credentials: true
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4862499Z   clean: true
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4863025Z   sparse-checkout-cone-mode: true
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4863600Z   fetch-depth: 1
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4864068Z   fetch-tags: false
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4864570Z   show-progress: true
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4865070Z   lfs: false
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4865518Z   submodules: false
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4865999Z   set-safe-directory: true
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4866551Z   allow-unsafe-pr-checkout: false
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.4867117Z ##[endgroup]
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.8610542Z Syncing repository: bennyistanto/sentinel1-ship-detection
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.8618050Z ##[group]Getting Git version info
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.8621363Z Working directory is '/home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection'
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.8632921Z [command]/usr/bin/git version
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.8804267Z git version 2.56.1
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.8826169Z ##[endgroup]
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.8839188Z Temporarily overriding HOME='/home/runner/work/_temp/3590a252-a8d4-449e-ba22-68883843c9b9' before making global git config changes
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.8861276Z Adding repository directory to the temporary git global config as a safe directory
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.8878862Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.8958381Z Deleting the contents of '/home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection'
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.8966229Z ##[group]Determining repository object format
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.8971014Z ##[endgroup]
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.8975329Z ##[group]Initializing the repository
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.8984850Z [command]/usr/bin/git init /home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9182236Z hint: Using 'master' as the name for the initial branch. This default branch name
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9190898Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9196558Z hint: to use in all of your new repositories, which will suppress this warning,
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9206271Z hint: call:
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9208252Z hint:
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9210852Z hint: 	git config --global init.defaultBranch <name>
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9213774Z hint:
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9216963Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9222881Z hint: 'development'. The just-created branch can be renamed via this command:
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9226922Z hint:
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9229797Z hint: 	git branch -m <name>
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9232410Z hint:
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9235799Z hint: Disable this message with "git config set advice.defaultBranchName false"
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9242644Z Initialized empty Git repository in /home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/.git/
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9253840Z [command]/usr/bin/git remote add origin https://github.com/bennyistanto/sentinel1-ship-detection
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9315513Z ##[endgroup]
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9318963Z ##[group]Disabling automatic garbage collection
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9322429Z [command]/usr/bin/git config --local gc.auto 0
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9576144Z ##[endgroup]
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9580748Z ##[group]Setting up auth
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9583683Z Removing SSH command configuration
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9587864Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:24.9598888Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.1231068Z Removing HTTP extra header
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.1235831Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.1248670Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.1260801Z Removing includeIf entries pointing to credentials config files
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.1265188Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.1278069Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.1297835Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-c7e2068d-2c73-4fcd-a78b-cf719639ccd2.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.1312369Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/.git.path /home/runner/work/_temp/git-credentials-c7e2068d-2c73-4fcd-a78b-cf719639ccd2.config
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.1347175Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c7e2068d-2c73-4fcd-a78b-cf719639ccd2.config
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.1403492Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c7e2068d-2c73-4fcd-a78b-cf719639ccd2.config
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.1474091Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c7e2068d-2c73-4fcd-a78b-cf719639ccd2.config
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.1559635Z ##[endgroup]
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.1578818Z ##[group]Fetching the repository
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.1585616Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b7f1022f3367a52937dfe12420ff2665516f0e5:refs/remotes/origin/main
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.5330596Z From https://github.com/bennyistanto/sentinel1-ship-detection
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.5340513Z  * [new ref]         7b7f1022f3367a52937dfe12420ff2665516f0e5 -> origin/main
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.5343972Z [command]/usr/bin/git branch --list --remote origin/main
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.5394189Z   origin/main
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.5397410Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.5436854Z 7b7f1022f3367a52937dfe12420ff2665516f0e5
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.5442293Z ##[endgroup]
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.5443859Z ##[group]Determining the checkout info
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.5445596Z ##[endgroup]
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.5447541Z [command]/usr/bin/git sparse-checkout disable
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.5528107Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.5577807Z ##[group]Checking out the ref
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.5582737Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.6057749Z Switched to a new branch 'main'
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.6069130Z branch 'main' set up to track 'origin/main'.
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.6154044Z ##[endgroup]
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.6200971Z [command]/usr/bin/git log -1 --format=%H
+conda	Run actions/checkout@v7.0.1	2026-12-09T08:26:25.6217621Z 7b7f1022f3367a52937dfe12420ff2665516f0e5
+conda	Run mamba-org/setup-micromamba@v3.2.1	﻿2026-12-09T08:26:25.6442829Z ##[group]Run mamba-org/setup-micromamba@v3.2.1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:25.6443304Z with:
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:25.6443592Z   environment-name: ships
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:25.6444120Z   create-args: -c conda-forge python=3.14 gdal=3.12.3 numpy=2.5.4 scipy=1.18.1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:25.6444654Z   cache-environment: false
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:25.6444981Z ##[endgroup]
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:25.8126650Z Will download micromamba to /home/runner/micromamba-bin/micromamba
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.5030653Z ##[group]Install micromamba
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.6978669Z micromamba installed to /home/runner/micromamba-bin/micromamba
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.6979986Z ##[endgroup]
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.6980416Z Adding conda-forge to condarc channels ...
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.6991082Z ##[group]Initialize micromamba for bash.
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7006628Z [command]/home/runner/micromamba-bin/micromamba shell init -s bash -r /home/runner/micromamba --log-level warning --rc-file /home/runner/work/_temp/setup-micromamba/.condarc
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7169788Z Running `shell init`, which:
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7174826Z  - modifies RC file: "/home/runner/.bashrc"
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7175903Z  - generates config for root prefix: ^[[1m"/home/runner/micromamba"^[[0m
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7177031Z  - sets mamba executable to: ^[[1m"/home/runner/micromamba-bin/micromamba"^[[0m
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7177943Z The following has been added in your "/home/runner/.bashrc" file
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7178458Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7178640Z # >>> mamba initialize >>>
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7179963Z # !! Contents within this block are managed by 'micromamba shell init' !!
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7180532Z export MAMBA_EXE='/home/runner/micromamba-bin/micromamba';
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7180944Z export MAMBA_ROOT_PREFIX='/home/runner/micromamba';
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7181491Z __mamba_setup="$("$MAMBA_EXE" shell hook --shell bash --root-prefix "$MAMBA_ROOT_PREFIX" 2> /dev/null)"
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7181983Z if [ $? -eq 0 ]; then
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7182226Z     eval "$__mamba_setup"
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7182456Z else
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7186286Z     alias micromamba="$MAMBA_EXE"  # Fallback on help from micromamba activate
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7186701Z fi
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7186905Z unset __mamba_setup
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7187209Z # <<< mamba initialize <<<
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7187363Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7190050Z Moving mamba initialize block to .bash_profile
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7194783Z ##[endgroup]
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7220664Z ##[group]Install environment `ships`
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7226337Z [command]/home/runner/micromamba-bin/micromamba create -y -r /home/runner/micromamba -n ships -c conda-forge python=3.14 gdal=3.12.3 numpy=2.5.4 scipy=1.18.1 --log-level warning --rc-file /home/runner/work/_temp/setup-micromamba/.condarc
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.7650394Z Fetch Shard Index for conda-forge/linux-64                                                      ⧖ Starting
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.8031066Z Fetch Shard Index for conda-forge/linux-64                                                ✔ Done (0.0 sec)
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.8034544Z Fetch Shard Index for conda-forge/noarch                                                        ⧖ Starting
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.8472040Z Fetch Shard Index for conda-forge/noarch                                                  ✔ Done (0.0 sec)
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:27.8476572Z Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:36.2404250Z Fetching and Parsing Packages' Shards                                                     ✔ Done (8.4 sec)
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:36.6848979Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:36.6850792Z Resolving Environment                                                                           ⧖ Starting
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.0997049Z Resolving Environment                                                                     ✔ Done (0.4 sec)
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1010101Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1010532Z Transaction
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1010990Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1011346Z   Prefix: /home/runner/micromamba/envs/ships
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1011903Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1012590Z   Updating specs:
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1012832Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1012974Z    - python=3.14
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1013327Z    - gdal=3.12.3
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1013674Z    - numpy=2.5.4
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1014018Z    - scipy=1.18.1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1014363Z    - pip
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1014560Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1014567Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1683175Z   Package                  Version  Build                 Channel          Size
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1690750Z ─────────────────────────────────────────────────────────────────────────────────
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1691614Z   Install:
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1692577Z ─────────────────────────────────────────────────────────────────────────────────
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1693242Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1693719Z   + _openmp_mutex              4.5  20_gnu                conda-forge      29kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1694637Z   + blosc                   1.21.7  hb29c23e_1            conda-forge      54kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1695528Z   + bzip2                    1.0.8  hda65f42_10           conda-forge     258kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1696459Z   + c-ares                  1.34.9  hebe6cf0_0            conda-forge     234kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1697386Z   + ca-certificates     2026.11.20  hbd8a1cb_0            conda-forge     124kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1698302Z   + freexl                   2.0.0  h1f12c17_3            conda-forge      62kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1699382Z   + gdal                    3.12.3  py314hd76b233_4       conda-forge       2MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1700254Z   + geos                    3.14.1  h55b0958_0            conda-forge       2MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1701104Z   + giflib                   5.2.2  ha257d8a_1            conda-forge      77kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1701949Z   + icu                       79.1  py314hb486520_0       conda-forge      15MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1702789Z   + json-c                    0.18  hebe6cf0_2            conda-forge      90kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1703647Z   + keyutils                 1.6.3  h7cc23a3_1            conda-forge     135kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1704867Z   + krb5                    1.22.3  hcdfc7bb_1            conda-forge       1MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1705803Z   + ld_impl_linux-64        2.46.1  default_hbd61a6d_103  conda-forge     742kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1706690Z   + lerc                     4.3.0  he78707d_0            conda-forge     270kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1707582Z   + libarchive              3.8.11  gpl_h3152399_100      conda-forge     879kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1708493Z   + libblas                 3.11.0  12_h4a7cf45_openblas  conda-forge      18kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1709614Z   + libbrotlicommon          1.2.1  h39a168f_1            conda-forge      81kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1710569Z   + libbrotlidec             1.2.1  ha411449_1            conda-forge      35kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1711577Z   + libbrotlienc             1.2.1  h018ffa1_1            conda-forge     298kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1712562Z   + libcblas                3.11.0  12_h0358290_openblas  conda-forge      18kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1713461Z   + libcurl                 8.23.0  ha042cf0_0            conda-forge     506kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1714375Z   + libdeflate                1.25  hd45a770_1            conda-forge      74kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1715280Z   + libedit           3.1.20260512  pl5321h373387f_0      conda-forge     136kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1716160Z   + libev                     4.33  h280c20c_3            conda-forge      43kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1717016Z   + libexpat                2.11.0  hd2095e1_0            conda-forge      84kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1717906Z   + libffi                   3.7.0  h81df57d_1            conda-forge      68kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1718811Z   + libgcc                  16.2.0  ha9f2e26_7            conda-forge       1MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1719884Z   + libgdal-core            3.12.3  h4f65170_4            conda-forge      13MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1720804Z   + libgfortran             16.2.0  h69a702a_7            conda-forge      29kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1721757Z   + libgfortran5            16.2.0  h6b99dfc_7            conda-forge       3MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1723198Z   + libgomp                 16.2.0  he0feb66_7            conda-forge     641kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1726694Z   + libhwy                   1.4.0  h57c4cff_2            conda-forge       1MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1727643Z   + libiconv                  1.18  h0cb94f2_3            conda-forge     789kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1728590Z   + libjpeg-turbo            3.2.1  h7cc23a3_0            conda-forge     654kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1729649Z   + libjxl                  0.11.2  h174a0a3_1            conda-forge       2MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1730488Z   + libkml                   1.3.0  h813e83d_1024         conda-forge     416kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1731507Z   + liblapack               3.11.0  12_h47877c9_openblas  conda-forge      18kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1732433Z   + liblzma                  5.8.5  h7cc23a3_0            conda-forge     116kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1733331Z   + libmpdec                 4.0.0  hb03c661_2            conda-forge      93kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1734263Z   + libnghttp2              1.71.0  hc5e5977_1            conda-forge     823kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1735262Z   + libnsl                   2.0.1  hb9d3cd8_1            conda-forge      34kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1736189Z   + libopenblas             0.3.34  pthreads_hf13c14d_2   conda-forge       7MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1737293Z   + libpng                  1.6.59  h922cc85_0            conda-forge     317kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1738175Z   + libpsl                  0.23.1  h7fe8442_2            conda-forge      73kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1739054Z   + libpython              3.14.10  hd51c5da_100_cp314    conda-forge      11MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1740140Z   + librttopo                1.1.0  h55b0958_21           conda-forge     234kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1741075Z   + libspatialite            5.1.0  gpl_h03b4e02_121      conda-forge       4MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1741987Z   + libsqlite               3.55.0  hf739112_0            conda-forge       1MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1742877Z   + libssh2                 1.11.1  h1814cea_3            conda-forge     312kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1744110Z   + libstdcxx               16.2.0  h934c35e_7            conda-forge       7MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1745004Z   + libtiff                  4.7.2  hcc2c06a_1            conda-forge     460kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1745911Z   + libuuid                 2.42.4  hcfc3c73_1            conda-forge      36kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1746810Z   + libwebp-base             1.6.0  hd42ef1d_1            conda-forge     428kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1747710Z   + libxml2                 2.15.4  he62e462_2            conda-forge      47kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1748566Z   + libxml2-16              2.15.4  h8e18bcb_2            conda-forge     570kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1749627Z   + libxml2-devel           2.15.4  he62e462_2            conda-forge      81kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1750529Z   + libzlib                  1.3.2  hc0fcb76_4            conda-forge      64kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1751381Z   + lz4-c                   1.10.0  hee9eb32_2            conda-forge     182kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1752226Z   + lzo                       2.10  hebe6cf0_1003         conda-forge     192kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1753096Z   + minizip                  4.2.2  haac24f3_1            conda-forge     567kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1754003Z   + muparser                 2.3.5  hee9eb32_1            conda-forge     233kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1754986Z   + ncurses                    6.6  hdb14827_1            conda-forge     911kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1755837Z   + numpy                    2.5.4  py314hd3a7d6b_0       conda-forge       9MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1756704Z   + openssl                  3.6.5  h781a0a9_0            conda-forge       3MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1757553Z   + pcre2                    10.47  h8b3dc9c_1            conda-forge       1MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1758429Z   + pip                       26.3  pyh145f28c_0          conda-forge       1MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1759442Z   + proj                     9.8.1  he0df7b0_0            conda-forge       4MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1760550Z   + python                 3.14.10  hcd007b5_100_cp314    conda-forge      27MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1761428Z   + python_abi                3.14  9_cp314               conda-forge       7kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1762306Z   + readline                   8.3  hd6e31c0_1            conda-forge     349kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1763183Z   + scipy                   1.18.1  py314hd3a7d6b_5       conda-forge      18MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1764044Z   + snappy                   1.3.1  h7edda9a_2            conda-forge      48kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1764892Z   + sqlite                  3.55.0  h3eb755c_0            conda-forge     230kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1765916Z   + tk                      8.6.13  noxft_h1df4ec4_4      conda-forge       4MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1774238Z   + tzdata                   2026e  h5d301ff_0            conda-forge     119kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1775365Z   + uriparser                1.0.3  hd2095e1_0            conda-forge      59kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1778484Z   + xerces-c                 3.3.0  h247290e_3            conda-forge       2MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1779775Z   + zlib                     1.3.2  hc0fcb76_4            conda-forge      97kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1781051Z   + zstd                     1.5.7  hb78ec9c_7            conda-forge     601kB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1781663Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1781939Z   Summary:
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1782270Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1782576Z   Install: 80 packages
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1782965Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1783264Z   Total download: 152MB
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1783661Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1784313Z ─────────────────────────────────────────────────────────────────────────────────
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1784950Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1785110Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1786511Z warning  libmamba Security Warning: This transaction includes executing package scripts (pre/post-link/unlink) if present. These scripts can contain arbitrary code. Please ensure you trust the package sources.
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1788075Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:37.1788371Z Transaction starting
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.6813757Z Linking ca-certificates-2026.11.20-hbd8a1cb_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.6830800Z Linking python_abi-3.14-9_cp314
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.6849996Z Linking tzdata-2026e-h5d301ff_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7166000Z Linking libgomp-16.2.0-he0feb66_7
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7176171Z Linking libzlib-1.3.2-hc0fcb76_4
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7184316Z Linking _openmp_mutex-4.5-20_gnu
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7204466Z Linking zlib-1.3.2-hc0fcb76_4
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7216032Z Linking zstd-1.5.7-hb78ec9c_7
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7235953Z Linking libgcc-16.2.0-ha9f2e26_7
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7252065Z Linking ld_impl_linux-64-2.46.1-default_hbd61a6d_103
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7393151Z Linking lzo-2.10-hebe6cf0_1003
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7414492Z Linking libbrotlicommon-1.2.1-h39a168f_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7428732Z Linking libuuid-2.42.4-hcfc3c73_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7441071Z Linking libffi-3.7.0-h81df57d_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7454755Z Linking libmpdec-4.0.0-hb03c661_2
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7463118Z Linking tk-8.6.13-noxft_h1df4ec4_4
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7743556Z Linking json-c-0.18-hebe6cf0_2
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7764220Z Linking libwebp-base-1.6.0-hd42ef1d_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7794574Z Linking libpng-1.6.59-h922cc85_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7817149Z Linking libiconv-1.18-h0cb94f2_3
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7873311Z Linking libdeflate-1.25-hd45a770_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7886863Z Linking libexpat-2.11.0-hd2095e1_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7895507Z Linking libjpeg-turbo-3.2.1-h7cc23a3_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:40.7926513Z Linking ncurses-6.6-hdb14827_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:41.9888875Z Linking libev-4.33-h280c20c_3
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:41.9904737Z Linking keyutils-1.6.3-h7cc23a3_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:41.9947848Z Linking bzip2-1.0.8-hda65f42_10
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:41.9967613Z Linking c-ares-1.34.9-hebe6cf0_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.0070760Z Linking giflib-5.2.2-ha257d8a_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.0090137Z Linking liblzma-5.8.5-h7cc23a3_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.0098191Z Linking libnsl-2.0.1-hb9d3cd8_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.0112438Z Linking openssl-3.6.5-h781a0a9_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.0301523Z Linking libstdcxx-16.2.0-h934c35e_7
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.0311419Z Linking libgfortran5-16.2.0-h6b99dfc_7
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.0322129Z Linking libpython-3.14.10-hd51c5da_100_cp314
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.1040246Z Linking libbrotlienc-1.2.1-h018ffa1_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.1066443Z Linking libbrotlidec-1.2.1-ha411449_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.1067456Z Linking readline-8.3-hd6e31c0_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.1100408Z Linking libedit-3.1.20260512-pl5321h373387f_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.1157711Z Linking pcre2-10.47-h8b3dc9c_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.1295456Z Linking libssh2-1.11.1-h1814cea_3
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.1417285Z Linking minizip-4.2.2-haac24f3_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.1473211Z Linking icu-79.1-py314hb486520_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.1656661Z Linking geos-3.14.1-h55b0958_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.1953197Z Linking snappy-1.3.1-h7edda9a_2
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.1984795Z Linking libhwy-1.4.0-h57c4cff_2
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2031455Z Linking uriparser-1.0.3-hd2095e1_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2045681Z Linking lz4-c-1.10.0-hee9eb32_2
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2065280Z Linking muparser-2.3.5-hee9eb32_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2084976Z Linking lerc-4.3.0-he78707d_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2095305Z Linking libnghttp2-1.71.0-hc5e5977_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2108473Z Linking libgfortran-16.2.0-h69a702a_7
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2115193Z Linking krb5-1.22.3-hcdfc7bb_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2274139Z Linking freexl-2.0.0-h1f12c17_3
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2284802Z Linking libxml2-16-2.15.4-h8e18bcb_2
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2315062Z Linking libpsl-0.23.1-h7fe8442_2
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2327398Z Linking libsqlite-3.55.0-hf739112_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2373965Z Linking xerces-c-3.3.0-h247290e_3
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2614498Z Linking librttopo-1.1.0-h55b0958_21
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2626843Z Linking libjxl-0.11.2-h174a0a3_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2655035Z Linking libkml-1.3.0-h813e83d_1024
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2674599Z Linking blosc-1.21.7-hb29c23e_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2685510Z Linking libtiff-4.7.2-hcc2c06a_1
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2709612Z Linking libopenblas-0.3.34-pthreads_hf13c14d_2
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2719941Z Linking libxml2-2.15.4-he62e462_2
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2730564Z Linking libcurl-8.23.0-ha042cf0_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2762353Z Linking sqlite-3.55.0-h3eb755c_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.2769393Z Linking python-3.14.10-hcd007b5_100_cp314
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.4557151Z Linking libblas-3.11.0-12_h4a7cf45_openblas
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.5175998Z Linking libxml2-devel-2.15.4-he62e462_2
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.5220052Z Linking libarchive-3.8.11-gpl_h3152399_100
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.5258317Z Linking proj-9.8.1-he0df7b0_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.5387543Z Linking libcblas-3.11.0-12_h0358290_openblas
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.5997932Z Linking liblapack-3.11.0-12_h47877c9_openblas
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.6602731Z Linking libspatialite-5.1.0-gpl_h03b4e02_121
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.6630910Z Linking numpy-2.5.4-py314hd3a7d6b_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.7389980Z Linking libgdal-core-3.12.3-h4f65170_4
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.8404253Z Linking scipy-1.18.1-py314hd3a7d6b_5
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.9187496Z Linking gdal-3.12.3-py314hd76b233_4
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:42.9356300Z Linking pip-26.3-pyh145f28c_0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8615716Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8620792Z Transaction finished
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8636064Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8636777Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8637587Z To activate this environment, use:
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8638247Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8638930Z     micromamba activate ships
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8639734Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8640507Z Or to execute a single command in this environment, use:
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8643179Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8643401Z     micromamba run -n ships mycommand
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8643826Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8767677Z ##[endgroup]
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8768717Z Adding environment ships to auto-activate bash ...
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8776415Z Generating micromamba run shell.
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8808565Z ##[endgroup]
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8913712Z Set environment variables.
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8921993Z ##[group]micromamba info
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8927194Z [command]/home/runner/micromamba-bin/micromamba info -r /home/runner/micromamba -n ships
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8976978Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8977442Z        libmamba version : 2.10.0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8978500Z      micromamba version : 2.10.0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8980052Z            curl version : libcurl/8.23.0 OpenSSL/3.5.9 zlib/1.3.2 zstd/1.5.7 libpsl/0.23.1 libssh2/1.11.1 nghttp2/1.68.1 mit-krb5/1.22.2
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8982021Z      libarchive version : libarchive 3.8.9 zlib/1.3.2 bz2lib/1.0.8 libzstd/1.5.7 libb2/bundled
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8983223Z        envs directories : /home/runner/micromamba/envs
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8984374Z           package cache : /home/runner/micromamba/pkgs
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8985289Z                           /home/runner/.mamba/pkgs
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8986349Z             environment : ships
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8987118Z            env location : /home/runner/micromamba/envs/ships
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8988231Z       user config files : /home/runner/.mambarc
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8989431Z  populated config files : /home/runner/work/_temp/setup-micromamba/.condarc
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8990761Z        virtual packages : __unix=0=0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8991478Z                           __linux=7.0.0=0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8992480Z                           __glibc=2.39=0
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.8997505Z                           __archspec=1=x86_64_v3
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.9000684Z                channels : https://conda.anaconda.org/conda-forge/linux-64
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.9001779Z                           https://conda.anaconda.org/conda-forge/noarch
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.9004988Z        base environment : /home/runner/micromamba
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.9005534Z                platform : linux-64
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.9006615Z ##[endgroup]
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.9007360Z ##[group]micromamba list
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:43.9008333Z [command]/home/runner/micromamba-bin/micromamba list -r /home/runner/micromamba -n ships
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1597407Z List of packages in environment: "/home/runner/micromamba/envs/ships"
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1604367Z 
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1611056Z   Name              Version       Build                 Channel    
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1614198Z ─────────────────────────────────────────────────────────────────────
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1617946Z   _openmp_mutex     4.5           20_gnu                conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1619556Z   blosc             1.21.7        hb29c23e_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1620888Z   bzip2             1.0.8         hda65f42_10           conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1621756Z   c-ares            1.34.9        hebe6cf0_0            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1622921Z   ca-certificates   2026.11.20    hbd8a1cb_0            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1625209Z   freexl            2.0.0         h1f12c17_3            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1626065Z   gdal              3.12.3        py314hd76b233_4       conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1627168Z   geos              3.14.1        h55b0958_0            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1630094Z   giflib            5.2.2         ha257d8a_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1630763Z   icu               79.1          py314hb486520_0       conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1631333Z   json-c            0.18          hebe6cf0_2            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1631903Z   keyutils          1.6.3         h7cc23a3_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1632466Z   krb5              1.22.3        hcdfc7bb_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1633062Z   ld_impl_linux-64  2.46.1        default_hbd61a6d_103  conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1633665Z   lerc              4.3.0         he78707d_0            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1634224Z   libarchive        3.8.11        gpl_h3152399_100      conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1634607Z   libblas           3.11.0        12_h4a7cf45_openblas  conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1634998Z   libbrotlicommon   1.2.1         h39a168f_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1635423Z   libbrotlidec      1.2.1         ha411449_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1635831Z   libbrotlienc      1.2.1         h018ffa1_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1636481Z   libcblas          3.11.0        12_h0358290_openblas  conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1636868Z   libcurl           8.23.0        ha042cf0_0            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1637238Z   libdeflate        1.25          hd45a770_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1637617Z   libedit           3.1.20260512  pl5321h373387f_0      conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1637993Z   libev             4.33          h280c20c_3            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1638348Z   libexpat          2.11.0        hd2095e1_0            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1638707Z   libffi            3.7.0         h81df57d_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1639062Z   libgcc            16.2.0        ha9f2e26_7            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1640096Z   libgdal-core      3.12.3        h4f65170_4            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1640814Z   libgfortran       16.2.0        h69a702a_7            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1641557Z   libgfortran5      16.2.0        h6b99dfc_7            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1642208Z   libgomp           16.2.0        he0feb66_7            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1642812Z   libhwy            1.4.0         h57c4cff_2            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1643444Z   libiconv          1.18          h0cb94f2_3            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1644102Z   libjpeg-turbo     3.2.1         h7cc23a3_0            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1644740Z   libjxl            0.11.2        h174a0a3_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1645336Z   libkml            1.3.0         h813e83d_1024         conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1645973Z   liblapack         3.11.0        12_h47877c9_openblas  conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1646601Z   liblzma           5.8.5         h7cc23a3_0            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1647246Z   libmpdec          4.0.0         hb03c661_2            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1647900Z   libnghttp2        1.71.0        hc5e5977_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1648743Z   libnsl            2.0.1         hb9d3cd8_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1649547Z   libopenblas       0.3.34        pthreads_hf13c14d_2   conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1650196Z   libpng            1.6.59        h922cc85_0            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1650803Z   libpsl            0.23.1        h7fe8442_2            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1651435Z   libpython         3.14.10       hd51c5da_100_cp314    conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1652081Z   librttopo         1.1.0         h55b0958_21           conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1652726Z   libspatialite     5.1.0         gpl_h03b4e02_121      conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1653409Z   libsqlite         3.55.0        hf739112_0            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1654033Z   libssh2           1.11.1        h1814cea_3            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1654673Z   libstdcxx         16.2.0        h934c35e_7            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1655322Z   libtiff           4.7.2         hcc2c06a_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1655964Z   libuuid           2.42.4        hcfc3c73_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1656613Z   libwebp-base      1.6.0         hd42ef1d_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1657252Z   libxml2           2.15.4        he62e462_2            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1657866Z   libxml2-16        2.15.4        h8e18bcb_2            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1658510Z   libxml2-devel     2.15.4        he62e462_2            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1659405Z   libzlib           1.3.2         hc0fcb76_4            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1660021Z   lz4-c             1.10.0        hee9eb32_2            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1660595Z   lzo               2.10          hebe6cf0_1003         conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1661194Z   minizip           4.2.2         haac24f3_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1661831Z   muparser          2.3.5         hee9eb32_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1662660Z   ncurses           6.6           hdb14827_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1663273Z   numpy             2.5.4         py314hd3a7d6b_0       conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1663895Z   openssl           3.6.5         h781a0a9_0            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1664515Z   pcre2             10.47         h8b3dc9c_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1665091Z   pip               26.3          pyh145f28c_0          conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1665650Z   proj              9.8.1         he0df7b0_0            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1666242Z   python            3.14.10       hcd007b5_100_cp314    conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1666862Z   python_abi        3.14          9_cp314               conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1667479Z   readline          8.3           hd6e31c0_1            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1668101Z   scipy             1.18.1        py314hd3a7d6b_5       conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1668685Z   snappy            1.3.1         h7edda9a_2            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1669891Z   sqlite            3.55.0        h3eb755c_0            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1670518Z   tk                8.6.13        noxft_h1df4ec4_4      conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1671126Z   tzdata            2026e         h5d301ff_0            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1671757Z   uriparser         1.0.3         hd2095e1_0            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1672396Z   xerces-c          3.3.0         h247290e_3            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1672999Z   zlib              1.3.2         hc0fcb76_4            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1673590Z   zstd              1.5.7         hb78ec9c_7            conda-forge
+conda	Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:26:44.1674436Z ##[endgroup]
+conda	Versions	﻿2026-12-09T08:26:44.1804574Z ##[group]Run python -c "import numpy, scipy; from osgeo import gdal; print('numpy', numpy.__version__, 'scipy', scipy.__version__, 'gdal', gdal.__version__)"
+conda	Versions	2026-12-09T08:26:44.1805661Z ^[[36;1mpython -c "import numpy, scipy; from osgeo import gdal; print('numpy', numpy.__version__, 'scipy', scipy.__version__, 'gdal', gdal.__version__)"^[[0m
+conda	Versions	2026-12-09T08:26:44.1852397Z shell: /usr/bin/bash -el {0}
+conda	Versions	2026-12-09T08:26:44.1852661Z env:
+conda	Versions	2026-12-09T08:26:44.1852890Z   MAMBA_ROOT_PREFIX: /home/runner/micromamba
+conda	Versions	2026-12-09T08:26:44.1853237Z   MAMBA_EXE: /home/runner/micromamba-bin/micromamba
+conda	Versions	2026-12-09T08:26:44.1853610Z   CONDARC: /home/runner/work/_temp/setup-micromamba/.condarc
+conda	Versions	2026-12-09T08:26:44.1853941Z ##[endgroup]
+conda	Versions	2026-12-09T08:26:44.6058225Z numpy 2.5.4 scipy 1.18.1 gdal 3.12.3
+conda	Run steps 1 to 9	﻿2026-12-09T08:26:44.6322050Z ##[group]Run set -o pipefail
+conda	Run steps 1 to 9	2026-12-09T08:26:44.6322395Z ^[[36;1mset -o pipefail^[[0m
+conda	Run steps 1 to 9	2026-12-09T08:26:44.6322707Z ^[[36;1mID=(); if [ -n "$SCENE" ]; then ID=(--id "$SCENE"); fi^[[0m
+conda	Run steps 1 to 9	2026-12-09T08:26:44.6323206Z ^[[36;1mpython tools/run.py --work /tmp/run --days "$DAYS" "${ID[@]}" 2>&1 | tee /tmp/run.log^[[0m
+conda	Run steps 1 to 9	2026-12-09T08:26:44.6366292Z shell: /usr/bin/bash -el {0}
+conda	Run steps 1 to 9	2026-12-09T08:26:44.6366552Z env:
+conda	Run steps 1 to 9	2026-12-09T08:26:44.6366796Z   MAMBA_ROOT_PREFIX: /home/runner/micromamba
+conda	Run steps 1 to 9	2026-12-09T08:26:44.6367148Z   MAMBA_EXE: /home/runner/micromamba-bin/micromamba
+conda	Run steps 1 to 9	2026-12-09T08:26:44.6367540Z   CONDARC: /home/runner/work/_temp/setup-micromamba/.condarc
+conda	Run steps 1 to 9	2026-12-09T08:26:44.6368166Z   CDSE_S3_ACCESS_KEY: ***
+conda	Run steps 1 to 9	2026-12-09T08:26:44.6368506Z   CDSE_S3_SECRET_KEY: ***
+conda	Run steps 1 to 9	2026-12-09T08:26:44.6368834Z   SCENE: S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG
+conda	Run steps 1 to 9	2026-12-09T08:26:44.6369191Z   DAYS: 40
+conda	Run steps 1 to 9	2026-12-09T08:26:44.6369713Z ##[endgroup]
+conda	Run steps 1 to 9	2026-12-09T08:26:45.1278173Z --- frozen pipeline: /home/runner/micromamba/envs/ships/bin/python /home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/tools/check_frozen.py /home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/checks/M2_frozen.json
+conda	Run steps 1 to 9	2026-12-09T08:26:45.1788786Z   same     tools/calibrate.py
+conda	Run steps 1 to 9	2026-12-09T08:26:45.1789934Z   same     tools/env_file.py
+conda	Run steps 1 to 9	2026-12-09T08:26:45.1790688Z   same     tools/search_scenes.py
+conda	Run steps 1 to 9	2026-12-09T08:26:45.1791341Z   same     tools/detect.py
+conda	Run steps 1 to 9	2026-12-09T08:26:45.1792066Z   same     tools/points.py
+conda	Run steps 1 to 9	2026-12-09T08:26:45.1792672Z   same     tools/ambiguity.py
+conda	Run steps 1 to 9	2026-12-09T08:26:45.1793306Z   same     inputs/land_osm.geojson
+conda	Run steps 1 to 9	2026-12-09T08:26:45.1793998Z all 7 files as frozen on 2026-12-09
+conda	Run steps 1 to 9	2026-12-09T08:26:45.1860084Z     0.1 s, work folder 0.0 MB
+conda	Run steps 1 to 9	2026-12-09T08:26:46.3011756Z --- 1 search: 7 COG scenes over the Malacca point in the last 40 days
+conda	Run steps 1 to 9	2026-12-09T08:26:46.3020328Z     scene S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG
+conda	Run steps 1 to 9	2026-12-09T08:26:46.3021820Z     S3    /vsis3/eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2026/11/07/S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG.SAFE
+conda	Run steps 1 to 9	2026-12-09T08:26:46.3025053Z --- 3-4 calibrate VV: /home/runner/micromamba/envs/ships/bin/python /home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/tools/calibrate.py /vsis3/eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2026/11/07/S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG.SAFE VV --bbox --out box_sigma0_VV.tif
+conda	Run steps 1 to 9	2026-12-09T08:27:09.8076874Z written:  box_sigma0_VV.tif  11394 x 9065 of 25547 x 16769, window from column 5730, line 7251, 23 s
+conda	Run steps 1 to 9	2026-12-09T08:27:09.8077935Z network:  118.5 MB in 60 requests
+conda	Run steps 1 to 9	2026-12-09T08:27:09.8078826Z pixels where the noise was larger than the signal (set to 0): 5234763 of 103286610 (5.07 %)
+conda	Run steps 1 to 9	2026-12-09T08:27:09.8566443Z     23.6 s, work folder 338.3 MB
+conda	Run steps 1 to 9	2026-12-09T08:27:09.8571312Z --- 3 calibrate VV, noise kept: /home/runner/micromamba/envs/ships/bin/python /home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/tools/calibrate.py /vsis3/eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2026/11/07/S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG.SAFE VV --bbox --keep-noise --out box_sigma0n_VV.tif
+conda	Run steps 1 to 9	2026-12-09T08:27:31.6803549Z written:  box_sigma0n_VV.tif  11394 x 9065 of 25547 x 16769, window from column 5730, line 7251, 22 s
+conda	Run steps 1 to 9	2026-12-09T08:27:31.6820021Z network:  118.1 MB in 59 requests
+conda	Run steps 1 to 9	2026-12-09T08:27:31.7280188Z     21.9 s, work folder 672.7 MB
+conda	Run steps 1 to 9	2026-12-09T08:27:31.7292051Z --- 3-4 calibrate VH: /home/runner/micromamba/envs/ships/bin/python /home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/tools/calibrate.py /vsis3/eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2026/11/07/S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG.SAFE VH --bbox --out box_sigma0_VH.tif
+conda	Run steps 1 to 9	2026-12-09T08:27:57.0233720Z written:  box_sigma0_VH.tif  11394 x 9065 of 25547 x 16769, window from column 5730, line 7251, 25 s
+conda	Run steps 1 to 9	2026-12-09T08:27:57.0252383Z network:  100.8 MB in 59 requests
+conda	Run steps 1 to 9	2026-12-09T08:27:57.0272462Z pixels where the noise was larger than the signal (set to 0): 50380594 of 103286610 (48.78 %)
+conda	Run steps 1 to 9	2026-12-09T08:27:57.0773023Z     25.3 s, work folder 943.6 MB
+conda	Run steps 1 to 9	2026-12-09T08:27:57.0776072Z --- 3 calibrate VH, noise kept: /home/runner/micromamba/envs/ships/bin/python /home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/tools/calibrate.py /vsis3/eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2026/11/07/S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG.SAFE VH --bbox --keep-noise --out box_sigma0n_VH.tif
+conda	Run steps 1 to 9	2026-12-09T08:28:18.3347824Z written:  box_sigma0n_VH.tif  11394 x 9065 of 25547 x 16769, window from column 5730, line 7251, 21 s
+conda	Run steps 1 to 9	2026-12-09T08:28:18.3349135Z network:  100.4 MB in 58 requests
+conda	Run steps 1 to 9	2026-12-09T08:28:18.3849127Z     21.3 s, work folder 1273.1 MB
+conda	Run steps 1 to 9	2026-12-09T08:28:18.3851717Z --- 5 georeference sigma0_VV: gdalwarp -q -overwrite -tps -t_srs EPSG:32647 -te 638910 259800 739100 331830 -tr 10 10 -r near -dstnodata nan -multi -wo NUM_THREADS=ALL_CPUS -co TILED=YES -co COMPRESS=ZSTD -co PREDICTOR=3 box_sigma0_VV.tif utm_sigma0_VV.tif
+conda	Run steps 1 to 9	2026-12-09T08:28:26.1531255Z     7.8 s, work folder 1509.3 MB
+conda	Run steps 1 to 9	2026-12-09T08:28:26.1533865Z --- 5 georeference sigma0_VH: gdalwarp -q -overwrite -tps -t_srs EPSG:32647 -te 638910 259800 739100 331830 -tr 10 10 -r near -dstnodata nan -multi -wo NUM_THREADS=ALL_CPUS -co TILED=YES -co COMPRESS=ZSTD -co PREDICTOR=3 box_sigma0_VH.tif utm_sigma0_VH.tif
+conda	Run steps 1 to 9	2026-12-09T08:28:35.9451340Z     9.8 s, work folder 1696.1 MB
+conda	Run steps 1 to 9	2026-12-09T08:28:35.9453887Z --- 5 georeference sigma0n_VV: gdalwarp -q -overwrite -tps -t_srs EPSG:32647 -te 638910 259800 739100 331830 -tr 10 10 -r near -dstnodata nan -multi -wo NUM_THREADS=ALL_CPUS -co TILED=YES -co COMPRESS=ZSTD -co PREDICTOR=3 box_sigma0n_VV.tif utm_sigma0n_VV.tif
+conda	Run steps 1 to 9	2026-12-09T08:28:43.4871879Z     7.5 s, work folder 1929.7 MB
+conda	Run steps 1 to 9	2026-12-09T08:28:43.4873794Z --- 5 georeference sigma0n_VH: gdalwarp -q -overwrite -tps -t_srs EPSG:32647 -te 638910 259800 739100 331830 -tr 10 10 -r near -dstnodata nan -multi -wo NUM_THREADS=ALL_CPUS -co TILED=YES -co COMPRESS=ZSTD -co PREDICTOR=3 box_sigma0n_VH.tif utm_sigma0n_VH.tif
+conda	Run steps 1 to 9	2026-12-09T08:28:51.0878762Z     7.6 s, work folder 2157.9 MB
+conda	Run steps 1 to 9	2026-12-09T08:28:51.0882843Z --- 6 land to UTM: ogr2ogr -overwrite -f GPKG land_utm.gpkg /home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/inputs/land_osm.geojson -nln land -t_srs EPSG:32647
+conda	Run steps 1 to 9	2026-12-09T08:28:51.1325172Z     0.0 s, work folder 2158.0 MB
+conda	Run steps 1 to 9	2026-12-09T08:28:51.1327019Z --- 6 land mask: gdal_rasterize -q -burn 1 -init 0 -a_nodata 255 -ot Byte -te 638910 259800 739100 331830 -tr 10 10 -co TILED=YES -co COMPRESS=ZSTD -l land land_utm.gpkg land.tif
+conda	Run steps 1 to 9	2026-12-09T08:28:51.3171868Z     0.2 s, work folder 2158.1 MB
+conda	Run steps 1 to 9	2026-12-09T08:28:51.3181025Z --- 6 distance from land: gdal_proximity -q land.tif distance.tif -values 1 -distunits GEO -maxdist 10000 -ot UInt16 -co TILED=YES -co COMPRESS=ZSTD
+conda	Run steps 1 to 9	2026-12-09T08:28:54.6323217Z     3.3 s, work folder 2163.5 MB
+conda	Run steps 1 to 9	2026-12-09T08:28:54.6331569Z --- 8 detect: /home/runner/micromamba/envs/ships/bin/python /home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/tools/detect.py utm_sigma0n_VV.tif utm_sigma0n_VH.tif distance.tif --channel vvvh --z 80 --out targets.tif --score-out score.tif
+conda	Run steps 1 to 9	2026-12-09T08:29:11.6689996Z vvvh: threshold z = 80.00; 3947 target pixels in 185 groups; 85 sea pixels without a score (ring under 0.25 sea)
+conda	Run steps 1 to 9	2026-12-09T08:29:11.6691147Z written: targets.tif
+conda	Run steps 1 to 9	2026-12-09T08:29:11.6691627Z written: score.tif
+conda	Run steps 1 to 9	2026-12-09T08:29:11.7045765Z     17.1 s, work folder 2407.2 MB
+conda	Run steps 1 to 9	2026-12-09T08:29:11.7056177Z --- 9 points: /home/runner/micromamba/envs/ships/bin/python /home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/tools/points.py targets.tif score.tif utm_sigma0_VV.tif utm_sigma0_VH.tif --scene /vsis3/eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2026/11/07/S1D_IW_GRDH_1SDV_20261107T113320_20261107T113345_005361_00A381_864C_COG.SAFE --out targets.gpkg
+conda	Run steps 1 to 9	2026-12-09T08:29:16.8352231Z z low 10, join 100 m: 137 objects from 3947 target pixels; kept 137 (at least 1 px, at most 600 m)
+conda	Run steps 1 to 9	2026-12-09T08:29:16.8353787Z   ghost: point 82 lies 4797 m along the flight direction from point 101 (expected 4720 m)
+conda	Run steps 1 to 9	2026-12-09T08:29:16.8355371Z   ghost: point 89 lies 4788 m along the flight direction from point 104 (expected 4736 m)
+conda	Run steps 1 to 9	2026-12-09T08:29:16.8356408Z   ghost: point 90 lies 4779 m along the flight direction from point 106 (expected 4732 m)
+conda	Run steps 1 to 9	2026-12-09T08:29:16.8357243Z   azimuth ambiguities: 3; points left: 134
+conda	Run steps 1 to 9	2026-12-09T08:29:16.8357834Z written: targets.gpkg
+conda	Run steps 1 to 9	2026-12-09T08:29:16.8976896Z     5.2 s, work folder 2407.4 MB
+conda	Run steps 1 to 9	2026-12-09T08:29:16.9431074Z --- D7 flag: 8 of 134 points recurring (a place needs 4 scenes; history 6 scenes)
+conda	Run steps 1 to 9	2026-12-09T08:29:16.9440589Z done: 134 points in /tmp/run/targets.gpkg; 151.8 s; record /tmp/run/run.json
+conda	Disk after	﻿2026-12-09T08:29:16.9741292Z ##[group]Run df -h / /tmp; du -sh /tmp/run || true; date -u +%FT%TZ
+conda	Disk after	2026-12-09T08:29:16.9741795Z ^[[36;1mdf -h / /tmp; du -sh /tmp/run || true; date -u +%FT%TZ^[[0m
+conda	Disk after	2026-12-09T08:29:16.9784575Z shell: /usr/bin/bash -el {0}
+conda	Disk after	2026-12-09T08:29:16.9784853Z env:
+conda	Disk after	2026-12-09T08:29:16.9785080Z   MAMBA_ROOT_PREFIX: /home/runner/micromamba
+conda	Disk after	2026-12-09T08:29:16.9785522Z   MAMBA_EXE: /home/runner/micromamba-bin/micromamba
+conda	Disk after	2026-12-09T08:29:16.9785923Z   CONDARC: /home/runner/work/_temp/setup-micromamba/.condarc
+conda	Disk after	2026-12-09T08:29:16.9786249Z ##[endgroup]
+conda	Disk after	2026-12-09T08:29:17.2435090Z Filesystem      Size  Used Avail Use% Mounted on
+conda	Disk after	2026-12-09T08:29:17.2441167Z /dev/root        72G   63G  9.0G  88% /
+conda	Disk after	2026-12-09T08:29:17.2441954Z /dev/root        72G   63G  9.0G  88% /
+conda	Disk after	2026-12-09T08:29:17.2464090Z 2.3G	/tmp/run
+conda	Disk after	2026-12-09T08:29:17.2479554Z 2026-12-09T08:29:17Z
+conda	Run actions/upload-artifact@v7.0.2	﻿2026-12-09T08:29:17.2567305Z ##[group]Run actions/upload-artifact@v7.0.2
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.2567860Z with:
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.2568184Z   name: run-conda
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.2568684Z   path: /tmp/run.log
+conda	Run actions/upload-artifact@v7.0.2	/tmp/run/run.json
+conda	Run actions/upload-artifact@v7.0.2	/tmp/run/targets.gpkg
+conda	Run actions/upload-artifact@v7.0.2	
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.2569506Z   if-no-files-found: warn
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.2569950Z   retention-days: 30
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.2570330Z   compression-level: 6
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.2570720Z   overwrite: false
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.2571101Z   include-hidden-files: false
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.2571524Z   archive: true
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.2571871Z env:
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.2572243Z   MAMBA_ROOT_PREFIX: /home/runner/micromamba
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.2572847Z   MAMBA_EXE: /home/runner/micromamba-bin/micromamba
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.2573525Z   CONDARC: /home/runner/work/_temp/setup-micromamba/.condarc
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.2574104Z ##[endgroup]
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.4291538Z Multiple search paths detected. Calculating the least common ancestor of all paths
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.4294524Z The least common ancestor is /tmp. This will be the root directory of the artifact
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.4295794Z With the provided path, there will be 3 files uploaded
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.4302063Z Artifact name is valid!
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.4303179Z Root directory input is valid!
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.6257339Z Uploading artifact: run-conda.zip
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.6301139Z Beginning upload of artifact content to blob storage
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.7226845Z Uploaded bytes 20924
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.7380327Z Finished uploading artifact content to blob storage!
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.7383988Z SHA256 digest of uploaded artifact is 775cbb7c7c71cc14f035dd396892a17a932ae14e467b8f2a3be3755ac131e8f4
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:17.7385344Z Finalizing artifact upload
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:18.1261339Z Artifact run-conda successfully finalized. Artifact ID 16262812569
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:18.1262826Z Artifact run-conda has been successfully uploaded! Final size is 20924 bytes. Artifact ID is 16262812569
+conda	Run actions/upload-artifact@v7.0.2	2026-12-09T08:29:18.1266769Z Artifact download URL: https://github.com/bennyistanto/sentinel1-ship-detection/actions/runs/48260163905/artifacts/16262812569
+conda	Post Run mamba-org/setup-micromamba@v3.2.1	﻿2026-12-09T08:29:18.1461385Z Post job cleanup.
+conda	Post Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:29:18.3029572Z Will use pre-installed micromamba at /home/runner/micromamba-bin/micromamba
+conda	Post Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:29:18.3040655Z Removing micromamba run shell ...
+conda	Post Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:29:18.3041686Z ##[group]Deinitialize micromamba for bash
+conda	Post Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:29:18.3059899Z [command]/home/runner/micromamba-bin/micromamba shell deinit -s bash -r /home/runner/micromamba --log-level warning --rc-file /home/runner/work/_temp/setup-micromamba/.condarc
+conda	Post Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:29:18.3456854Z Resetting RC file "/home/runner/.bashrc"
+conda	Post Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:29:18.3502916Z Deleting config for root prefix 
+conda	Post Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:29:18.3519958Z Clearing mamba executable environment variable
+conda	Post Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:29:18.3532848Z Removing the following in your "/home/runner/.bashrc" file
+conda	Post Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:29:18.3554976Z # >>> mamba initialize >>>
+conda	Post Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:29:18.3579718Z ...
+conda	Post Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:29:18.3599719Z # <<< mamba initialize <<<
+conda	Post Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:29:18.3628155Z Removing mamba initialize block from .bash_profile
+conda	Post Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:29:18.3653914Z ##[endgroup]
+conda	Post Run mamba-org/setup-micromamba@v3.2.1	2026-12-09T08:29:18.3792379Z Removing environment ships from auto-activate bash ...
+conda	Post Run actions/checkout@v7.0.1	﻿2026-12-09T08:29:18.4115964Z Post job cleanup.
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.5299973Z [command]/usr/bin/git version
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.5379935Z git version 2.56.1
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.5459021Z Temporarily overriding HOME='/home/runner/work/_temp/5642d273-5033-49b3-9928-f1fb58730930' before making global git config changes
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.5460692Z Adding repository directory to the temporary git global config as a safe directory
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.5462206Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.5520793Z Removing SSH command configuration
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.5541208Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.5630918Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.6190299Z Removing HTTP extra header
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.6210463Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.6341521Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.6900202Z Removing includeIf entries pointing to credentials config files
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.6901439Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.6960160Z includeif.gitdir:/home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/.git.path
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.6961747Z includeif.gitdir:/home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/.git/worktrees/*.path
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.6980156Z includeif.gitdir:/github/workspace/.git.path
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.6999897Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.7040394Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/.git.path
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.7080036Z /home/runner/work/_temp/git-credentials-c7e2068d-2c73-4fcd-a78b-cf719639ccd2.config
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.7141508Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-c7e2068d\-2c73\-4fcd\-a78b\-cf719639ccd2\.config
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.7224596Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/.git/worktrees/*.path
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.7287671Z /home/runner/work/_temp/git-credentials-c7e2068d-2c73-4fcd-a78b-cf719639ccd2.config
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.7311476Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sentinel1-ship-detection/sentinel1-ship-detection/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-c7e2068d\-2c73\-4fcd\-a78b\-cf719639ccd2\.config
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.7410251Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.7466267Z /github/runner_temp/git-credentials-c7e2068d-2c73-4fcd-a78b-cf719639ccd2.config
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.7521014Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-c7e2068d\-2c73\-4fcd\-a78b\-cf719639ccd2\.config
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.7562950Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.7591589Z /github/runner_temp/git-credentials-c7e2068d-2c73-4fcd-a78b-cf719639ccd2.config
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.7601437Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-c7e2068d\-2c73\-4fcd\-a78b\-cf719639ccd2\.config
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.7652435Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+conda	Post Run actions/checkout@v7.0.1	2026-12-09T08:29:18.7915887Z Removing credentials config '/home/runner/work/_temp/git-credentials-c7e2068d-2c73-4fcd-a78b-cf719639ccd2.config'
+conda	Complete job	﻿2026-12-09T08:29:18.8078041Z Cleaning up orphan processes

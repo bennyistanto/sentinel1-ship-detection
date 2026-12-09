@@ -1,0 +1,42 @@
+history: 392 points; max |x,y field - own projection of geometry| = 0.075 m
+  20260704 230334 UTC: history 38 pts, file 38 pts, identical (x,y,max_z): True  [H:/temp/s1-data/m2/20260704/targets.gpkg]
+  20261113 230337 UTC: history 103 pts, file 103 pts, identical (x,y,max_z): True  [H:/temp/s1-data/m2/20261113/targets.gpkg]
+  20261119 113319 UTC: history 79 pts, file 79 pts, identical (x,y,max_z): True  [H:/temp/s1-data/m2/20261119/targets.gpkg]
+  20261125 230336 UTC: history 50 pts, file 50 pts, identical (x,y,max_z): True  [H:/temp/s1-data/m2/20261125/targets.gpkg]
+  20261201 113319 UTC: history 76 pts, file 76 pts, identical (x,y,max_z): True  [H:/temp/s1-data/m2/20261201/targets.gpkg]
+  20261207 230336 UTC: history 46 pts, file 46 pts, identical (x,y,max_z): True  [H:/temp/s1-data/m3/m1/targets.gpkg]
+
+independent flag: n scenes 7, need 4; recurring ids [21, 25, 42, 49, 64, 71, 72, 86] (8)
+stored flag ids: [21, 25, 42, 49, 64, 71, 72, 86]
+recur_scenes equal to independent counts for all points: True
+distribution of counts: {1: 104, 2: 15, 3: 7, 4: 4, 5: 1, 6: 1, 7: 2}
+
+per flagged point: nearest distance (m) to each history scene (A=ascending 11:33 UTC, D=descending 23:03 UTC)
+  id  21 z   152.9 px  15 len    53 m  scenes 4  0704D:1378 1113D:47 1119A:5 1125D:6 1201A:818 1207D:841
+  id  25 z   371.3 px  44 len   106 m  scenes 4  0704D:9133 1113D:29 1119A:7 1125D:4636 1201A:5 1207D:6282
+  id  42 z  1310.0 px  66 len   283 m  scenes 7  0704D:2 1113D:86 1119A:12 1125D:71 1201A:13 1207D:77
+  id  49 z   966.7 px  61 len   114 m  scenes 7  0704D:29 1113D:21 1119A:13 1125D:20 1201A:8 1207D:18
+  id  64 z   636.9 px  16 len    59 m  scenes 5  0704D:1485 1113D:22 1119A:7 1125D:3904 1201A:4 1207D:26
+  id  71 z   818.3 px  21 len    56 m  scenes 6  0704D:31 1113D:29 1119A:23 1125D:26 1201A:2 1207D:2607
+  id  72 z   585.9 px  20 len    56 m  scenes 4  0704D:30 1113D:1147 1119A:1494 1125D:4920 1201A:1 1207D:27
+  id  86 z  4724.5 px  73 len   151 m  scenes 4  0704D:16033 1113D:2024 1119A:13 1125D:7462 1201A:8 1207D:122
+
+sensitivity: number flagged by radius (m) and needed scenes (of 7)
+  R  50: >=2:  28  >=3:  13  >=4:   7  >=5:   3  >=6:   2  >=7:   1
+  R 100: >=2:  29  >=3:  15  >=4:   7  >=5:   4  >=6:   3  >=7:   2
+  R 150: >=2:  30  >=3:  15  >=4:   8  >=5:   4  >=6:   3  >=7:   2
+  R 200: >=2:  30  >=3:  15  >=4:   8  >=5:   4  >=6:   3  >=7:   2
+  R 250: >=2:  31  >=3:  15  >=4:   8  >=5:   4  >=6:   3  >=7:   2
+  R 300: >=2:  32  >=3:  15  >=4:   8  >=5:   4  >=6:   3  >=7:   2
+  R 500: >=2:  41  >=3:  17  >=4:   8  >=5:   4  >=6:   3  >=7:   2
+
+leave-one-out over history scenes (rule with 5+1 scenes: need 3)
+  20260704 D:  38 pts, flagged   5; with need 4: 4
+  20261113 D: 103 pts, flagged   9; with need 4: 6
+  20261119 A:  79 pts, flagged   7; with need 4: 4
+  20261125 D:  50 pts, flagged   7; with need 4: 5
+  20261201 A:  76 pts, flagged   7; with need 4: 4
+  20261207 D:  46 pts, flagged   8; with need 4: 5
+
+shift null (300 random shifts of 1 to 5 km): flagged per shift: mean 0.02, median 0, 95th pct 0, max 1
+  same shifts, points with >=1 other scene within 150 m: mean 1.0; unshifted: 30

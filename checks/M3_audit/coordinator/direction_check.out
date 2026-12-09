@@ -1,0 +1,7 @@
+history: [('20260704', 'desc'), ('20261113', 'desc'), ('20261119', 'asc'), ('20261125', 'desc'), ('20261201', 'asc'), ('20261207', 'desc')]
+ascending in all 3, descending in none: [36, 59, 63, 70, 74, 76, 118]
+flagged (id, ascending of 3, descending of 4): [(21, 2, 2), (25, 3, 1), (42, 3, 4), (49, 3, 4), (64, 3, 2), (71, 3, 3), (72, 2, 2), (86, 3, 1)]
+points by scenes within 150 m: {1: 104, 2: 15, 3: 7, 4: 4, 5: 1, 6: 1, 7: 2}
+need 3: 15 flagged
+need 4: 8 flagged
+need 5: 4 flagged
