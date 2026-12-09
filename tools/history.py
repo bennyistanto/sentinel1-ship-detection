@@ -1,95 +1,125 @@
-"""The history of processed scenes: their points, and the fixed-structure flag of PLAN D7.
+"""The history of processed scenes and their points, and the recurring-place flag of PLAN D7.
 
 Usage:
-  python tools/history.py add <targets.gpkg> --scene <scene id> --history inputs/history_points.gpkg
-  python tools/history.py show --history inputs/history_points.gpkg
+  python tools/history.py show [--history inputs/history]
 
-The history is one GeoPackage, layer `points`: one row per point of step 9, with the scene id, x and y on the UTM grid
-of the box (EPSG:32647), lon and lat, max_z and the peaks in VV and VH. Where it lives is decision D5 (M4); for M3 it is
-`inputs/history_points.gpkg` (L42). Adding a scene that is already in it is refused.
+The history is a folder of two CSV files, committed to the repository (decision D5, ledger L50):
 
-The flag (D7, rule for M3): a point of a new scene is `recurring` when the scenes with a point within 150 m of it, the
-new scene included, number at least 3 and at least half of the scenes of the history plus the new one.
+  scenes.csv  one row per scene the pipeline has taken: scene id, acquisition time, pass direction (`sat:orbit_state`
+              of the catalogue), relative orbit, status (`processed`, or why not), number of points, time added (UTC)
+  points.csv  one row per point of step 9: scene id, x and y on the UTM grid of the box (EPSG:32647), lon and lat,
+              max_z, and the peaks in VV and VH
+
+Rows are only ever appended, so each commit adds lines and changes none. A scene already in scenes.csv is refused.
+
+The flag (PLAN D7, "Rule for M4"): for a new scene, W is the newest 10 processed scenes of the history with the same pass
+direction, acquired before it (scenes without points included). A point of the new scene is `recurring` when, among the
+scenes of W and the new scene, those with a point within 150 m of it number at least 3 and at least half of |W| + 1,
+rounded up.
 """
 import argparse
+import csv
 import math
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
-from osgeo import ogr, osr
+from osgeo import ogr
 
 ogr.UseExceptions()
 
-LAYER = "points"
-FIELDS = [("scene", ogr.OFTString), ("x", ogr.OFTReal), ("y", ogr.OFTReal), ("lon", ogr.OFTReal),
-          ("lat", ogr.OFTReal), ("max_z", ogr.OFTReal), ("peak_vv_db", ogr.OFTReal), ("peak_vh_db", ogr.OFTReal)]
+ROOT = Path(__file__).resolve().parent.parent
+HISTORY = ROOT / "inputs" / "history"
+SCENE_FIELDS = ["scene", "datetime", "orbit_state", "relative_orbit", "status", "points", "added"]
+POINT_FIELDS = ["scene", "x", "y", "lon", "lat", "max_z", "peak_vv_db", "peak_vh_db"]
 RADIUS = 150.0
 MIN_SCENES = 3
+WINDOW = 10
+
+
+def scene_info(item: dict) -> dict:
+    """What the history keeps about a scene, from its catalogue entry."""
+    p = item["properties"]
+    return {"scene": item["id"], "datetime": p["datetime"], "orbit_state": p["sat:orbit_state"],
+            "relative_orbit": p["sat:relative_orbit"]}
+
+
+def when(s: str) -> datetime:
+    return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def _read(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def read_scenes(folder: Path = HISTORY) -> list[dict]:
+    rows = _read(Path(folder) / "scenes.csv")
+    for r in rows:
+        r["points"] = int(r["points"]) if r["points"] else 0
+    return rows
+
+
+def read_points(folder: Path = HISTORY) -> list[dict]:
+    rows = _read(Path(folder) / "points.csv")
+    for r in rows:
+        for k in POINT_FIELDS[1:]:
+            r[k] = float(r[k])
+    return rows
 
 
 def read_targets(path: str) -> list[dict]:
     """The points of step 9 (layer `targets` of tools/points.py)."""
     ds = ogr.Open(path)
     layer = ds.GetLayerByName("targets")
-    out = [{k: f[k] for k, _ in FIELDS[1:]} for f in layer]
+    out = [{k: f[k] for k in POINT_FIELDS[1:]} for f in layer]
     del ds
     return out
 
 
-def read(path: str) -> list[dict]:
-    """All rows of the history, or none if the file does not exist yet."""
-    if not Path(path).exists():
-        return []
-    ds = ogr.Open(path)
-    out = [{k: f[k] for k, _ in FIELDS} for f in ds.GetLayerByName(LAYER)]
-    del ds
-    return out
+def _append(path: Path, fields: list[str], rows: list[dict]) -> None:
+    new = not path.exists()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
+        if new:
+            w.writeheader()
+        w.writerows(rows)
 
 
-def scenes(rows: list[dict]) -> set:
-    return {r["scene"] for r in rows}
+def add(folder: Path, info: dict, points: list[dict], status: str = "processed") -> int:
+    """Append a scene and its points. Refused if the scene is already in the history."""
+    folder = Path(folder)
+    if info["scene"] in {r["scene"] for r in read_scenes(folder)}:
+        raise SystemExit(f"{info['scene']} is already in {folder / 'scenes.csv'}")
+    if points:
+        _append(folder / "points.csv", POINT_FIELDS, [{"scene": info["scene"], **{k: p[k] for k in POINT_FIELDS[1:]}}
+                                                      for p in points])
+    _append(folder / "scenes.csv", SCENE_FIELDS,
+            [{**{k: info[k] for k in SCENE_FIELDS[:4]}, "status": status, "points": len(points),
+              "added": datetime.now(timezone.utc).isoformat(timespec="seconds")}])
+    return len(points)
 
 
-def add(path: str, scene: str, targets: str) -> int:
-    rows = read(path)
-    if scene in scenes(rows):
-        raise SystemExit(f"{scene} is already in {path}")
-    pts = read_targets(targets)
-    new = not Path(path).exists()
-    drv = ogr.GetDriverByName("GPKG")
-    ds = drv.CreateDataSource(path) if new else ogr.Open(path, update=1)
-    if new:
-        srs = osr.SpatialReference()
-        srs.ImportFromEPSG(4326)
-        srs.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
-        layer = ds.CreateLayer(LAYER, srs, ogr.wkbPoint)
-        for name, kind in FIELDS:
-            layer.CreateField(ogr.FieldDefn(name, kind))
-    layer = ds.GetLayerByName(LAYER)
-    ds.StartTransaction()
-    for p in pts:
-        f = ogr.Feature(layer.GetLayerDefn())
-        f["scene"] = scene
-        for k, _ in FIELDS[1:]:
-            f[k] = p[k]
-        g = ogr.Geometry(ogr.wkbPoint)
-        g.AddPoint_2D(p["lon"], p["lat"])
-        f.SetGeometry(g)
-        layer.CreateFeature(f)
-    ds.CommitTransaction()
-    del ds
-    return len(pts)
+def window(scenes: list[dict], info: dict) -> list[dict]:
+    """W of the rule: the newest WINDOW processed scenes with the new scene's pass direction, acquired before it."""
+    t = when(info["datetime"])
+    same = [s for s in scenes if s["status"] == "processed" and s["orbit_state"] == info["orbit_state"]
+            and s["scene"] != info["scene"] and when(s["datetime"]) < t]
+    return sorted(same, key=lambda s: when(s["datetime"]))[-WINDOW:]
 
 
-def flag(points: list[dict], history: list[dict], scene: str) -> tuple[list[int], int]:
-    """For each point of the new scene, the number of scenes with a point within RADIUS m (the new scene included),
-    and the number of scenes a place needs to be `recurring`."""
-    hist = [r for r in history if r["scene"] != scene]
-    n_scenes = len(scenes(hist)) + 1
-    need = max(MIN_SCENES, math.ceil(n_scenes / 2))
+def flag(points: list[dict], scenes: list[dict], hist_points: list[dict], info: dict) -> tuple[list[int], int, list[str]]:
+    """For each point of the new scene, the number of scenes of W and the new one with a point within RADIUS m; the
+    number a place needs to be `recurring`; and the scene ids of W."""
+    w = [s["scene"] for s in window(scenes, info)]
+    need = max(MIN_SCENES, math.ceil((len(w) + 1) / 2))
+    hist = [r for r in hist_points if r["scene"] in set(w)]
     if not hist:
-        return [1] * len(points), need
+        return [1] * len(points), need, w
     hx = np.array([r["x"] for r in hist])
     hy = np.array([r["y"] for r in hist])
     hs = np.array([r["scene"] for r in hist])
@@ -97,7 +127,7 @@ def flag(points: list[dict], history: list[dict], scene: str) -> tuple[list[int]
     for p in points:
         near = np.hypot(hx - p["x"], hy - p["y"]) <= RADIUS
         counts.append(len(set(hs[near].tolist())) + 1)
-    return counts, need
+    return counts, need, w
 
 
 def write_flag(targets: str, counts: list[int], need: int) -> int:
@@ -123,20 +153,14 @@ def write_flag(targets: str, counts: list[int], need: int) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("action", choices=["add", "show"])
-    ap.add_argument("targets", nargs="?", help="points of step 9 (for add)")
-    ap.add_argument("--scene", help="the scene id (for add)")
-    ap.add_argument("--history", required=True)
+    ap.add_argument("action", choices=["show"])
+    ap.add_argument("--history", default=str(HISTORY))
     a = ap.parse_args()
-    if a.action == "add":
-        if not (a.targets and a.scene):
-            ap.error("add needs the points and --scene")
-        n = add(a.history, a.scene, a.targets)
-        print(f"added {n} points of {a.scene} to {a.history}")
-    rows = read(a.history)
-    for s in sorted(scenes(rows)):
-        print(f"  {s}: {sum(r['scene'] == s for r in rows)} points")
-    print(f"{len(scenes(rows))} scenes, {len(rows)} points")
+    rows = read_scenes(Path(a.history))
+    for r in rows:
+        print(f"  {r['scene']}  {r['orbit_state']:<10} orbit {r['relative_orbit']:>3}  {r['status']:<10} "
+              f"{r['points']:>4} points")
+    print(f"{len(rows)} scenes, {sum(r['points'] for r in rows)} points")
 
 
 if __name__ == "__main__":

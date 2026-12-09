@@ -1,6 +1,6 @@
 # Inputs
 
-Small, fixed data that every run uses. Nothing here is downloaded by the workflow.
+Small data that every run uses. Nothing here is downloaded by the workflow; only `history/` is written by it.
 
 ## `land_osm.geojson`: land mask
 
@@ -29,3 +29,19 @@ OpenStreetMap land polygons cut to the sea box of the tutorial with a margin of 
 <https://www.openstreetmap.org/copyright>. Every map made with it carries the credit "© OpenStreetMap contributors".
 
 The rest of this repository has its own licence; the ODbL applies to this file.
+
+## `history/`: the scenes processed so far, and their points
+
+Two CSV files that the scheduled workflow appends to after each new scene and commits to `main` (decision D5, ledger
+L50). They are the memory of the daily runs: which scenes are done, and where earlier points were, for the
+recurring-place flag (PLAN D7).
+
+- `scenes.csv`: one row per scene taken: `scene` (catalogue id), `datetime` (acquisition, UTC), `orbit_state`
+  (`ascending` or `descending`, from the catalogue's `sat:orbit_state`), `relative_orbit`, `status` (`processed`, or
+  why the scene was not), `points`, `added` (UTC).
+- `points.csv`: one row per point of step 9: `scene`, `x` and `y` (metres, UTM zone 47N, EPSG:32647, on the grid of
+  the box), `lon` and `lat` (WGS 84), `max_z`, `peak_vv_db`, `peak_vh_db`.
+- **Started** 2026-12-09 from the seven scenes processed by the frozen pipeline in M1, M2 and M3 (526 points), moved
+  from the GeoPackage used in M3 without a change to any value (ledger L51).
+- Rows are only appended; nothing is rewritten. `python tools/history.py show` lists the scenes.
+- Derived from Copernicus Sentinel data: "Contains modified Copernicus Sentinel data [2026]".

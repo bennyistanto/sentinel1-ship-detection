@@ -1,88 +1,46 @@
-# One run of the pipeline on a GitHub runner, started by hand (milestone M3 of PLAN.md).
-# Steps 1 to 9 are tools/run.py, the same script that runs on the reader's computer. The run reads only the sea box
-# of one scene over S3 (decision D2) with the keys in the repository secrets CDSE_S3_ACCESS_KEY and CDSE_S3_SECRET_KEY.
+# Runs of the pipeline on a GitHub runner: twice a day on a schedule (milestone M4 of PLAN.md), or started by hand.
+# Steps 1 to 9 are tools/run.py, the same script that runs on the reader's computer. Each run takes the scenes newer
+# than the newest in the history (inputs/history/), at most three, reads only their sea box over S3 (decision D2) with
+# the keys in the repository secrets CDSE_S3_ACCESS_KEY and CDSE_S3_SECRET_KEY, and commits the history to main
+# (decision D5). GDAL comes from a conda environment with the same versions as the author's computer (decision D4).
+# Scenes are in the catalogue 3.3 to 5.6 h after they are taken (ledger L49), so 06:23 UTC catches the descending pass
+# of the evening before and 18:23 UTC the ascending pass of the same day.
 #
-# Two ways to get GDAL on the runner are measured for decision D4: the official GDAL container image, and a conda
-# environment with the same versions as the author's computer. They run one after the other, never at the same time,
-# because a free CDSE account allows 4 S3 connections at a time (claims S8).
-#
-# Rules (PLAN G9): no pull_request_target; the secrets are given only to the step that reads S3; the inputs reach the
-# shell as environment variables, never pasted into a command.
+# Rules (PLAN G9): no pull_request_target; the S3 keys are given only to the step that reads S3 and to the step that
+# checks no record holds them; the token that can write to the repository is given only to the step that commits; the
+# checkout keeps no token; the inputs reach the shell as environment variables, never pasted into a command.
 
 name: ships
 
 on:
+  schedule:
+    - cron: "23 6,18 * * *"
   workflow_dispatch:
     inputs:
       scene:
-        description: "Scene id to process (empty: the newest over the box; it stops if that one is already in the history)"
+        description: "Scene id to process (empty: every scene newer than the newest in the history, at most three)"
         required: false
         default: ""
       days:
         description: "How far back to search, days"
         required: false
         default: "40"
-      software:
-        description: "How to get GDAL on the runner (decision D4)"
-        type: choice
-        options: [both, container, conda]
-        default: both
+      add_to_history:
+        description: "Add the processed scenes to the history and commit it (scheduled runs always do)"
+        type: boolean
+        default: true
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ships
   cancel-in-progress: false
 
 jobs:
-  container:
-    if: inputs.software != 'conda'
+  run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    container:
-      image: ghcr.io/osgeo/gdal:ubuntu-small-3.12.3-r1
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - name: Disk before
-        run: df -h / /tmp; date -u +%FT%TZ
-      - uses: actions/checkout@v7.0.1
-      - name: Add scipy (the image has GDAL, its Python bindings and numpy)
-        run: |
-          apt-get update -qq
-          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends python3-scipy
-          python3 -c "import numpy, scipy; from osgeo import gdal; print('numpy', numpy.__version__, 'scipy', scipy.__version__, 'gdal', gdal.__version__)"
-      - name: Run steps 1 to 9
-        env:
-          CDSE_S3_ACCESS_KEY: ${{ secrets.CDSE_S3_ACCESS_KEY }}
-          CDSE_S3_SECRET_KEY: ${{ secrets.CDSE_S3_SECRET_KEY }}
-          SCENE: ${{ inputs.scene }}
-          DAYS: ${{ inputs.days }}
-        run: |
-          set -o pipefail
-          ID=(); if [ -n "$SCENE" ]; then ID=(--id "$SCENE"); fi
-          python3 tools/run.py --work /tmp/run --days "$DAYS" "${ID[@]}" 2>&1 | tee /tmp/run.log
-      - name: Disk after
-        if: always()
-        run: df -h / /tmp; du -sh /tmp/run || true; date -u +%FT%TZ
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: run-container
-          path: |
-            /tmp/run.log
-            /tmp/run/run.json
-            /tmp/run/targets.gpkg
-          if-no-files-found: warn
-          retention-days: 30
-
-  conda:
-    needs: [container]
-    if: always() && inputs.software != 'container'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     defaults:
       run:
         shell: bash -el {0}
@@ -90,6 +48,8 @@ jobs:
       - name: Disk before
         run: df -h / /tmp; date -u +%FT%TZ
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - uses: mamba-org/setup-micromamba@v3.2.1
         with:
           environment-name: ships
@@ -102,22 +62,73 @@ jobs:
         env:
           CDSE_S3_ACCESS_KEY: ${{ secrets.CDSE_S3_ACCESS_KEY }}
           CDSE_S3_SECRET_KEY: ${{ secrets.CDSE_S3_SECRET_KEY }}
-          SCENE: ${{ inputs.scene }}
-          DAYS: ${{ inputs.days }}
+          SCENE: ${{ inputs.scene || '' }}
+          DAYS: ${{ inputs.days || '40' }}
+          ADD: ${{ github.event_name == 'schedule' || inputs.add_to_history }}
         run: |
           set -o pipefail
-          ID=(); if [ -n "$SCENE" ]; then ID=(--id "$SCENE"); fi
-          python tools/run.py --work /tmp/run --days "$DAYS" "${ID[@]}" 2>&1 | tee /tmp/run.log
+          ARGS=(--work /tmp/run --days "$DAYS")
+          if [ -n "$SCENE" ]; then ARGS+=(--id "$SCENE"); fi
+          if [ "$ADD" = "true" ]; then ARGS+=(--add-to-history); fi
+          python tools/run.py "${ARGS[@]}" 2>&1 | tee /tmp/run.log
       - name: Disk after
-        if: always()
+        if: ${{ !cancelled() }}
         run: df -h / /tmp; du -sh /tmp/run || true; date -u +%FT%TZ
+      - name: Check that no record holds the S3 keys
+        id: keys
+        if: ${{ !cancelled() }}
+        env:
+          CDSE_S3_ACCESS_KEY: ${{ secrets.CDSE_S3_ACCESS_KEY }}
+          CDSE_S3_SECRET_KEY: ${{ secrets.CDSE_S3_SECRET_KEY }}
+        run: |
+          # Everything that is uploaded or committed is searched for the two keys. They are compared, never printed.
+          files=(inputs/history/scenes.csv inputs/history/points.csv)
+          [ -f /tmp/run.log ] && files+=(/tmp/run.log)
+          if [ -d /tmp/run ]; then
+            while IFS= read -r f; do files+=("$f"); done < <(find /tmp/run \( -name 'run*.json' -o -name targets.gpkg \))
+          fi
+          for v in "$CDSE_S3_ACCESS_KEY" "$CDSE_S3_SECRET_KEY"; do
+            if [ -n "$v" ] && grep -qaF -- "$v" "${files[@]}"; then
+              echo "a key was found in the records: nothing is uploaded or committed"
+              exit 1
+            fi
+          done
+          echo "no key in ${#files[@]} files"
       - uses: actions/upload-artifact@v7.0.2
-        if: always()
+        if: ${{ !cancelled() && steps.keys.outcome == 'success' }}
         with:
-          name: run-conda
+          name: run
           path: |
             /tmp/run.log
-            /tmp/run/run.json
-            /tmp/run/targets.gpkg
+            /tmp/run/**/run*.json
+            /tmp/run/**/targets.gpkg
           if-no-files-found: warn
           retention-days: 30
+      - name: Commit the history
+        # Also after a failed run: the history only ever gains scenes that were processed in full, so the scenes done
+        # before a failure are kept and the next run starts from the one that failed.
+        if: ${{ !cancelled() && steps.keys.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if git diff --quiet -- inputs/history && [ -z "$(git ls-files --others --exclude-standard -- inputs/history)" ]; then
+            echo "history unchanged: nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add inputs/history
+          added=$(git diff --cached -U0 -- inputs/history/scenes.csv | grep '^+S1' | cut -d, -f1 | cut -c2- | tr '\n' ' ')
+          git commit -q -m "History: add ${added}(run ${RUN_ID})"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          for attempt in 1 2 3; do
+            if git -c http.https://github.com/.extraheader="$auth" pull -q --rebase origin main \
+               && git -c http.https://github.com/.extraheader="$auth" push -q origin HEAD:main; then
+              echo "committed: ${added}"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "could not push the history after 3 attempts"
+          exit 1

@@ -60,8 +60,6 @@ work/
 !checks/**
 # The audit brief stays on the author's machine, like PLAN.md (after the line above: the last matching rule wins)
 checks/AUDIT.md
-# Points of the scenes processed so far, for the fixed-structure flag (PLAN D7); here until D5 decides (small)
-!inputs/history_points.gpkg
 
 # --- Python and Jupyter ------------------------------------------------------------------------------
 __pycache__/
