@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ships in the Strait of Malacca - Sentinel-1</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="panel" aria-label="Scene and navigation">
+    <header>
+      <h1>Ships in the Strait of Malacca</h1>
+      <p class="sub">Bright objects at sea in Sentinel-1 radar images of the box 100.25 to 101.15 E, 2.35 to 3.00 N.</p>
+    </header>
+
+    <div id="update" class="update" hidden>
+      <span id="update-text"></span>
+      <button id="update-go" type="button">Show it</button>
+    </div>
+
+    <section class="scene" aria-live="polite">
+      <div class="nav">
+        <button id="prev" type="button" aria-label="Earlier scene" title="Earlier scene (left arrow)">&#8249;</button>
+        <div class="when">
+          <div id="date" class="date"></div>
+          <div id="time" class="time"></div>
+        </div>
+        <button id="next" type="button" aria-label="Later scene" title="Later scene (right arrow)">&#8250;</button>
+      </div>
+      <div id="facts" class="facts"></div>
+      <p id="note" class="note" hidden></p>
+      <button id="newest" type="button" class="link">Go to the newest scene</button>
+    </section>
+
+    <section>
+      <h2>Calendar</h2>
+      <div class="cal-head">
+        <button id="cal-prev" type="button" aria-label="Previous month">&#8249;</button>
+        <span id="cal-title"></span>
+        <button id="cal-next" type="button" aria-label="Next month">&#8250;</button>
+      </div>
+      <div id="cal" class="cal" role="grid"></div>
+      <div class="legend">
+        <span><i class="sw desc"></i>descending pass (about 23:03 UTC)</span>
+        <span><i class="sw asc"></i>ascending pass (about 11:33 UTC)</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Points per scene</h2>
+      <div id="chart" class="chart"></div>
+      <div id="tip" class="tip" role="tooltip" hidden></div>
+      <details>
+        <summary>All scenes as a table</summary>
+        <table id="table"><thead><tr><th>Date</th><th>Pass</th><th>Points</th><th>Recurring</th><th>Image</th></tr></thead><tbody></tbody></table>
+      </details>
+    </section>
+
+    <section>
+      <h2>Layers</h2>
+      <label><input id="show-image" type="checkbox" checked> Radar image (VV)</label>
+      <label class="slider">Opacity <input id="opacity" type="range" min="0" max="100" value="85"></label>
+      <label><input id="show-points" type="checkbox" checked> Points</label>
+      <div class="legend">
+        <span><i class="dot"></i>point</span>
+        <span><i class="ring"></i>recurring place</span>
+      </div>
+      <p class="small" id="rule"></p>
+    </section>
+
+    <footer>
+      <p id="built" class="small"></p>
+      <p class="small">Contains modified Copernicus Sentinel data <span id="years"></span>. Basemap: OpenFreeMap, OpenMapTiles, OpenStreetMap contributors.</p>
+    </footer>
+  </aside>
+  <main id="map" aria-label="Map"></main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
