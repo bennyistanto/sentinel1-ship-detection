@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Where the data is, and the same map in the other language. tools/site.py --site sets both for the published
+       site; for a local preview of map/ alone the data is in map/data/ and there is no other language. -->
+  <meta name="map-data" content="data/">
+  <meta name="other-lang" content="">
   <title>Ships in the Strait of Malacca - Sentinel-1</title>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
@@ -10,68 +14,70 @@
 <body>
   <aside id="panel" aria-label="Scene and navigation">
     <header>
-      <h1>Ships in the Strait of Malacca</h1>
-      <p class="sub">Bright objects at sea in Sentinel-1 radar images of the box 100.25 to 101.15 E, 2.35 to 3.00 N.</p>
+      <a id="lang" class="lang" hidden></a>
+      <h1 data-i18n="title">Ships in the Strait of Malacca</h1>
+      <p class="sub" data-i18n="sub"></p>
     </header>
 
     <div id="update" class="update" hidden>
       <span id="update-text"></span>
-      <button id="update-go" type="button">Show it</button>
+      <button id="update-go" type="button" data-i18n="show_it">Show it</button>
     </div>
 
     <section class="scene" aria-live="polite">
       <div class="nav">
-        <button id="prev" type="button" aria-label="Earlier scene" title="Earlier scene (left arrow)">&#8249;</button>
+        <button id="prev" type="button" data-i18n-label="earlier">&#8249;</button>
         <div class="when">
           <div id="date" class="date"></div>
           <div id="time" class="time"></div>
         </div>
-        <button id="next" type="button" aria-label="Later scene" title="Later scene (right arrow)">&#8250;</button>
+        <button id="next" type="button" data-i18n-label="later">&#8250;</button>
       </div>
       <div id="facts" class="facts"></div>
       <p id="note" class="note" hidden></p>
-      <button id="newest" type="button" class="link">Go to the newest scene</button>
+      <button id="newest" type="button" class="link" data-i18n="newest"></button>
     </section>
 
     <section>
-      <h2>Calendar</h2>
+      <h2 data-i18n="calendar"></h2>
       <div class="cal-head">
-        <button id="cal-prev" type="button" aria-label="Previous month">&#8249;</button>
+        <button id="cal-prev" type="button" data-i18n-label="prev_month">&#8249;</button>
         <span id="cal-title"></span>
-        <button id="cal-next" type="button" aria-label="Next month">&#8250;</button>
+        <button id="cal-next" type="button" data-i18n-label="next_month">&#8250;</button>
       </div>
       <div id="cal" class="cal" role="grid"></div>
       <div class="legend">
-        <span><i class="sw desc"></i>descending pass (about 23:03 UTC)</span>
-        <span><i class="sw asc"></i>ascending pass (about 11:33 UTC)</span>
+        <span><i class="sw desc"></i><span data-i18n="desc_legend"></span></span>
+        <span><i class="sw asc"></i><span data-i18n="asc_legend"></span></span>
       </div>
     </section>
 
     <section>
-      <h2>Points per scene</h2>
+      <h2 data-i18n="per_scene"></h2>
       <div id="chart" class="chart"></div>
       <div id="tip" class="tip" role="tooltip" hidden></div>
       <details>
-        <summary>All scenes as a table</summary>
-        <table id="table"><thead><tr><th>Date</th><th>Pass</th><th>Points</th><th>Recurring</th><th>Image</th></tr></thead><tbody></tbody></table>
+        <summary data-i18n="as_table"></summary>
+        <table id="table"><thead><tr><th data-i18n="th_date"></th><th data-i18n="th_pass"></th><th data-i18n="th_points"></th>
+          <th data-i18n="th_recurring"></th><th data-i18n="th_image"></th></tr></thead><tbody></tbody></table>
       </details>
     </section>
 
     <section>
-      <h2>Layers</h2>
-      <label><input id="show-image" type="checkbox" checked> Radar image (VV)</label>
-      <label class="slider">Opacity <input id="opacity" type="range" min="0" max="100" value="85"></label>
-      <label><input id="show-points" type="checkbox" checked> Points</label>
+      <h2 data-i18n="layers"></h2>
+      <label><input id="show-image" type="checkbox" checked> <span data-i18n="radar"></span></label>
+      <label class="slider"><span data-i18n="opacity"></span> <input id="opacity" type="range" min="0" max="100" value="85"></label>
+      <label><input id="show-points" type="checkbox" checked> <span data-i18n="points_layer"></span></label>
       <div class="legend">
-        <span><i class="dot"></i>point</span>
-        <span><i class="ring"></i>recurring place</span>
+        <span><i class="dot"></i><span data-i18n="point"></span></span>
+        <span><i class="ring"></i><span data-i18n="recurring_place"></span></span>
       </div>
       <p class="small" id="rule"></p>
     </section>
 
     <footer>
       <p id="built" class="small"></p>
-      <p class="small">Contains modified Copernicus Sentinel data <span id="years"></span>. Basemap: OpenFreeMap, OpenMapTiles, OpenStreetMap contributors.</p>
+      <p class="small">Contains modified Copernicus Sentinel data <span id="years"></span>. <span data-i18n="basemap"></span></p>
     </footer>
   </aside>
   <main id="map" aria-label="Map"></main>

@@ -1,4 +1,4 @@
-"""Points at places that recur across scenes (probable fixed structures; PLAN D7, M2 audit A7).
+"""Points at places that recur across scenes (probable fixed structures; decisions.md D7, M2 audit A7).
 
 Usage:
   python tools/recurring.py --scenes 20260704 20261113 ... --points "H:/temp/s1-data/m2/{scene}/targets.gpkg"

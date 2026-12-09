@@ -22,7 +22,7 @@ run stops if `tools/check_frozen.py` does not say so):
   8    detect (VV x VH, z 80)
   9    points, azimuth ghosts dropped. Step 9 reads the scene's annotation over S3 too; tools/ambiguity.py does not give
        GDAL the S3 keys itself, so they are passed, with the endpoint, in the environment of that step only (ledger L43)
-then the recurring-place flag of PLAN D7 (rule for M4, tools/history.py), and with --add-to-history the scene and its
+then the recurring-place flag of decisions.md D7 (rule for M4, tools/history.py), and with --add-to-history the scene and its
 points are appended to the history, so the next scene of the same run already counts it, with an 80 m radar image of
 the box for the map (decision D8; if the image fails, the run goes on without it).
 

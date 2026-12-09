@@ -1,8 +1,13 @@
 // The web map: reads data/scenes.json (written by tools/site.py), opens on the newest scene, and lets the reader move
-// through the history by arrows, calendar, chart or table. It checks for a newer scene every 10 minutes.
+// through the history by arrows, calendar, chart or table. It checks for a newer scene every 10 minutes. Its language
+// is the lang attribute of the page (en or id), its text is in i18n.js.
 import * as maplibregl from "https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.mjs";
+import { STR } from "./i18n.js";
 
-const DATA = "data/";
+const metaTag = (name) => document.querySelector(`meta[name="${name}"]`)?.content || "";
+const DATA = metaTag("map-data") || "data/";
+const LANG = document.documentElement.lang === "id" ? "id" : "en";
+const T = STR[LANG];
 const BASEMAP = "https://tiles.openfreemap.org/styles/positron";
 // seconds between checks for a newer scene; ?check=N in the URL changes it (for testing)
 const CHECK_EVERY_MS = (+new URLSearchParams(location.search).get("check") || 600) * 1000;
@@ -14,8 +19,30 @@ let meta = null, scenes = [], cur = -1, calMonth = null;
 
 const dt = (s) => new Date(s.datetime);
 const key = (s) => s.datetime.slice(0, 10);   // the URL names a scene by its date (UTC)
-const fmtDate = (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const fmtTime = (d, tz) => d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz });
+const fmtDate = (d) => d.toLocaleDateString(T.locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const fmtTime = (d, tz) => d.toLocaleTimeString(T.locale, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: tz })
+  .replace(".", ":");
+const fmtNum = (v, k) => Number(v).toLocaleString(T.locale, { minimumFractionDigits: k, maximumFractionDigits: k });
+const dir = (s) => T.pass[s.orbit_state] || s.orbit_state;
+
+function translatePage() {
+  document.title = T.doc_title;
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = T[el.dataset.i18n]));
+  document.querySelectorAll("[data-i18n-label]").forEach((el) => {
+    el.setAttribute("aria-label", T[el.dataset.i18nLabel]);
+    el.title = T[el.dataset.i18nLabel];
+  });
+  const other = metaTag("other-lang");
+  if (other) {
+    const a = $("lang");
+    a.textContent = T.other_lang;
+    a.hidden = false;
+    const go = () => (a.href = other + location.hash);  // keep the scene when switching language
+    go();
+    addEventListener("hashchange", go);
+    a.addEventListener("click", go);
+  }
+}
 
 async function load() {
   const r = await fetch(DATA + "scenes.json", { cache: "no-cache" });
@@ -73,14 +100,12 @@ async function setPoints(s) {
 function popup(f, lngLat) {
   const p = f.properties, s = scenes[cur];
   const [lon, lat] = f.geometry.coordinates;
-  const seen = s.window > 0
-    ? `${p.recur_scenes} of ${s.window + 1} ${s.orbit_state} scenes (recurring from ${s.need})`
-    : `no earlier ${s.orbit_state} scene to compare`;
+  const seen = s.window > 0 ? T.pop_seen(p.recur_scenes, s.window + 1, dir(s), s.need) : T.pop_none(dir(s));
   new maplibregl.Popup({ closeButton: true, maxWidth: "280px" }).setLngLat(lngLat).setHTML(
-    `<b>Point ${p.id}${p.recurring ? ", recurring place" : ""}</b><table>
-     <tr><td>Position</td><td>${lat.toFixed(4)} N, ${lon.toFixed(4)} E</td></tr>
-     <tr><td>Peak VV</td><td>${p.peak_vv_db} dB</td></tr><tr><td>Peak VH</td><td>${p.peak_vh_db} dB</td></tr>
-     <tr><td>Max z</td><td>${p.max_z}</td></tr><tr><td>A point within ${meta.rule.radius_m} m in</td><td>${seen}</td></tr></table>`
+    `<b>${T.pop_title(p.id, p.recurring)}</b><table>
+     <tr><td>${T.pop_pos}</td><td>${fmtNum(lat, 4)} ${T.north}, ${fmtNum(lon, 4)} ${T.east}</td></tr>
+     <tr><td>${T.pop_vv}</td><td>${fmtNum(p.peak_vv_db, 1)} dB</td></tr><tr><td>${T.pop_vh}</td><td>${fmtNum(p.peak_vh_db, 1)} dB</td></tr>
+     <tr><td>${T.pop_z}</td><td>${fmtNum(p.max_z, 1)}</td></tr><tr><td>${T.pop_within(meta.rule.radius_m)}</td><td>${seen}</td></tr></table>`
   ).addTo(map);
 }
 
@@ -92,15 +117,14 @@ function select(i, { push = true } = {}) {
   $("date").textContent = fmtDate(d);
   $("time").textContent = `${fmtTime(d, "UTC")} UTC, ${fmtTime(d, "Asia/Jakarta")} WIB`;
   $("facts").innerHTML = `
-    <div><b>${s.points}</b><span>points</span></div>
-    <div><b>${s.recurring}</b><span>recurring places</span></div>
-    <div><b><i class="sw ${s.orbit_state === "ascending" ? "asc" : "desc"}"></i> ${s.orbit_state}</b><span>pass, relative orbit ${s.relative_orbit}</span></div>
-    <div><b>${i + 1} / ${scenes.length}</b><span>scene in the history</span></div>`;
+    <div><b>${s.points}</b><span>${T.f_points}</span></div>
+    <div><b>${s.recurring}</b><span>${T.f_recurring}</span></div>
+    <div><b><i class="sw ${s.orbit_state === "ascending" ? "asc" : "desc"}"></i> ${dir(s)}</b><span>${T.f_pass(s.relative_orbit)}</span></div>
+    <div><b>${i + 1} / ${scenes.length}</b><span>${T.f_index}</span></div>`;
   const notes = [];
-  if (s.status !== "processed") notes.push(`Not processed: ${s.status}.`);
-  if (!s.image && s.status === "processed") notes.push("No radar image is kept for this scene: points only.");
-  if (s.status === "processed" && s.window < (meta.rule.min_scenes - 1))
-    notes.push(`Only ${s.window} earlier ${s.orbit_state} scene(s) to compare with, so no place can be recurring yet.`);
+  if (s.status !== "processed") notes.push(T.not_processed(s.status));
+  if (!s.image && s.status === "processed") notes.push(T.no_image);
+  if (s.status === "processed" && s.window < (meta.rule.min_scenes - 1)) notes.push(T.few(s.window, dir(s)));
   $("note").hidden = !notes.length;
   $("note").textContent = notes.join(" ");
   $("prev").disabled = i === 0;
@@ -121,10 +145,10 @@ function fromHash() {
 // ---- calendar --------------------------------------------------------------------------------------------------
 function drawCalendar() {
   const y = calMonth.getUTCFullYear(), m = calMonth.getUTCMonth();
-  $("cal-title").textContent = calMonth.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  $("cal-title").textContent = calMonth.toLocaleDateString(T.locale, { month: "long", year: "numeric", timeZone: "UTC" });
   const byDay = new Map();
   scenes.forEach((s, i) => { const k = key(s); byDay.set(k, [...(byDay.get(k) || []), i]); });
-  const cells = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => `<div class="dow">${d}</div>`);
+  const cells = T.dow.map((d) => `<div class="dow">${d}</div>`);
   const lead = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7;
   for (let k = 0; k < lead; k++) cells.push("<div></div>");
   const days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
@@ -133,7 +157,7 @@ function drawCalendar() {
     const hits = byDay.get(k);
     if (!hits) { cells.push(`<div class="day">${d}</div>`); continue; }
     const sel = hits.includes(cur) ? " sel" : "";
-    const label = hits.map((i) => `${scenes[i].orbit_state} pass, ${scenes[i].points} points`).join("; ");
+    const label = hits.map((i) => T.cal_label(dir(scenes[i]), scenes[i].points)).join("; ");
     cells.push(`<button type="button" class="day${sel}" data-i="${hits[0]}" aria-label="${k}: ${label}" title="${label}">${d}
       <span class="marks">${hits.map((i) => `<i style="background:${COLOR[scenes[i].orbit_state]}"></i>`).join("")}</span></button>`);
   }
@@ -155,21 +179,21 @@ function niceMax(v) {
 }
 function drawChart() {
   const first = Math.max(0, scenes.length - CHART_MAX), shown = scenes.slice(first);
-  const W = 300, H = 120, L = 28, B = 18, T = 6, plotW = W - L - 4, plotH = H - B - T;
+  const W = 300, H = 120, L = 28, B = 18, TOP = 6, plotW = W - L - 4, plotH = H - B - TOP;
   const max = niceMax(Math.max(...shown.map((s) => s.points), 1));
   const band = plotW / shown.length, bw = Math.min(24, Math.max(3, band - 2));
-  const y = (v) => T + plotH - (v / max) * plotH;
+  const y = (v) => TOP + plotH - (v / max) * plotH;
   const ticks = [0, max / 2, max];
-  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Points per scene, newest ${shown.length} scenes">
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T.chart_label(shown.length)}">
     <g class="grid">${ticks.map((t) => `<line x1="${L}" x2="${W - 4}" y1="${y(t)}" y2="${y(t)}"/><text x="${L - 4}" y="${y(t) + 3}" text-anchor="end">${t}</text>`).join("")}</g>`;
   shown.forEach((s, j) => {
-    const i = first + j, x = L + j * band + (band - bw) / 2, top = y(s.points), h = T + plotH - top;
+    const i = first + j, x = L + j * band + (band - bw) / 2, top = y(s.points), h = TOP + plotH - top;
     const r = Math.min(4, bw / 2, h);
     const path = h > 0
-      ? `M${x},${T + plotH} V${top + r} Q${x},${top} ${x + r},${top} H${x + bw - r} Q${x + bw},${top} ${x + bw},${top + r} V${T + plotH} Z`
+      ? `M${x},${TOP + plotH} V${top + r} Q${x},${top} ${x + r},${top} H${x + bw - r} Q${x + bw},${top} ${x + bw},${top + r} V${TOP + plotH} Z`
       : "";
-    svg += `<g class="bar" tabindex="0" data-i="${i}" role="button" aria-label="${fmtDate(dt(s))}, ${s.orbit_state}, ${s.points} points, ${s.recurring} recurring">
-      <rect class="hit" x="${L + j * band}" y="${T}" width="${band}" height="${plotH}" fill="transparent"/>
+    svg += `<g class="bar" tabindex="0" data-i="${i}" role="button" aria-label="${T.bar_label(fmtDate(dt(s)), dir(s), s.points, s.recurring)}">
+      <rect class="hit" x="${L + j * band}" y="${TOP}" width="${band}" height="${plotH}" fill="transparent"/>
       <path d="${path}" fill="${COLOR[s.orbit_state]}" opacity="${i === cur ? 1 : 0.55}"/>
       ${i === cur ? `<path d="M${x + bw / 2 - 4},${H - 2} l4,-6 l4,6 Z" fill="#191919"/>` : ""}</g>`;
   });
@@ -186,7 +210,7 @@ function drawChart() {
 }
 function tip(x, y, s) {
   const t = $("tip");
-  t.innerHTML = `<b>${fmtDate(dt(s))}</b> ${s.orbit_state}<br>${s.points} points, ${s.recurring} recurring`;
+  t.innerHTML = `<b>${fmtDate(dt(s))}</b> ${dir(s)}<br>${T.tip(s.points, s.recurring)}`;
   t.hidden = false;
   t.style.left = `${x + 12}px`;
   t.style.top = `${y - 36}px`;
@@ -194,8 +218,8 @@ function tip(x, y, s) {
 
 // ---- table view ------------------------------------------------------------------------------------------------
 function drawTable() {
-  $("table").tBodies[0].innerHTML = scenes.map((s, i) => `<tr data-i="${i}"><td>${key(s)}</td><td>${s.orbit_state}</td>
-    <td>${s.points}</td><td>${s.recurring}</td><td>${s.image ? "yes" : "no"}</td></tr>`).reverse().join("");
+  $("table").tBodies[0].innerHTML = scenes.map((s, i) => `<tr data-i="${i}"><td>${key(s)}</td><td>${dir(s)}</td>
+    <td>${s.points}</td><td>${s.recurring}</td><td>${s.image ? T.yes : T.no}</td></tr>`).reverse().join("");
   $("table").querySelectorAll("tbody tr").forEach((tr) => tr.addEventListener("click", () => select(+tr.dataset.i)));
 }
 function markTable() {
@@ -212,7 +236,7 @@ async function checkForNew() {
     meta = m; scenes = m.scenes;
     cur = scenes.findIndex((s) => s.scene === curScene);
     describe(); drawTable(); select(cur, { push: false });
-    $("update-text").textContent = `New scene: ${fmtDate(dt(newest))}, ${newest.points} points.`;
+    $("update-text").textContent = T.new_scene(fmtDate(dt(newest)), newest.points);
     $("update").hidden = false;
   } catch (e) { /* offline or not yet published: try again later */ }
 }
@@ -220,15 +244,14 @@ async function checkForNew() {
 // ---- start -----------------------------------------------------------------------------------------------------
 function describe() {
   const r = meta.rule;
-  $("rule").textContent = `A recurring place has a point within ${r.radius_m} m in at least ${r.min_scenes} scenes of the same pass ` +
-    `direction, and in at least half of them, among this scene and up to ${r.window} earlier ones. It is more likely a fixed ` +
-    `structure or an anchorage than a moving ship.`;
+  $("rule").textContent = T.rule(r);
   const g = new Date(meta.generated);
-  $("built").textContent = `Data built ${fmtDate(g)} ${fmtTime(g, "UTC")} UTC. Newest scene ${fmtDate(dt(scenes[scenes.length - 1]))}.`;
+  $("built").textContent = T.built(fmtDate(g), fmtTime(g, "UTC"), fmtDate(dt(scenes[scenes.length - 1])));
   $("years").textContent = [...new Set(scenes.map((s) => dt(s).getUTCFullYear()))].join(", ");
 }
 
 async function start() {
+  translatePage();
   meta = await load();
   scenes = meta.scenes;
   describe(); drawTable();
@@ -255,6 +278,6 @@ async function start() {
 }
 
 start().catch((e) => {
-  $("date").textContent = "No data";
+  $("date").textContent = T.no_data;
   $("time").textContent = String(e.message || e);
 });

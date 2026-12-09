@@ -1,4 +1,4 @@
-# Runs of the pipeline on a GitHub runner: twice a day on a schedule (milestone M4 of PLAN.md), or started by hand.
+# Runs of the pipeline on a GitHub runner: twice a day on a schedule (milestone M4, decisions.md), or started by hand.
 # Steps 1 to 9 are tools/run.py, the same script that runs on the reader's computer. Each run takes the scenes newer
 # than the newest in the history (inputs/history/), at most three, reads only their sea box over S3 (decision D2) with
 # the keys in the repository secrets CDSE_S3_ACCESS_KEY and CDSE_S3_SECRET_KEY, and commits the history to main
@@ -6,7 +6,7 @@
 # Scenes are in the catalogue 3.3 to 5.6 h after they are taken (ledger L49), so 06:23 UTC catches the descending pass
 # of the evening before and 18:23 UTC the ascending pass of the same day.
 #
-# Rules (PLAN G9): no pull_request_target; the S3 keys are given only to the step that reads S3 and to the step that
+# Rules (decisions.md, source G9): no pull_request_target; the S3 keys are given only to the step that reads S3 and to the step that
 # checks no record holds them; the token that can write to the repository is given only to the step that commits; the
 # checkout keeps no token; the inputs reach the shell as environment variables, never pasted into a command.
 

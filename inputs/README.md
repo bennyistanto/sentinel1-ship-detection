@@ -34,7 +34,7 @@ The rest of this repository has its own licence; the ODbL applies to this file.
 
 Two CSV files that the scheduled workflow appends to after each new scene and commits to `main` (decision D5, ledger
 L50). They are the memory of the daily runs: which scenes are done, and where earlier points were, for the
-recurring-place flag (PLAN D7).
+recurring-place flag (decisions.md D7).
 
 - `scenes.csv`: one row per scene taken: `scene` (catalogue id), `datetime` (acquisition, UTC), `orbit_state`
   (`ascending` or `descending`, from the catalogue's `sat:orbit_state`), `relative_orbit`, `status` (`processed`, or

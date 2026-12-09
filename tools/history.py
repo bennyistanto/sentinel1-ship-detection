@@ -1,4 +1,4 @@
-"""The history of processed scenes and their points, and the recurring-place flag of PLAN D7.
+"""The history of processed scenes and their points, and the recurring-place flag of decisions.md D7.
 
 Usage:
   python tools/history.py show [--history inputs/history]
@@ -11,7 +11,7 @@ The history is a folder of two CSV files, committed to the repository (decision 
   points.csv  one row per point of step 9: scene id, x and y on the UTM grid of the box (EPSG:32647), lon and lat,
               max_z, and the peaks in VV and VH
 
-  images.csv  one row per radar image kept (decision D8, ledger L55): scene id, pixel size, the dB range of the grey
+  images.csv  one row per radar image kept (decisions.md D8, ledger L55): scene id, pixel size, the dB range of the grey
               levels, the image's extent in lon/lat (west, south, east, north), its size in bytes, time added (UTC)
   images/     the images: sigma0 VV of step 5 averaged to 80 m on Web Mercator (EPSG:3857), in dB, stretched from -25 to
               -5 dB to grey levels 1 to 255 (no data transparent), WebP quality 75, about 100 to 200 KB each
@@ -19,7 +19,7 @@ The history is a folder of two CSV files, committed to the repository (decision 
 Rows are only ever appended, so each commit adds lines and changes none. A scene already in scenes.csv is refused, and
 so is a second image of a scene. SCENE of `image` is a scene id of the history or its date (YYYYMMDD).
 
-The flag (PLAN D7, "Rule for M4"): for a new scene, W is the newest 10 processed scenes of the history with the same pass
+The flag (decisions.md D7, "Rule for M4"): for a new scene, W is the newest 10 processed scenes of the history with the same pass
 direction, acquired before it (scenes without points included). A point of the new scene is `recurring` when, among the
 scenes of W and the new scene, those with a point within 150 m of it number at least 3 and at least half of |W| + 1,
 rounded up.

@@ -23,6 +23,7 @@ body { display: flex; }
   border-right: 1px solid var(--line); padding: 16px 18px 12px;
 }
 h1 { font-size: 18px; margin: 0 0 4px; }
+.lang { float: right; font-size: 12px; color: #1b64be; margin-left: 8px; }
 h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); margin: 18px 0 8px; font-weight: 600; }
 .sub, .small { color: var(--text-2); margin: 0; }
 .small { font-size: 12px; }
