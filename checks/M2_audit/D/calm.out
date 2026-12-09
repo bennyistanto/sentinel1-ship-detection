@@ -1,0 +1,9 @@
+20260704: sea (beyond 800 m) VV zero share 0.03 %; sea median VV -16.97 dB
+20261113: sea (beyond 800 m) VV zero share 31.37 %; sea median VV -30.39 dB; bright-sea share of sea 36.1 %; points in bright sea 58 of 103
+   fid 18: in bright sea True; 2 km window VV zero share 12.6 %, median -25.5 dB
+   fid 12: in bright sea False; 2 km window VV zero share 41.4 %, median -36.4 dB
+   fid 20: in bright sea True; 2 km window VV zero share 21.3 %, median -28.9 dB
+   fid 22: in bright sea False; 2 km window VV zero share 21.0 %, median -28.8 dB
+20261119: sea (beyond 800 m) VV zero share 0.13 %; sea median VV -20.73 dB
+20261125: sea (beyond 800 m) VV zero share 5.77 %; sea median VV -20.33 dB
+20261201: sea (beyond 800 m) VV zero share 0.16 %; sea median VV -20.18 dB

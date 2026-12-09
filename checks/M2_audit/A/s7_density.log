@@ -1,0 +1,10 @@
+C:\Users\benny\miniforge3\envs\climate\Lib\site-packages\osgeo\gdal.py:606: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
+  warnings.warn(
+20260704: eligible tiles 1710, sampled 100; points 38, in eligible tiles 38, in sampled tiles 4 (expected 2.2, P(X<=4) 0.925); L1 targets 6 -> estimated in eligible area 103; points there called target by both 35, either 38
+20261113: eligible tiles 1710, sampled 100; points 103, in eligible tiles 103, in sampled tiles 11 (expected 6.0, P(X<=11) 0.979); L1 targets 10 -> estimated in eligible area 171; points there called target by both 76, either 89
+20261119: eligible tiles 1710, sampled 100; points 79, in eligible tiles 78, in sampled tiles 4 (expected 4.6, P(X<=4) 0.520); L1 targets 6 -> estimated in eligible area 103; points there called target by both 60, either 69
+20261125: eligible tiles 1710, sampled 100; points 50, in eligible tiles 50, in sampled tiles 5 (expected 2.9, P(X<=5) 0.924); L1 targets 7 -> estimated in eligible area 120; points there called target by both 41, either 46
+20261201: eligible tiles 1710, sampled 100; points 76, in eligible tiles 73, in sampled tiles 3 (expected 4.3, P(X<=3) 0.383); L1 targets 4 -> estimated in eligible area 68; points there called target by both 55, either 60
+{'exp': 20.0, 'obs': 27, 'elig_pts': 342, 'all_pts': 346, 't1': 33, 'est_t1': 564.3000000000001, 'est_true_both': 267, 'est_true_either': 302, 'est_t1_var': 9649.53}
+implied recall (true points in eligible area / estimated L1 targets there): both 0.47, either 0.54; estimated targets 564 +- 98 (Poisson, 1 sd)
+Poisson P(points in sampled tiles <= 27 | expected 20.0) = 0.9475

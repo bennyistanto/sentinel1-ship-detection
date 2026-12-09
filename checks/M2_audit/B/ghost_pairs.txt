@@ -1,0 +1,8 @@
+20261113 point 4 (VV 2.9) is 24.4 / 11.5 dB below point 13 at 5159 m, 19 deg off N-S; crop C682: target / target
+20261113 point 11 (VV -9.8) is 25.1 / 28.5 dB below point 28 at 4653 m, 1 deg off N-S; crop C46: uncertain / uncertain
+20261113 point 40 (VV -4.6) is 15.4 / 14.1 dB below point 54 at 4602 m, 11 deg off N-S; crop C392: target / target
+20261119 point 10 (VV -8.1) is 13.9 / 14.5 dB below point 25 at 5168 m, 12 deg off N-S; crop C503: target / target
+20261119 point 72 (VV -7.7) is 29.0 / 18.9 dB below point 69 at 4697 m, 6 deg off N-S; crop C151: target / target
+20261119 point 76 (VV -10.4) is 11.0 / 13.2 dB below point 74 at 4308 m, 13 deg off N-S; crop C506: uncertain / uncertain
+20261201 point 60 (VV 0.3) is 10.3 / 23.6 dB below point 56 at 4352 m, 12 deg off N-S; crop C104: uncertain / uncertain
+candidate ghosts: 7

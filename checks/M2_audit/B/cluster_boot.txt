@@ -1,0 +1,3 @@
+tiles 29 found 25 of 33
+tile-cluster bootstrap 95% percentile CI: 0.588 to 0.909
+scene-cluster bootstrap (5 clusters) 95% CI: 0.615 to 0.860

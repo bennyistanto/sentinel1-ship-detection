@@ -1,0 +1,21 @@
+
+== denoised inputs vvvh z80: ch vvvh z 80.00 ring 61/31 passes 2 grow 2 clip 6.0 noise_kept False f64 False: 1825 target px in 109 groups (37 s)
+  z_low 10 join 100: points 82 | ship 23/23 (one pt 21) | small 12/14 (one pt 12) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 45
+
+== vh z80: ch vh z 80.00 ring 61/31 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 807 target px in 35 groups (34 s)
+  z_low 10 join 100: points 24 | ship 23/23 (one pt 22) | small 0/14 (one pt 0) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 0
+
+== vh z40: ch vh z 40.00 ring 61/31 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 1296 target px in 47 groups (35 s)
+  z_low 10 join 100: points 29 | ship 23/23 (one pt 21) | small 4/14 (one pt 4) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 0
+
+== vh z20: ch vh z 20.00 ring 61/31 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 1955 target px in 50 groups (34 s)
+  z_low 10 join 100: points 42 | ship 23/23 (one pt 22) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 7
+
+== vv z80: ch vv z 80.00 ring 61/31 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 759 target px in 40 groups (34 s)
+  z_low 10 join 100: points 24 | ship 23/23 (one pt 22) | small 0/14 (one pt 0) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 0
+
+== vv z40: ch vv z 40.00 ring 61/31 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 1214 target px in 52 groups (34 s)
+  z_low 10 join 100: points 31 | ship 23/23 (one pt 21) | small 1/14 (one pt 1) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 5
+
+== vv z20: ch vv z 20.00 ring 61/31 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 1765 target px in 64 groups (35 s)
+  z_low 10 join 100: points 47 | ship 23/23 (one pt 21) | small 7/14 (one pt 7) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 15

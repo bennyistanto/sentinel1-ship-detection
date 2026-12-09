@@ -1,0 +1,10 @@
+  warnings.warn(
+ships 23 23 (np.float64(0.852), 1)
+small 11 14 (np.float64(0.492), np.float64(0.953))
+clutter rows 0 24 (0, np.float64(0.142))
+clutter phenomena 0 3 (0, np.float64(0.708))
+ships blind 20 20 (np.float64(0.832), 1)
+small blind 12 13 (np.float64(0.64), np.float64(0.998))
+free=boats (write-up) 9 12 (np.float64(0.428), np.float64(0.945))
+free=boats (audit) 6 12 (np.float64(0.211), np.float64(0.789))
+M1 points below both candidate brightness thresholds (VV -3.54, VH -16.55 dB): 7 [(2, -6.9, -17.0), (6, -5.9, -21.0), (7, -8.3, -21.1), (36, -10.6, -17.8), (40, -9.5, -17.8), (41, -9.8, -19.1), (44, -9.0, -18.8)]

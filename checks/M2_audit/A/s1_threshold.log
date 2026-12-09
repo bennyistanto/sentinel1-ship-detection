@@ -1,0 +1,48 @@
+=== 20260704: sea px 68963289, sea px with non-finite noise-kept VV or VH 0, noise-kept VV==0 0, VH==0 0
+  denoised zeros in sea: VV 0.03 %, VH 46.43 %
+  median sigma0 noise-kept VV -16.52 dB, VH -26.43 dB; median noise (n - denoised, where denoised > 0) VV -26.58 dB, VH -26.61 dB
+  median sea / noise: VV 10.14, VH 1.04
+  all   : scored px 68963204 (6896 km2), share above 80 3.57e-05, target groups 54 (7.8 per 1000 km2); open sea (30 px from objects) 68763150 px: P(z>10) 5.55e-05, P(z>20) 2.28e-06, P(z>40) 4.07e-07, P(z>80) 0.00e+00; q(1-1e-4) 9.1, q(1-1e-5) 13.1, q(1-1e-6) 30.7
+  calm  : scored px 68963204 (6896 km2), share above 80 3.57e-05, target groups 54 (7.8 per 1000 km2); open sea (30 px from objects) 68763150 px: P(z>10) 5.55e-05, P(z>20) 2.28e-06, P(z>40) 4.07e-07, P(z>80) 0.00e+00; q(1-1e-4) 9.1, q(1-1e-5) 13.1, q(1-1e-6) 30.7
+  bright: scored px 0 (0 km2), share above 80 0.00e+00, target groups 0 (0.0 per 1000 km2)
+  bright share of scored sea 0.000
+=== 20261113: sea px 68963289, sea px with non-finite noise-kept VV or VH 0, noise-kept VV==0 0, VH==0 0
+  denoised zeros in sea: VV 31.37 %, VH 52.97 %
+  median sigma0 noise-kept VV -25.10 dB, VH -26.82 dB; median noise (n - denoised, where denoised > 0) VV -26.56 dB, VH -26.64 dB
+  median sea / noise: VV 1.40, VH 0.96
+  all   : scored px 68963204 (6896 km2), share above 80 6.26e-05, target groups 143 (20.7 per 1000 km2); open sea (30 px from objects) 68431307 px: P(z>10) 1.68e-04, P(z>20) 1.52e-05, P(z>40) 2.12e-06, P(z>80) 0.00e+00; q(1-1e-4) 11.4, q(1-1e-5) 23.3, q(1-1e-6) 50.8
+  calm  : scored px 44079306 (4408 km2), share above 80 1.47e-05, target groups 62 (14.1 per 1000 km2); open sea (30 px from objects) 43843137 px: P(z>10) 1.98e-04, P(z>20) 2.10e-05, P(z>40) 2.97e-06, P(z>80) 0.00e+00; q(1-1e-4) 12.1, q(1-1e-5) 26.0, q(1-1e-6) 55.4
+  bright: scored px 24883898 (2488 km2), share above 80 1.47e-04, target groups 85 (34.2 per 1000 km2); open sea (30 px from objects) 24588170 px: P(z>10) 1.14e-04, P(z>20) 4.76e-06, P(z>40) 6.10e-07, P(z>80) 0.00e+00; q(1-1e-4) 10.2, q(1-1e-5) 15.8, q(1-1e-6) 36.2
+  bright share of scored sea 0.361
+=== 20261119: sea px 68963289, sea px with non-finite noise-kept VV or VH 0, noise-kept VV==0 0, VH==0 0
+  denoised zeros in sea: VV 0.13 %, VH 50.73 %
+  median sigma0 noise-kept VV -20.02 dB, VH -28.24 dB; median noise (n - denoised, where denoised > 0) VV -28.78 dB, VH -28.54 dB
+  median sea / noise: VV 7.52, VH 1.07
+  all   : scored px 68963204 (6896 km2), share above 80 6.21e-05, target groups 140 (20.3 per 1000 km2); open sea (30 px from objects) 68521219 px: P(z>10) 8.37e-05, P(z>20) 8.09e-06, P(z>40) 1.37e-06, P(z>80) 0.00e+00; q(1-1e-4) 9.7, q(1-1e-5) 18.3, q(1-1e-6) 44.2
+  calm  : scored px 68959404 (6896 km2), share above 80 6.00e-05, target groups 135 (19.6 per 1000 km2); open sea (30 px from objects) 68519619 px: P(z>10) 8.34e-05, P(z>20) 7.94e-06, P(z>40) 1.28e-06, P(z>80) 0.00e+00; q(1-1e-4) 9.7, q(1-1e-5) 18.1, q(1-1e-6) 43.3
+  bright: scored px 3800 (0 km2), share above 80 3.82e-02, target groups 7 (18421.1 per 1000 km2); open sea (30 px from objects) 1600 px: P(z>10) 1.50e-02, P(z>20) 6.25e-03, P(z>40) 3.75e-03, P(z>80) 0.00e+00; q(1-1e-4) 79.2, q(1-1e-5) 79.7, q(1-1e-6) 79.7
+  bright share of scored sea 0.000
+=== 20261125: sea px 68963289, sea px with non-finite noise-kept VV or VH 0, noise-kept VV==0 0, VH==0 0
+  denoised zeros in sea: VV 5.77 %, VH 49.32 %
+  median sigma0 noise-kept VV -19.43 dB, VH -26.56 dB; median noise (n - denoised, where denoised > 0) VV -26.61 dB, VH -26.57 dB
+  median sea / noise: VV 5.22, VH 1.00
+  all   : scored px 68963204 (6896 km2), share above 80 3.06e-05, target groups 72 (10.4 per 1000 km2); open sea (30 px from objects) 68720359 px: P(z>10) 1.09e-04, P(z>20) 7.55e-06, P(z>40) 1.25e-06, P(z>80) 0.00e+00; q(1-1e-4) 10.2, q(1-1e-5) 18.0, q(1-1e-6) 42.5
+  calm  : scored px 63442904 (6344 km2), share above 80 1.84e-05, target groups 48 (7.6 per 1000 km2); open sea (30 px from objects) 63263685 px: P(z>10) 9.83e-05, P(z>20) 5.79e-06, P(z>40) 9.01e-07, P(z>80) 0.00e+00; q(1-1e-4) 10.0, q(1-1e-5) 16.5, q(1-1e-6) 38.2
+  bright: scored px 5520300 (552 km2), share above 80 1.70e-04, target groups 25 (45.3 per 1000 km2); open sea (30 px from objects) 5456674 px: P(z>10) 2.31e-04, P(z>20) 2.80e-05, P(z>40) 5.31e-06, P(z>80) 0.00e+00; q(1-1e-4) 12.4, q(1-1e-5) 31.7, q(1-1e-6) 56.2
+  bright share of scored sea 0.080
+=== 20261201: sea px 68963289, sea px with non-finite noise-kept VV or VH 0, noise-kept VV==0 0, VH==0 0
+  denoised zeros in sea: VV 0.16 %, VH 50.29 %
+  median sigma0 noise-kept VV -19.54 dB, VH -28.08 dB; median noise (n - denoised, where denoised > 0) VV -28.85 dB, VH -28.49 dB
+  median sea / noise: VV 8.52, VH 1.10
+  all   : scored px 68963204 (6896 km2), share above 80 4.53e-05, target groups 121 (17.5 per 1000 km2); open sea (30 px from objects) 68571459 px: P(z>10) 8.08e-05, P(z>20) 8.40e-06, P(z>40) 1.50e-06, P(z>80) 0.00e+00; q(1-1e-4) 9.6, q(1-1e-5) 18.2, q(1-1e-6) 44.8
+  calm  : scored px 68961604 (6896 km2), share above 80 4.42e-05, target groups 116 (16.8 per 1000 km2); open sea (30 px from objects) 68571459 px: P(z>10) 8.08e-05, P(z>20) 8.40e-06, P(z>40) 1.50e-06, P(z>80) 0.00e+00; q(1-1e-4) 9.6, q(1-1e-5) 18.2, q(1-1e-6) 44.8
+  bright: scored px 1600 (0 km2), share above 80 4.56e-02, target groups 6 (37500.0 per 1000 km2)
+  bright share of scored sea 0.000
+=== M1: sea px 68963289, sea px with non-finite noise-kept VV or VH 0, noise-kept VV==0 0, VH==0 0
+  denoised zeros in sea: VV 0.60 %, VH 47.74 %
+  median sigma0 noise-kept VV -17.58 dB, VH -26.35 dB; median noise (n - denoised, where denoised > 0) VV -26.29 dB, VH -26.46 dB
+  median sea / noise: VV 7.44, VH 1.03
+  all   : scored px 68963204 (6896 km2), share above 80 2.43e-05, target groups 62 (9.0 per 1000 km2); open sea (30 px from objects) 68739636 px: P(z>10) 1.08e-04, P(z>20) 8.93e-06, P(z>40) 1.25e-06, P(z>80) 0.00e+00; q(1-1e-4) 10.2, q(1-1e-5) 19.4, q(1-1e-6) 44.0
+  calm  : scored px 66770304 (6677 km2), share above 80 2.48e-05, target groups 59 (8.8 per 1000 km2); open sea (30 px from objects) 66551370 px: P(z>10) 8.77e-05, P(z>20) 8.04e-06, P(z>40) 1.28e-06, P(z>80) 0.00e+00; q(1-1e-4) 9.8, q(1-1e-5) 18.3, q(1-1e-6) 44.3
+  bright: scored px 2192900 (219 km2), share above 80 1.00e-05, target groups 3 (13.7 per 1000 km2); open sea (30 px from objects) 2188266 px: P(z>10) 7.11e-04, P(z>20) 3.61e-05, P(z>40) 4.57e-07, P(z>80) 0.00e+00; q(1-1e-4) 16.3, q(1-1e-5) 25.7, q(1-1e-6) 33.3
+  bright share of scored sea 0.032

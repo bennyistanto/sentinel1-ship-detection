@@ -1,0 +1,30 @@
+
+== ring41/21: ch vvvh z 80.00 ring 41/21 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 1096 target px in 58 groups (37 s)
+  z_low 10 join 100: points 46 | ship 23/23 (one pt 20) | small 10/14 (one pt 10) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 10
+
+== ring81/41: ch vvvh z 80.00 ring 81/41 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 2091 target px in 60 groups (34 s)
+  z_low 10 join 100: points 50 | ship 23/23 (one pt 23) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 16
+
+== ring101/51: ch vvvh z 80.00 ring 101/51 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 2556 target px in 65 groups (35 s)
+  z_low 10 join 100: points 51 | ship 23/23 (one pt 22) | small 11/14 (one pt 11) | clutter 7/24 (one pt 7) | on 2+ labels 1 | on nothing 15
+
+== ring61/41: ch vvvh z 80.00 ring 61/41 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 1956 target px in 60 groups (35 s)
+  z_low 10 join 100: points 49 | ship 23/23 (one pt 22) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 14
+
+== ring121/61: ch vvvh z 80.00 ring 121/61 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 2855 target px in 83 groups (35 s)
+  z_low 10 join 100: points 54 | ship 23/23 (one pt 22) | small 11/14 (one pt 11) | clutter 9/24 (one pt 9) | on 2+ labels 1 | on nothing 17
+
+== ring61/21: ch vvvh z 80.00 ring 61/21 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 1253 target px in 61 groups (35 s)
+  z_low 10 join 100: points 48 | ship 23/23 (one pt 20) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 11
+
+== clip none: ch vvvh z 80.00 ring 61/31 passes 2 grow 2 clip None noise_kept True f64 False: 1434 target px in 50 groups (34 s)
+  z_low 10 join 100: points 40 | ship 21/23 (one pt 21) | small 10/14 (one pt 10) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 9
+
+== passes 1: ch vvvh z 80.00 ring 61/31 passes 1 grow 2 clip 6.0 noise_kept True f64 False: 1977 target px in 52 groups (17 s)
+  z_low 10 join 100: points 40 | ship 21/23 (one pt 21) | small 10/14 (one pt 10) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 9
+
+== grow 0: ch vvvh z 80.00 ring 61/31 passes 2 grow 0 clip 6.0 noise_kept True f64 False: 68963289 target px in 1 groups (37 s)
+  z_low 10 join 100: points 0 | ship 0/23 (one pt 0) | small 0/14 (one pt 0) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 0
+
+== grow 5: ch vvvh z 80.00 ring 61/31 passes 2 grow 5 clip 6.0 noise_kept True f64 False: 1756 target px in 60 groups (35 s)
+  z_low 10 join 100: points 48 | ship 23/23 (one pt 21) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12

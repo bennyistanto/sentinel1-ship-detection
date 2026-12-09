@@ -1,0 +1,69 @@
+id,label,reason
+1,clutter,"large diffuse bright patch at scene edge, rain cell or wind patch"
+2,clutter,"large diffuse bright patch at scene edge, rain cell or wind patch"
+3,small,compact 2-3 x 5 px point in VV and VH
+4,small,compact 2-3 x 5 px point in VV and VH
+5,clutter,"diffuse elongated bright streak, sea surface feature"
+6,small,"faint elongated 3-4 x 8-10 px, small boat"
+7,ship,"clearly elongated bright hull, both pols"
+8,ship,"clearly elongated bright hull, both pols"
+9,ship,"upper of a pair, compact ~8-10 px bright in both pols"
+10,small,"lower of the pair, ~6 px; 10 and 11 appear to be the same object"
+11,small,"lower of the pair, ~6 px; 10 and 11 appear to be the same object"
+12,small,"faint elongated 3-4 x 8-10 px, small boat"
+13,ship,"very bright with azimuth/range sidelobes, large vessel"
+14,unsure,faint blob on bright sea background
+15,ship,"very bright with azimuth/range sidelobes, large vessel"
+16,clutter,"curving bright band ~1-1.5 km long, bright in VH too: front/filament or fixed structure"
+17,clutter,"curving bright band ~1-1.5 km long, bright in VH too: front/filament or fixed structure"
+18,clutter,"curving bright band ~1-1.5 km long, bright in VH too: front/filament or fixed structure"
+19,clutter,"curving bright band ~1-1.5 km long, bright in VH too: front/filament or fixed structure"
+20,clutter,"curving bright band ~1-1.5 km long, bright in VH too: front/filament or fixed structure"
+21,clutter,"curving bright band ~1-1.5 km long, bright in VH too: front/filament or fixed structure"
+22,clutter,"curving bright band ~1-1.5 km long, bright in VH too: front/filament or fixed structure"
+23,clutter,"curving bright band ~1-1.5 km long, bright in VH too: front/filament or fixed structure"
+24,clutter,"curving bright band ~1-1.5 km long, bright in VH too: front/filament or fixed structure"
+25,clutter,"curving bright band ~1-1.5 km long, bright in VH too: front/filament or fixed structure"
+26,small,bright compact point ~3 px
+27,ship,compact two-lobed bright object ~10-12 px
+28,ship,"clearly elongated bright hull, both pols"
+29,ship,"clearly elongated bright hull, both pols"
+30,ship,"clearly elongated bright hull, both pols"
+31,ship,"clearly elongated bright hull, both pols"
+32,ship,"clearly elongated bright hull, both pols"
+33,small,faint small point/short streak in both pols
+34,ship,bright L-shaped/elongated ~10-14 px
+35,ship,"very bright with azimuth/range sidelobes, large vessel"
+36,ship,"very bright with azimuth/range sidelobes, large vessel"
+37,ship,"very bright with azimuth/range sidelobes, large vessel"
+38,small,faint small point/short streak in both pols
+39,ship,"clearly elongated bright hull, both pols"
+40,ship,"clearly elongated bright hull, both pols"
+41,small,faint small point/short streak in both pols
+42,ship,"clearly elongated bright hull, both pols"
+43,small,bright compact point ~3 px
+44,small,faint small point/short streak in both pols
+45,ship,bright L-shaped/elongated ~10-14 px
+46,ship,"clearly elongated bright hull, both pols"
+47,ship,"clearly elongated bright hull, both pols"
+48,ship,"clearly elongated bright hull, both pols"
+49,ship,elongated bright hull with linear streak (wake) in VH; 49 and 50 may be the same ship
+50,ship,elongated bright hull with linear streak (wake) in VH; 49 and 50 may be the same ship
+51,clutter,"diffuse bright patch, rain cell / wind feature"
+52,clutter,"diffuse bright patch, rain cell / wind feature"
+53,clutter,"diffuse bright patch, rain cell / wind feature"
+54,unsure,"very faint blob, barely above speckle"
+55,clutter,"diffuse bright patch, rain cell / wind feature"
+56,unsure,"short streak visible in VV only, nothing in VH"
+57,clutter,"diffuse bright patch, rain cell / wind feature"
+58,small,faint small point/short streak in both pols
+59,small,"bright point with azimuth sidelobe; small boat, buoy or fixed marker"
+60,ship,compact two-lobed bright object ~10-12 px
+61,clutter,"diffuse bright patch, rain cell / wind feature"
+62,clutter,"diffuse bright patch, rain cell / wind feature"
+63,unsure,"very faint blob, barely above speckle"
+64,clutter,"diffuse bright patch, rain cell / wind feature"
+65,clutter,tip of jetty/pier lines from shore; bright dots may include moored vessels
+66,clutter,tip of jetty/pier lines from shore; bright dots may include moored vessels
+67,clutter,tip of jetty/pier lines from shore; bright dots may include moored vessels
+68,unsure,"short streak visible in VV only, nothing in VH"

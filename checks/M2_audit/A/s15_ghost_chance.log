@@ -1,0 +1,6 @@
+20260704: expected kept points that would fall in a ghost window by chance: 0.007
+20261113: expected kept points that would fall in a ghost window by chance: 0.200
+20261119: expected kept points that would fall in a ghost window by chance: 0.080
+20261125: expected kept points that would fall in a ghost window by chance: 0.021
+20261201: expected kept points that would fall in a ghost window by chance: 0.035
+total 0.34; observed ghosts' along-track error: max 2.1 % against a 10 % tolerance; chance that 16 uniform errors all fall within 2.1 %: 1.4e-11

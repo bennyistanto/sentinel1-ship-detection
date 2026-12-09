@@ -1,0 +1,99 @@
+== target
+  point labeller 1 all      305 of 346  share 0.882  95 % CI 0.843 to 0.914
+  point labeller 1 20260704  38 of  38  share 1.000  95 % CI 0.907 to 1.000
+  point labeller 1 20261113  88 of 103  share 0.854  95 % CI 0.771 to 0.916
+  point labeller 1 20261119  70 of  79  share 0.886  95 % CI 0.795 to 0.947
+  point labeller 1 20261125  46 of  50  share 0.920  95 % CI 0.808 to 0.978
+  point labeller 1 20261201  63 of  76  share 0.829  95 % CI 0.725 to 0.906
+  point labeller 2 all      271 of 346  share 0.783  95 % CI 0.736 to 0.826
+  point labeller 2 20260704  35 of  38  share 0.921  95 % CI 0.786 to 0.983
+  point labeller 2 20261113  77 of 103  share 0.748  95 % CI 0.652 to 0.828
+  point labeller 2 20261119  60 of  79  share 0.759  95 % CI 0.650 to 0.849
+  point labeller 2 20261125  41 of  50  share 0.820  95 % CI 0.686 to 0.914
+  point labeller 2 20261201  58 of  76  share 0.763  95 % CI 0.652 to 0.853
+  point both       all      270 of 346  share 0.780  95 % CI 0.733 to 0.823
+  point both       20260704  35 of  38  share 0.921  95 % CI 0.786 to 0.983
+  point both       20261113  76 of 103  share 0.738  95 % CI 0.642 to 0.820
+  point both       20261119  60 of  79  share 0.759  95 % CI 0.650 to 0.849
+  point both       20261125  41 of  50  share 0.820  95 % CI 0.686 to 0.914
+  point both       20261201  58 of  76  share 0.763  95 % CI 0.652 to 0.853
+  point either     all      306 of 346  share 0.884  95 % CI 0.846 to 0.916
+  point either     20260704  38 of  38  share 1.000  95 % CI 0.907 to 1.000
+  point either     20261113  89 of 103  share 0.864  95 % CI 0.782 to 0.924
+  point either     20261119  70 of  79  share 0.886  95 % CI 0.795 to 0.947
+  point either     20261125  46 of  50  share 0.920  95 % CI 0.808 to 0.978
+  point either     20261201  63 of  76  share 0.829  95 % CI 0.725 to 0.906
+  decoy labeller 1 all        0 of 346  share 0.000  95 % CI 0.000 to 0.011
+  decoy labeller 1 20260704   0 of  38  share 0.000  95 % CI 0.000 to 0.093
+  decoy labeller 1 20261113   0 of 103  share 0.000  95 % CI 0.000 to 0.035
+  decoy labeller 1 20261119   0 of  79  share 0.000  95 % CI 0.000 to 0.046
+  decoy labeller 1 20261125   0 of  50  share 0.000  95 % CI 0.000 to 0.071
+  decoy labeller 1 20261201   0 of  76  share 0.000  95 % CI 0.000 to 0.047
+  decoy labeller 2 all        0 of 346  share 0.000  95 % CI 0.000 to 0.011
+  decoy labeller 2 20260704   0 of  38  share 0.000  95 % CI 0.000 to 0.093
+  decoy labeller 2 20261113   0 of 103  share 0.000  95 % CI 0.000 to 0.035
+  decoy labeller 2 20261119   0 of  79  share 0.000  95 % CI 0.000 to 0.046
+  decoy labeller 2 20261125   0 of  50  share 0.000  95 % CI 0.000 to 0.071
+  decoy labeller 2 20261201   0 of  76  share 0.000  95 % CI 0.000 to 0.047
+  decoy both       all        0 of 346  share 0.000  95 % CI 0.000 to 0.011
+  decoy both       20260704   0 of  38  share 0.000  95 % CI 0.000 to 0.093
+  decoy both       20261113   0 of 103  share 0.000  95 % CI 0.000 to 0.035
+  decoy both       20261119   0 of  79  share 0.000  95 % CI 0.000 to 0.046
+  decoy both       20261125   0 of  50  share 0.000  95 % CI 0.000 to 0.071
+  decoy both       20261201   0 of  76  share 0.000  95 % CI 0.000 to 0.047
+  decoy either     all        0 of 346  share 0.000  95 % CI 0.000 to 0.011
+  decoy either     20260704   0 of  38  share 0.000  95 % CI 0.000 to 0.093
+  decoy either     20261113   0 of 103  share 0.000  95 % CI 0.000 to 0.035
+  decoy either     20261119   0 of  79  share 0.000  95 % CI 0.000 to 0.046
+  decoy either     20261125   0 of  50  share 0.000  95 % CI 0.000 to 0.071
+  decoy either     20261201   0 of  76  share 0.000  95 % CI 0.000 to 0.047
+== target plus uncertain
+  point labeller 1 all      342 of 346  share 0.988  95 % CI 0.971 to 0.997
+  point labeller 1 20260704  38 of  38  share 1.000  95 % CI 0.907 to 1.000
+  point labeller 1 20261113  99 of 103  share 0.961  95 % CI 0.904 to 0.989
+  point labeller 1 20261119  79 of  79  share 1.000  95 % CI 0.954 to 1.000
+  point labeller 1 20261125  50 of  50  share 1.000  95 % CI 0.929 to 1.000
+  point labeller 1 20261201  76 of  76  share 1.000  95 % CI 0.953 to 1.000
+  point labeller 2 all      343 of 346  share 0.991  95 % CI 0.975 to 0.998
+  point labeller 2 20260704  38 of  38  share 1.000  95 % CI 0.907 to 1.000
+  point labeller 2 20261113 100 of 103  share 0.971  95 % CI 0.917 to 0.994
+  point labeller 2 20261119  79 of  79  share 1.000  95 % CI 0.954 to 1.000
+  point labeller 2 20261125  50 of  50  share 1.000  95 % CI 0.929 to 1.000
+  point labeller 2 20261201  76 of  76  share 1.000  95 % CI 0.953 to 1.000
+  point both       all      342 of 346  share 0.988  95 % CI 0.971 to 0.997
+  point both       20260704  38 of  38  share 1.000  95 % CI 0.907 to 1.000
+  point both       20261113  99 of 103  share 0.961  95 % CI 0.904 to 0.989
+  point both       20261119  79 of  79  share 1.000  95 % CI 0.954 to 1.000
+  point both       20261125  50 of  50  share 1.000  95 % CI 0.929 to 1.000
+  point both       20261201  76 of  76  share 1.000  95 % CI 0.953 to 1.000
+  point either     all      343 of 346  share 0.991  95 % CI 0.975 to 0.998
+  point either     20260704  38 of  38  share 1.000  95 % CI 0.907 to 1.000
+  point either     20261113 100 of 103  share 0.971  95 % CI 0.917 to 0.994
+  point either     20261119  79 of  79  share 1.000  95 % CI 0.954 to 1.000
+  point either     20261125  50 of  50  share 1.000  95 % CI 0.929 to 1.000
+  point either     20261201  76 of  76  share 1.000  95 % CI 0.953 to 1.000
+  decoy labeller 1 all        1 of 346  share 0.003  95 % CI 0.000 to 0.016
+  decoy labeller 1 20260704   0 of  38  share 0.000  95 % CI 0.000 to 0.093
+  decoy labeller 1 20261113   1 of 103  share 0.010  95 % CI 0.000 to 0.053
+  decoy labeller 1 20261119   0 of  79  share 0.000  95 % CI 0.000 to 0.046
+  decoy labeller 1 20261125   0 of  50  share 0.000  95 % CI 0.000 to 0.071
+  decoy labeller 1 20261201   0 of  76  share 0.000  95 % CI 0.000 to 0.047
+  decoy labeller 2 all        1 of 346  share 0.003  95 % CI 0.000 to 0.016
+  decoy labeller 2 20260704   0 of  38  share 0.000  95 % CI 0.000 to 0.093
+  decoy labeller 2 20261113   1 of 103  share 0.010  95 % CI 0.000 to 0.053
+  decoy labeller 2 20261119   0 of  79  share 0.000  95 % CI 0.000 to 0.046
+  decoy labeller 2 20261125   0 of  50  share 0.000  95 % CI 0.000 to 0.071
+  decoy labeller 2 20261201   0 of  76  share 0.000  95 % CI 0.000 to 0.047
+  decoy both       all        1 of 346  share 0.003  95 % CI 0.000 to 0.016
+  decoy both       20260704   0 of  38  share 0.000  95 % CI 0.000 to 0.093
+  decoy both       20261113   1 of 103  share 0.010  95 % CI 0.000 to 0.053
+  decoy both       20261119   0 of  79  share 0.000  95 % CI 0.000 to 0.046
+  decoy both       20261125   0 of  50  share 0.000  95 % CI 0.000 to 0.071
+  decoy both       20261201   0 of  76  share 0.000  95 % CI 0.000 to 0.047
+  decoy either     all        1 of 346  share 0.003  95 % CI 0.000 to 0.016
+  decoy either     20260704   0 of  38  share 0.000  95 % CI 0.000 to 0.093
+  decoy either     20261113   1 of 103  share 0.010  95 % CI 0.000 to 0.053
+  decoy either     20261119   0 of  79  share 0.000  95 % CI 0.000 to 0.046
+  decoy either     20261125   0 of  50  share 0.000  95 % CI 0.000 to 0.071
+  decoy either     20261201   0 of  76  share 0.000  95 % CI 0.000 to 0.047
+labellers give the same class on 655 of 692 crops

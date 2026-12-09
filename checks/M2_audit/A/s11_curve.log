@@ -1,0 +1,10 @@
+20260704 done
+20261113 done
+20261119 done
+20261125 done
+20261201 done
+z   40: points 519 [52, 157, 116, 82, 112] (ghosts dropped 27); L1 target 31/33 (0.80-0.99); L1 target+uncertain 35/59 (0.46-0.72); L2 target 30/33 (0.76-0.98); L2 target+uncertain 39/65 (0.47-0.72)
+z   60: points 402 [40, 122, 89, 58, 93] (ghosts dropped 18); L1 target 27/33 (0.65-0.93); L1 target+uncertain 29/59 (0.36-0.63); L2 target 26/33 (0.61-0.91); L2 target+uncertain 31/65 (0.35-0.60)
+z   80: points 346 [38, 103, 79, 50, 76] (ghosts dropped 16); L1 target 25/33 (0.58-0.89); L1 target+uncertain 26/59 (0.31-0.58); L2 target 24/33 (0.54-0.87); L2 target+uncertain 28/65 (0.31-0.56)
+z  120: points 299 [36, 89, 68, 42, 64] (ghosts dropped 10); L1 target 23/33 (0.51-0.84); L1 target+uncertain 23/59 (0.27-0.53); L2 target 23/33 (0.51-0.84); L2 target+uncertain 23/65 (0.24-0.48)
+z  160: points 278 [35, 82, 63, 38, 60] (ghosts dropped 8); L1 target 23/33 (0.51-0.84); L1 target+uncertain 23/59 (0.27-0.53); L2 target 23/33 (0.51-0.84); L2 target+uncertain 23/65 (0.24-0.48)

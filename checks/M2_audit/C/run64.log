@@ -1,0 +1,36 @@
+=== 20260704
+vvvh: threshold z = 80.00; 2461 target pixels in 54 groups; 85 sea pixels without a score (ring under 0.25 sea)
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/f64/targets_20260704.tif
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/f64/score_20260704.tif
+z low 10, join 100 m: 38 objects from 2461 target pixels; kept 38 (at least 1 px, at most 600 m)
+  azimuth ambiguities: 0; points left: 38
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/f64/targets_20260704.gpkg
+=== 20261113
+vvvh: threshold z = 80.00; 4280 target pixels in 143 groups; 85 sea pixels without a score (ring under 0.25 sea)
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/f64/targets_20261113.tif
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/f64/score_20261113.tif
+z low 10, join 100 m: 110 objects from 4280 target pixels; kept 110 (at least 1 px, at most 600 m)
+  azimuth ambiguities: 7; points left: 103
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/f64/targets_20261113.gpkg
+=== 20261119
+vvvh: threshold z = 80.00; 4268 target pixels in 135 groups; 85 sea pixels without a score (ring under 0.25 sea)
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/f64/targets_20261119.tif
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/f64/score_20261119.tif
+z low 10, join 100 m: 85 objects from 4268 target pixels; kept 85 (at least 1 px, at most 600 m)
+  azimuth ambiguities: 6; points left: 79
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/f64/targets_20261119.gpkg
+=== 20261125
+vvvh: threshold z = 80.00; 2110 target pixels in 72 groups; 85 sea pixels without a score (ring under 0.25 sea)
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/f64/targets_20261125.tif
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/f64/score_20261125.tif
+z low 10, join 100 m: 50 objects from 2110 target pixels; kept 50 (at least 1 px, at most 600 m)
+  azimuth ambiguities: 0; points left: 50
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/f64/targets_20261125.gpkg
+=== 20261201
+vvvh: threshold z = 80.00; 3112 target pixels in 119 groups; 85 sea pixels without a score (ring under 0.25 sea)
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/f64/targets_20261201.tif
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/f64/score_20261201.tif
+z low 10, join 100 m: 79 objects from 3112 target pixels; kept 79 (at least 1 px, at most 600 m)
+  azimuth ambiguities: 3; points left: 76
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/f64/targets_20261201.gpkg
+DONE

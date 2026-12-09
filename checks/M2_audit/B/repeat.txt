@@ -1,0 +1,34 @@
+== 20260704
+tiles with target: A 0, B 0, both 0 of 10; agreement 1.000, kappa nan
+  target marks: A 0, B 0, matched 0 (A only 0, B only 0)
+tiles with any mark: A 1, B 0, both 0 of 10; agreement 0.900, kappa 0.000
+  any mark marks: A 1, B 0, matched 0 (A only 1, B only 0)
+  T44: A E9:u | B -
+== 20261113
+tiles with target: A 1, B 2, both 1 of 10; agreement 0.900, kappa 0.615
+  target marks: A 1, B 2, matched 1 (A only 0, B only 1)
+tiles with any mark: A 3, B 3, both 3 of 10; agreement 1.000, kappa 1.000
+  any mark marks: A 4, B 4, matched 4 (A only 0, B only 0)
+  T19: A H9:t | B I9:t
+  T84: A E1:u I8:u | B F1:u I8:u
+  T99: A G4:u | B H5:t
+== 20261119
+tiles with target: A 1, B 1, both 1 of 10; agreement 1.000, kappa 1.000
+  target marks: A 1, B 1, matched 1 (A only 0, B only 0)
+tiles with any mark: A 1, B 1, both 1 of 10; agreement 1.000, kappa 1.000
+  any mark marks: A 2, B 2, matched 2 (A only 0, B only 0)
+  T15: A D1:t I1:u | B D1:t I1:u
+== 20261125
+tiles with target: A 2, B 2, both 2 of 10; agreement 1.000, kappa 1.000
+  target marks: A 3, B 3, matched 3 (A only 0, B only 0)
+tiles with any mark: A 2, B 2, both 2 of 10; agreement 1.000, kappa 1.000
+  any mark marks: A 3, B 3, matched 3 (A only 0, B only 0)
+  T52: A F2:t | B F2:t
+  T72: A I0:t I2:t | B I0:t I2:t
+== 20261201
+tiles with target: A 1, B 1, both 1 of 10; agreement 1.000, kappa 1.000
+  target marks: A 2, B 2, matched 2 (A only 0, B only 0)
+tiles with any mark: A 1, B 2, both 1 of 10; agreement 0.900, kappa 0.615
+  any mark marks: A 2, B 3, matched 2 (A only 0, B only 1)
+  T61: A - | B J7:u
+  T82: A G7:t H3:t | B G7:t H3:t

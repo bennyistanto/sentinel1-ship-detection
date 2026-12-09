@@ -1,0 +1,42 @@
+=== 20260704: frozen points 38, reproduced 38 (ghosts 0)
+  vv only (z 35.0, z_low 6.63): 32 points (ghosts dropped 0)
+  vh only (z 17.0, z_low 6.02): 48 points (ghosts dropped 0)
+  union: 51 points (added by vv 2, then by vh 11)
+=== 20261113: frozen points 103, reproduced 103 (ghosts 7)
+  vv only (z 35.0, z_low 6.63): 113 points (ghosts dropped 10)
+  vh only (z 17.0, z_low 6.02): 76 points (ghosts dropped 0)
+  union: 135 points (added by vv 27, then by vh 5)
+=== 20261119: frozen points 79, reproduced 79 (ghosts 6)
+  vv only (z 35.0, z_low 6.63): 64 points (ghosts dropped 4)
+  vh only (z 17.0, z_low 6.02): 92 points (ghosts dropped 3)
+  union: 106 points (added by vv 5, then by vh 22)
+=== 20261125: frozen points 50, reproduced 50 (ghosts 0)
+  vv only (z 35.0, z_low 6.63): 42 points (ghosts dropped 0)
+  vh only (z 17.0, z_low 6.02): 56 points (ghosts dropped 0)
+  union: 67 points (added by vv 5, then by vh 12)
+=== 20261201: frozen points 76, reproduced 76 (ghosts 3)
+  vv only (z 35.0, z_low 6.63): 69 points (ghosts dropped 3)
+  vh only (z 17.0, z_low 6.02): 77 points (ghosts dropped 1)
+  union: 104 points (added by vv 10, then by vh 18)
+
+== recall (found / labels)
+  L1 product  target+uncertain  26 / 59
+  L1 product  target            25 / 33
+  L1 union    target+uncertain  31 / 59
+  L1 union    target            28 / 33
+  L1 vh       target+uncertain  25 / 59
+  L1 vh       target            23 / 33
+  L1 vv       target+uncertain  21 / 59
+  L1 vv       target            21 / 33
+  L2 product  target+uncertain  28 / 65
+  L2 product  target            24 / 33
+  L2 union    target+uncertain  33 / 65
+  L2 union    target            28 / 33
+  L2 vh       target+uncertain  25 / 65
+  L2 vh       target            24 / 33
+  L2 vv       target+uncertain  23 / 65
+  L2 vv       target            21 / 33
+  points product: 346
+  points union: 463
+  points vh: 349
+  points vv: 320

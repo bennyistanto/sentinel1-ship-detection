@@ -1,0 +1,148 @@
+M2_labels targets, tolerance protocol: 25 of 33 = 0.758 (CP 0.577 to 0.889); matched distances to anchor m: [2, 5, 5, 6, 6, 8, 9, 10, 13, 15, 16, 17, 19, 27, 28, 34, 36, 38, 40, 43, 50, 52, 73, 109, 310]
+M2_labels targets, tolerance cell: 19 of 33 = 0.576 (CP 0.392 to 0.745)
+M2_labels targets, tolerance ('anchor', 300): 24 of 33 = 0.727 (CP 0.545 to 0.867)
+M2_labels targets, tolerance ('anchor', 200): 24 of 33 = 0.727 (CP 0.545 to 0.867)
+M2_labels targets, tolerance ('anchor', 100): 23 of 33 = 0.697 (CP 0.513 to 0.844)
+M2_labels targets, tolerance ('anchor', 50): 21 of 33 = 0.636 (CP 0.451 to 0.796)
+M2_labels2 targets, tolerance protocol: 24 of 33 = 0.727 (CP 0.545 to 0.867); matched distances to anchor m: [2, 5, 5, 6, 6, 8, 9, 10, 13, 16, 17, 19, 27, 28, 34, 36, 38, 40, 43, 50, 52, 73, 109, 310]
+M2_labels2 targets, tolerance cell: 19 of 33 = 0.576 (CP 0.392 to 0.745)
+M2_labels2 targets, tolerance ('anchor', 300): 23 of 33 = 0.697 (CP 0.513 to 0.844)
+M2_labels2 targets, tolerance ('anchor', 200): 23 of 33 = 0.697 (CP 0.513 to 0.844)
+M2_labels2 targets, tolerance ('anchor', 100): 22 of 33 = 0.667 (CP 0.482 to 0.820)
+M2_labels2 targets, tolerance ('anchor', 50): 20 of 33 = 0.606 (CP 0.421 to 0.771)
+chance baseline (labeller 1 target windows moved 3 to 8 km at random, 200 repeats): 47 hits of 6600 label-windows = 0.0071; expected chance finds among 33: 0.23
+M2_labels FIRST marks target (before review): 25 of 37 = 0.676 (CP 0.502 to 0.820)
+M2_labels FIRST marks target+uncertain (before review): 27 of 88 = 0.307 (CP 0.213 to 0.414)
+M2_labels2 FIRST marks target (before review): 24 of 36 = 0.667 (CP 0.490 to 0.814)
+M2_labels2 FIRST marks target+uncertain (before review): 28 of 90 = 0.311 (CP 0.218 to 0.417)
+  M2_labels 20260704 T16 I4 first=uncertain flag=not supported by the data zvv=1.0 zvh=-0.1 -> withdrawn; point in 3x3: False
+  M2_labels 20260704 T20 H8 first=uncertain flag=not supported by the data zvv=-1.0 zvh=0.4 -> withdrawn; point in 3x3: False
+  M2_labels 20260704 T42 E5 first=uncertain flag=not supported by the data zvv=-0.4 zvh=2.6 -> withdrawn; point in 3x3: False
+  M2_labels 20260704 T44 E9 first=uncertain flag=not supported by the data zvv=-0.1 zvh=0.0 -> withdrawn; point in 3x3: False
+  M2_labels 20261113 T6 C7 first=uncertain flag=not supported by the data zvv=0.3 zvh=-1.2 -> withdrawn; point in 3x3: False
+  M2_labels 20261113 T23 C4 first=uncertain flag=not supported by the data zvv=0.3 zvh=1.0 -> withdrawn; point in 3x3: False
+  M2_labels 20261113 T28 E5 first=target flag=not supported by the data zvv=2.4 zvh=0.8 -> corrected to uncertain; point in 3x3: False
+  M2_labels 20261113 T28 B3 first=uncertain flag=not supported by the data zvv=1.7 zvh=-0.2 -> withdrawn; point in 3x3: False
+  M2_labels 20261113 T28 E2 first=uncertain flag=not supported by the data zvv=1.5 zvh=0.8 -> withdrawn; point in 3x3: False
+  M2_labels 20261113 T32 D8 first=uncertain flag=not supported by the data zvv=2.6 zvh=-0.1 -> withdrawn; point in 3x3: False
+  M2_labels 20261113 T32 J8 first=uncertain flag=not supported by the data zvv=2.0 zvh=-0.7 -> withdrawn; point in 3x3: False
+  M2_labels 20261113 T35 D6 first=uncertain flag=not supported by the data zvv=1.6 zvh=0.3 -> withdrawn; point in 3x3: True
+  M2_labels 20261113 T36 A8 first=uncertain flag=not supported by the data zvv=2.4 zvh=-0.0 -> withdrawn; point in 3x3: False
+  M2_labels 20261113 T38 D3 first=uncertain flag=not supported by the data zvv=2.0 zvh=-0.9 -> withdrawn; point in 3x3: False
+  M2_labels 20261113 T47 E4 first=uncertain flag=not supported by the data zvv=2.0 zvh=-0.3 -> withdrawn; point in 3x3: False
+  M2_labels 20261113 T70 I4 first=uncertain flag=not supported by the data zvv=1.5 zvh=2.3 -> withdrawn; point in 3x3: False
+  M2_labels 20261113 T84 E1 first=uncertain flag=not supported by the data zvv=1.7 zvh=0.0 -> withdrawn; point in 3x3: False
+  M2_labels 20261113 T84 I8 first=uncertain flag=not supported by the data zvv=2.4 zvh=-0.7 -> withdrawn; point in 3x3: False
+  M2_labels 20261113 T85 D7 first=uncertain flag=not supported by the data zvv=2.4 zvh=0.3 -> withdrawn; point in 3x3: False
+  M2_labels 20261113 T100 D0 first=uncertain flag=not supported by the data zvv=1.5 zvh=-0.4 -> withdrawn; point in 3x3: False
+  M2_labels 20261113 T28 C6 first=uncertain flag= zvv=10.1 zvh=3.3 -> merged with C7; point in 3x3: True
+  M2_labels 20261119 T12 J8 first=uncertain flag=not supported by the data zvv=2.2 zvh=2.3 -> withdrawn; point in 3x3: False
+  M2_labels 20261119 T15 I1 first=uncertain flag=not supported by the data zvv=2.8 zvh=0.7 -> withdrawn; point in 3x3: False
+  M2_labels 20261119 T92 G8 first=target flag=not supported by the data zvv=2.7 zvh=2.0 -> corrected to uncertain; point in 3x3: False
+  M2_labels 20261119 T92 G3 first=target flag=not supported by the data zvv=0.8 zvh=2.2 -> corrected to uncertain; point in 3x3: False
+  M2_labels 20261119 T64 D3 first=uncertain flag= zvv=15.4 zvh=0.0 -> merged with D2; point in 3x3: False
+  M2_labels 20261125 T6 G1 first=uncertain flag=not supported by the data zvv=0.4 zvh=-0.7 -> withdrawn; point in 3x3: False
+  M2_labels 20261125 T33 I2 first=target flag=not supported by the data zvv=0.8 zvh=0.0 -> corrected to uncertain; point in 3x3: False
+  M2_labels 20261125 T37 H7 first=uncertain flag=not supported by the data zvv=0.0 zvh=-0.2 -> withdrawn; point in 3x3: False
+  M2_labels 20261125 T50 G8 first=uncertain flag=not supported by the data zvv=-0.7 zvh=0.7 -> withdrawn; point in 3x3: False
+  M2_labels 20261201 T4 E2 first=uncertain flag=not supported by the data zvv=1.1 zvh=1.3 -> withdrawn; point in 3x3: False
+  M2_labels 20261201 T73 D7 first=uncertain flag=not supported by the data zvv=0.1 zvh=1.2 -> withdrawn; point in 3x3: False
+  M2_labels 20261201 T81 I6 first=uncertain flag=not supported by the data zvv=0.2 zvh=2.7 -> withdrawn; point in 3x3: False
+  M2_labels2 20260704 T10 G4 first=uncertain flag=not supported by the data zvv=-0.7 zvh=1.9 -> withdrawn; point in 3x3: False
+  M2_labels2 20260704 T42 E5 first=uncertain flag=not supported by the data zvv=-0.4 zvh=2.6 -> withdrawn; point in 3x3: False
+  M2_labels2 20261113 T6 C7 first=uncertain flag=not supported by the data zvv=0.3 zvh=-1.2 -> withdrawn; point in 3x3: False
+  M2_labels2 20261113 T28 E5 first=target flag=not supported by the data zvv=2.4 zvh=0.8 -> corrected to uncertain; point in 3x3: False
+  M2_labels2 20261113 T28 B3 first=uncertain flag=not supported by the data zvv=1.7 zvh=-0.2 -> withdrawn; point in 3x3: False
+  M2_labels2 20261113 T28 E2 first=uncertain flag=not supported by the data zvv=1.5 zvh=0.8 -> withdrawn; point in 3x3: False
+  M2_labels2 20261113 T32 D8 first=uncertain flag=not supported by the data zvv=2.6 zvh=-0.1 -> kept; point in 3x3: False
+  M2_labels2 20261113 T35 E6 first=uncertain flag=not supported by the data zvv=1.6 zvh=0.3 -> kept; point in 3x3: True
+  M2_labels2 20261113 T36 A7 first=uncertain flag=not supported by the data zvv=2.4 zvh=2.4 -> kept; point in 3x3: False
+  M2_labels2 20261113 T38 E3 first=uncertain flag=not supported by the data zvv=2.0 zvh=-0.9 -> withdrawn; point in 3x3: False
+  M2_labels2 20261113 T47 E5 first=uncertain flag=not supported by the data zvv=2.0 zvh=1.2 -> withdrawn; point in 3x3: False
+  M2_labels2 20261113 T100 D0 first=uncertain flag=not supported by the data zvv=1.5 zvh=-0.4 -> withdrawn; point in 3x3: False
+  M2_labels2 20261113 T12 J1 first=uncertain flag= zvv=2.3 zvh=14.4 -> merged with I1; point in 3x3: True
+  M2_labels2 20261113 T28 C6 first=target flag= zvv=10.1 zvh=3.3 -> merged with C7; point in 3x3: True
+  M2_labels2 20261119 T12 J8 first=uncertain flag=not supported by the data zvv=2.2 zvh=2.3 -> withdrawn; point in 3x3: False
+  M2_labels2 20261119 T15 I1 first=uncertain flag=not supported by the data zvv=2.8 zvh=0.7 -> kept; point in 3x3: False
+  M2_labels2 20261119 T28 B8 first=uncertain flag=not supported by the data zvv=-1.2 zvh=-0.0 -> withdrawn; point in 3x3: False
+  M2_labels2 20261119 T45 E5 first=uncertain flag=not supported by the data zvv=-0.4 zvh=0.7 -> withdrawn; point in 3x3: False
+  M2_labels2 20261119 T92 G8 first=uncertain flag=not supported by the data zvv=2.7 zvh=2.0 -> kept; point in 3x3: False
+  M2_labels2 20261119 T92 G3 first=uncertain flag=not supported by the data zvv=0.8 zvh=2.2 -> withdrawn; point in 3x3: False
+  M2_labels2 20261119 T64 D3 first=uncertain flag= zvv=15.4 zvh=0.0 -> merged with D2; point in 3x3: False
+  M2_labels2 20261125 T6 G1 first=uncertain flag=not supported by the data zvv=0.4 zvh=-0.7 -> withdrawn; point in 3x3: False
+  M2_labels2 20261125 T7 D2 first=uncertain flag=not supported by the data zvv=0.9 zvh=-0.7 -> withdrawn; point in 3x3: False
+  M2_labels2 20261125 T33 I2 first=target flag=not supported by the data zvv=0.8 zvh=0.0 -> corrected to uncertain; point in 3x3: False
+  M2_labels2 20261125 T50 F8 first=uncertain flag=not supported by the data zvv=-0.7 zvh=1.0 -> withdrawn; point in 3x3: False
+  M2_labels2 20261125 T75 H5 first=uncertain flag=not supported by the data zvv=1.5 zvh=2.0 -> withdrawn; point in 3x3: False
+  M2_labels2 20261125 T81 G7 first=uncertain flag=not supported by the data zvv=0.8 zvh=-0.1 -> withdrawn; point in 3x3: False
+  M2_labels2 20261201 T1 A7 first=uncertain flag=not supported by the data zvv=-1.1 zvh=-0.7 -> withdrawn; point in 3x3: False
+  M2_labels2 20261201 T50 I3 first=uncertain flag=not supported by the data zvv=2.0 zvh=1.2 -> withdrawn; point in 3x3: False
+  M2_labels2 20261201 T67 F4 first=uncertain flag=not supported by the data zvv=-1.2 zvh=2.8 -> withdrawn; point in 3x3: False
+  M2_labels2 20261201 T73 D7 first=uncertain flag=not supported by the data zvv=0.1 zvh=1.2 -> withdrawn; point in 3x3: False
+  M2_labels2 20261201 T81 I6 first=uncertain flag=not supported by the data zvv=0.2 zvh=2.7 -> withdrawn; point in 3x3: False
+  T M2_labels 20260704 T13 E4 zvv=26.4 zvh=48.7 bright=0.0 found=True d=73
+  T M2_labels 20260704 T13 J8 zvv=25.1 zvh=40.1 bright=0.0 found=True d=34
+  T M2_labels 20260704 T75 I6 zvv=8.5 zvh=0.5 bright=0.0 found=False d=-
+  T M2_labels 20260704 T88 F0 zvv=33.4 zvh=53.1 bright=0.0 found=True d=17
+  T M2_labels 20260704 T92 C7 zvv=4.1 zvh=5.9 bright=0.0 found=False d=-
+  T M2_labels 20260704 T93 I2 zvv=27.5 zvh=32.4 bright=0.0 found=True d=38
+  T M2_labels 20261113 T12 I1 zvv=2.3 zvh=14.4 bright=0.25 found=True d=36
+  T M2_labels 20261113 T19 H9 zvv=18.9 zvh=0.4 bright=0.0 found=True d=5
+  T M2_labels 20261113 T20 F0 zvv=13.1 zvh=1.0 bright=0.0 found=True d=8
+  T M2_labels 20261113 T21 F5 zvv=29.3 zvh=50.3 bright=1.0 found=True d=13
+  T M2_labels 20261113 T28 C7 zvv=10.1 zvh=3.3 bright=0.0 found=True d=9
+  T M2_labels 20261113 T51 C5 zvv=6.0 zvh=24.0 bright=1.0 found=True d=6
+  T M2_labels 20261113 T59 G2 zvv=21.7 zvh=26.4 bright=1.0 found=True d=27
+  T M2_labels 20261113 T59 F0 zvv=12.0 zvh=20.5 bright=1.0 found=True d=5
+  T M2_labels 20261113 T63 A7 zvv=9.1 zvh=7.7 bright=0.028 found=True d=2
+  T M2_labels 20261113 T78 C4 zvv=9.5 zvh=3.1 bright=0.0 found=False d=-
+  T M2_labels 20261119 T12 F1 zvv=1.8 zvh=5.8 bright=0.0 found=False d=-
+  T M2_labels 20261119 T15 D1 zvv=2.8 zvh=3.8 bright=0.0 found=True d=15
+  T M2_labels 20261119 T41 A0 zvv=57.1 zvh=38.7 bright=0.0 found=True d=50
+  T M2_labels 20261119 T44 G4 zvv=23.9 zvh=68.9 bright=0.0 found=True d=52
+  T M2_labels 20261119 T47 I3 zvv=14.2 zvh=29.2 bright=0.04 found=True d=109
+  T M2_labels 20261119 T64 D2 zvv=15.4 zvh=1.9 bright=0.0 found=False d=-
+  T M2_labels 20261125 T10 C1 zvv=11.7 zvh=19.0 bright=0.0 found=True d=16
+  T M2_labels 20261125 T52 F2 zvv=3.8 zvh=2.9 bright=0.0 found=False d=-
+  T M2_labels 20261125 T62 J2 zvv=33.2 zvh=43.1 bright=0.0 found=True d=43
+  T M2_labels 20261125 T72 I0 zvv=10.7 zvh=44.4 bright=0.0 found=True d=19
+  T M2_labels 20261125 T72 I2 zvv=6.4 zvh=42.9 bright=0.0 found=True d=310
+  T M2_labels 20261125 T78 H2 zvv=9.8 zvh=8.4 bright=0.0 found=True d=10
+  T M2_labels 20261125 T91 A7 zvv=3.5 zvh=12.1 bright=0.0 found=True d=6
+  T M2_labels 20261201 T14 F0 zvv=15.6 zvh=24.0 bright=0.0 found=True d=40
+  T M2_labels 20261201 T35 I4 zvv=28.0 zvh=15.3 bright=0.0 found=True d=28
+  T M2_labels 20261201 T82 G7 zvv=2.7 zvh=4.9 bright=0.0 found=False d=-
+  T M2_labels 20261201 T82 H3 zvv=6.2 zvh=0.9 bright=0.0 found=False d=-
+  T M2_labels2 20260704 T13 E5 zvv=26.4 zvh=48.7 bright=0.0 found=True d=73
+  T M2_labels2 20260704 T13 J8 zvv=25.1 zvh=40.1 bright=0.0 found=True d=34
+  T M2_labels2 20260704 T62 A8 zvv=0.2 zvh=7.1 bright=0.0 found=False d=-
+  T M2_labels2 20260704 T75 I6 zvv=8.5 zvh=0.5 bright=0.0 found=False d=-
+  T M2_labels2 20260704 T88 F0 zvv=33.4 zvh=53.1 bright=0.0 found=True d=17
+  T M2_labels2 20260704 T92 C7 zvv=4.1 zvh=5.9 bright=0.0 found=False d=-
+  T M2_labels2 20260704 T93 J2 zvv=27.5 zvh=32.4 bright=0.0 found=True d=38
+  T M2_labels2 20261113 T12 I1 zvv=2.3 zvh=14.4 bright=0.25 found=True d=36
+  T M2_labels2 20261113 T19 I9 zvv=18.9 zvh=0.4 bright=0.0 found=True d=5
+  T M2_labels2 20261113 T20 F1 zvv=13.1 zvh=1.0 bright=0.0 found=True d=8
+  T M2_labels2 20261113 T21 F5 zvv=29.3 zvh=50.3 bright=1.0 found=True d=13
+  T M2_labels2 20261113 T28 C7 zvv=10.1 zvh=3.3 bright=0.0 found=True d=9
+  T M2_labels2 20261113 T51 C5 zvv=6.0 zvh=24.0 bright=1.0 found=True d=6
+  T M2_labels2 20261113 T59 F0 zvv=12.0 zvh=20.5 bright=1.0 found=True d=5
+  T M2_labels2 20261113 T59 G2 zvv=21.7 zvh=26.4 bright=1.0 found=True d=27
+  T M2_labels2 20261113 T63 A7 zvv=9.1 zvh=7.7 bright=0.028 found=True d=2
+  T M2_labels2 20261113 T78 D4 zvv=9.5 zvh=2.0 bright=0.0 found=False d=-
+  T M2_labels2 20261113 T98 H0 zvv=5.9 zvh=1.9 bright=0.0 found=False d=-
+  T M2_labels2 20261119 T12 F1 zvv=1.8 zvh=5.8 bright=0.0 found=False d=-
+  T M2_labels2 20261119 T41 A0 zvv=57.1 zvh=38.7 bright=0.0 found=True d=50
+  T M2_labels2 20261119 T44 G4 zvv=23.9 zvh=68.9 bright=0.0 found=True d=52
+  T M2_labels2 20261119 T47 I4 zvv=14.2 zvh=29.2 bright=0.04 found=True d=109
+  T M2_labels2 20261119 T64 D2 zvv=15.4 zvh=1.9 bright=0.0 found=False d=-
+  T M2_labels2 20261125 T7 G9 zvv=13.9 zvh=0.4 bright=0.0 found=False d=-
+  T M2_labels2 20261125 T10 C1 zvv=11.7 zvh=19.0 bright=0.0 found=True d=16
+  T M2_labels2 20261125 T62 J2 zvv=33.2 zvh=43.1 bright=0.0 found=True d=43
+  T M2_labels2 20261125 T72 I0 zvv=10.7 zvh=44.4 bright=0.0 found=True d=19
+  T M2_labels2 20261125 T72 I2 zvv=6.4 zvh=42.9 bright=0.0 found=True d=310
+  T M2_labels2 20261125 T78 H2 zvv=9.8 zvh=8.4 bright=0.0 found=True d=10
+  T M2_labels2 20261125 T91 A7 zvv=3.5 zvh=12.1 bright=0.0 found=True d=6
+  T M2_labels2 20261201 T14 F0 zvv=15.6 zvh=24.0 bright=0.0 found=True d=40
+  T M2_labels2 20261201 T35 H4 zvv=28.0 zvh=15.3 bright=0.0 found=True d=28
+  T M2_labels2 20261201 T82 G7 zvv=2.7 zvh=4.9 bright=0.0 found=False d=-

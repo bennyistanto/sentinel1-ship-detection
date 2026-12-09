@@ -1,0 +1,46 @@
+=== 20260704
+z low 10, join 100 m: 38 objects from 2464 target pixels; kept 38 (at least 1 px, at most 600 m)
+  azimuth ambiguities: 0; points kept, marked: 38
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/ghosts/kg_20260704.gpkg
+  azimuth ambiguities: 0; points left: 38
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/ghosts/frozen_20260704.gpkg
+=== 20261113
+z low 10, join 100 m: 110 objects from 4315 target pixels; kept 110 (at least 1 px, at most 600 m)
+  ghost: point 35 lies 5181 m along the flight direction from point 13 (expected 5159 m)
+  ghost: point 39 lies 4968 m along the flight direction from point 56 (expected 5063 m)
+  ghost: point 54 lies 5145 m along the flight direction from point 73 (expected 5119 m)
+  ghost: point 75 lies 5167 m along the flight direction from point 56 (expected 5064 m)
+  ghost: point 78 lies 5100 m along the flight direction from point 86 (expected 5084 m)
+  ghost: point 84 lies 5134 m along the flight direction from point 68 (expected 5115 m)
+  ghost: point 95 lies 5083 m along the flight direction from point 86 (expected 5085 m)
+  azimuth ambiguities: 7; points kept, marked: 110
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/ghosts/kg_20261113.gpkg
+  azimuth ambiguities: 7; points left: 103
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/ghosts/frozen_20261113.gpkg
+=== 20261119
+z low 10, join 100 m: 85 objects from 4284 target pixels; kept 85 (at least 1 px, at most 600 m)
+  ghost: point 4 lies 4703 m along the flight direction from point 12 (expected 4726 m)
+  ghost: point 21 lies 4731 m along the flight direction from point 41 (expected 4749 m)
+  ghost: point 38 lies 4824 m along the flight direction from point 51 (expected 4750 m)
+  ghost: point 40 lies 4652 m along the flight direction from point 51 (expected 4751 m)
+  ghost: point 45 lies 4715 m along the flight direction from point 59 (expected 4678 m)
+  ghost: point 60 lies 4769 m along the flight direction from point 69 (expected 4717 m)
+  azimuth ambiguities: 6; points kept, marked: 85
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/ghosts/kg_20261119.gpkg
+  azimuth ambiguities: 6; points left: 79
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/ghosts/frozen_20261119.gpkg
+=== 20261125
+z low 10, join 100 m: 50 objects from 2110 target pixels; kept 50 (at least 1 px, at most 600 m)
+  azimuth ambiguities: 0; points kept, marked: 50
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/ghosts/kg_20261125.gpkg
+  azimuth ambiguities: 0; points left: 50
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/ghosts/frozen_20261125.gpkg
+=== 20261201
+z low 10, join 100 m: 79 objects from 3121 target pixels; kept 79 (at least 1 px, at most 600 m)
+  ghost: point 11 lies 4729 m along the flight direction from point 24 (expected 4726 m)
+  ghost: point 14 lies 4685 m along the flight direction from point 26 (expected 4628 m)
+  ghost: point 35 lies 4731 m along the flight direction from point 24 (expected 4726 m)
+  azimuth ambiguities: 3; points kept, marked: 79
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/ghosts/kg_20261201.gpkg
+  azimuth ambiguities: 3; points left: 76
+written: C:/TEMP/claude/s/478285046627/scratchpad/audit_C/ghosts/frozen_20261201.gpkg

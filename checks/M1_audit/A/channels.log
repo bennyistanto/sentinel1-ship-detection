@@ -1,0 +1,8 @@
+C:\TEMP\claude\s\478285046627\scratchpad\audit_A\a7_channels.py:21: RuntimeWarning: divide by zero encountered in divide
+  cv = (sd / mu)[open_]
+vv: ring sd/mean on open sea median 0.471 (gamma L=4.4 single 0.477, product 0.711); pass-1 threshold 23.5; open-sea z quantiles 0.001: 4.73, 0.0001: 6.69, 1e-05: 10.26, 1e-06: 23.60, 4e-07: 35.23
+   ship: n 23, median z 688, min 160, found at q(1-1e-6) 23, at q(1-4e-7) 23; small: n 14, median z 16.9, min 2.9, found at q(1-1e-6) 3, at q(1-4e-7) 1; clutter: n 24, median z 4.2, min -1e+09, found at q(1-1e-6) 0, at q(1-4e-7) 0
+vh: ring sd/mean on open sea median 0.460 (gamma L=4.4 single 0.477, product 0.711); pass-1 threshold 14.8; open-sea z quantiles 0.001: 4.53, 0.0001: 6.08, 1e-05: 8.08, 1e-06: 14.36, 4e-07: 17.79
+   ship: n 23, median z 510, min 113, found at q(1-1e-6) 23, at q(1-4e-7) 23; small: n 14, median z 30, min -0.312, found at q(1-1e-6) 12, at q(1-4e-7) 11; clutter: n 24, median z 9.72, min -1e+09, found at q(1-1e-6) 3, at q(1-4e-7) 0
+vvvh: ring sd/mean on open sea median 0.695 (gamma L=4.4 single 0.477, product 0.711); pass-1 threshold 58.4; open-sea z quantiles 0.001: 6.36, 0.0001: 10.14, 1e-05: 20.68, 1e-06: 58.38, 4e-07: 80.42
+   ship: n 23, median z 5.63e+04, min 559, found at q(1-1e-6) 23, at q(1-4e-7) 23; small: n 14, median z 121, min 15.6, found at q(1-1e-6) 12, at q(1-4e-7) 11; clutter: n 24, median z 16.4, min -1e+09, found at q(1-1e-6) 0, at q(1-4e-7) 0

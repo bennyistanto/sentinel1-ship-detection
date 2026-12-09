@@ -1,0 +1,6 @@
+20260704: eligible tiles 1710; points 38, in eligible tiles 38, outside 0; in sampled tiles 4 (expected 2.2 if uniform)
+20261113: eligible tiles 1710; points 103, in eligible tiles 103, outside 0; in sampled tiles 11 (expected 6.0 if uniform)
+20261119: eligible tiles 1710; points 79, in eligible tiles 78, outside 1; in sampled tiles 4 (expected 4.6 if uniform)
+20261125: eligible tiles 1710; points 50, in eligible tiles 50, outside 0; in sampled tiles 5 (expected 2.9 if uniform)
+20261201: eligible tiles 1710; points 76, in eligible tiles 73, outside 3; in sampled tiles 3 (expected 4.3 if uniform)
+{'pts': 346, 'elig_pts': 342, 'samp_pts': 27, 'exp': 20.0}

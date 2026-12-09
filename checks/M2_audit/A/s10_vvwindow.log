@@ -1,0 +1,25 @@
+== 20261113
+  id 24 VV -8.9: brightest VV pixel in window, minus point VV: m1+ -7.2dB d65535; m1- -4.2dB d65535; m2+ -13.6dB d65535; m2- -90.1dB dout; m3+ -12.7dB d65535; m3- -90.1dB dout
+  id 63 VV -12.4: brightest VV pixel in window, minus point VV: m1+ -9.0dB d2065; m1- -10.4dB d8931; m2+ -10.1dB d5958; m2- -9.2dB d65535; m3+ -9.4dB d65535; m3- -3.4dB d65535
+  id 72 VV -12.1: brightest VV pixel in window, minus point VV: m1+ -9.7dB d65535; m1- -5.0dB d65535; m2+ -6.3dB d65535; m2- -0.2dB d65535; m3+ -9.7dB d65535; m3- +0.4dB d65535
+  id 87 VV -8.2: brightest VV pixel in window, minus point VV: m1+ -13.5dB d65535; m1- -13.6dB d65535; m2+ -14.1dB d65535; m2- -6.3dB d65535; m3+ -12.9dB d65535; m3- -4.8dB d65535
+  id 88 VV -10.2: brightest VV pixel in window, minus point VV: m1+ -12.4dB d65535; m1- -10.9dB d65535; m2+ -12.1dB d65535; m2- -4.3dB d65535; m3+ -10.6dB d65535; m3- -2.8dB d65535
+  id 96 VV -13.2: brightest VV pixel in window, minus point VV: m1+ -9.0dB d65535; m1- -9.1dB d7329; m2+ -7.7dB d65535; m2- -8.2dB d3150; m3+ -8.3dB d65535; m3- -5.0dB d3719
+  id 98 VV -2.6: brightest VV pixel in window, minus point VV: m1+ -18.9dB d65535; m1- -19.4dB d65535; m2+ -18.8dB d65535; m2- -19.0dB d65535; m3+ -18.7dB d65535; m3- -18.8dB d65535
+  id 107 VV -2.5: brightest VV pixel in window, minus point VV: m1+ -18.4dB d65535; m1- -19.7dB d65535; m2+ -20.0dB d65535; m2- -20.1dB d65535; m3+ -18.7dB d65535; m3- -18.4dB d65535
+  id 108 VV -0.5: brightest VV pixel in window, minus point VV: m1+ -16.7dB d65535; m1- -20.5dB d65535; m2+ -98.5dB dout; m2- -16.1dB d65535; m3+ -98.5dB dout; m3- -12.0dB d65535
+  id 109 VV -12.3: brightest VV pixel in window, minus point VV: m1+ -1.9dB d65535; m1- -8.7dB d65535; m2+ -86.7dB dout; m2- -10.0dB d65535; m3+ -86.7dB dout; m3- -9.0dB d65535
+== 20261119
+  id 31 VV -4.3: brightest VV pixel in window, minus point VV: m1+ -7.5dB d65535; m1- -94.7dB dout; m2+ -8.7dB d65535; m2- -94.7dB dout; m3+ -10.4dB d65535; m3- -94.7dB dout
+  id 49 VV -7.8: brightest VV pixel in window, minus point VV: m1+ -7.5dB d65535; m1- -6.7dB d65535; m2+ -6.0dB d65535; m2- -6.4dB d65535; m3+ -6.4dB d65535; m3- -6.7dB d65535
+== 20261125
+  id 36 VV -5.0: brightest VV pixel in window, minus point VV: m1+ -9.4dB d65535; m1- -9.3dB d65535; m2+ -13.9dB d65535; m2- -7.2dB d65535; m3+ -15.6dB d65535; m3- -6.0dB d65535
+  id 42 VV -11.9: brightest VV pixel in window, minus point VV: m1+ -10.3dB d65535; m1- -4.5dB d65535; m2+ -8.7dB d65535; m2- +4.4dB d65535; m3+ -5.6dB d65535; m3- +3.6dB d65535
+== 20261201
+  id 42 VV -8.6: brightest VV pixel in window, minus point VV: m1+ -5.4dB d65535; m1- -6.3dB d65535; m2+ -4.9dB d65535; m2- -5.7dB d65535; m3+ -3.7dB d65535; m3- -4.5dB d65535
+  id 47 VV 0.6: brightest VV pixel in window, minus point VV: m1+ -12.6dB d65535; m1- -12.8dB d65535; m2+ -13.7dB d65535; m2- -12.6dB d65535; m3+ -13.2dB d65535; m3- -12.6dB d65535
+  id 48 VV 6.3: brightest VV pixel in window, minus point VV: m1+ -19.2dB d65535; m1- -20.3dB d65535; m2+ -19.4dB d65535; m2- -18.3dB d65535; m3+ -18.9dB d65535; m3- -18.3dB d65535
+  id 51 VV -2.0: brightest VV pixel in window, minus point VV: m1+ -10.0dB d65535; m1- -10.4dB d65535; m2+ -9.7dB d65535; m2- -9.2dB d65535; m3+ -8.2dB d65535; m3- -9.1dB d8344
+  id 57 VV -1.7: brightest VV pixel in window, minus point VV: m1+ +0.3dB d65535; m1- -12.1dB d65535; m2+ +36.3dB d65535; m2- -11.5dB d65535; m3+ +1.9dB d65535; m3- -13.0dB d65535
+  id 58 VV -2.6: brightest VV pixel in window, minus point VV: m1+ -10.1dB d65535; m1- -8.5dB d65535; m2+ -9.1dB d65535; m2- -6.2dB d65535; m3+ -10.7dB d65535; m3- -9.8dB d6854
+  id 75 VV -1.9: brightest VV pixel in window, minus point VV: m1+ -10.4dB d8485; m1- -9.6dB d3881; m2+ -10.7dB d65535; m2- -10.1dB d4324; m3+ -9.9dB d65535; m3- -9.9dB d4058

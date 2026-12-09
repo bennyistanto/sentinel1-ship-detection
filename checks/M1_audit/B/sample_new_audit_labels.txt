@@ -1,0 +1,8 @@
+Relaxed candidate rule 99.9 pct / 6 dB, calm sea, beyond 800 m, not on M1 outlines: 133 objects (58 >= 5 px, 75 < 5 px).
+Inspected all 58 >=5 px (n1-n58) and a random 20 of the 75 <5 px (n59-n78), sheets sample_new_1.png, sample_new_2.png.
+Plausible vessel (point or short streak in VV and VH, not a fragment of a labelled ship): n9 n11 n22 n26 n28 n30 n39 n40 n45 n49 n53 n54 (12 of 58); n71 (1 of 20).
+Possible: n10 n17 n34 (of 58); n61 n62 (of 20). VV-only streaks: n8 n21.
+Fragments of labelled ships / wake: n5 (180 m from ship 50, VH streak), n31 (104 m from ship 30), n46 (91 m from object 9).
+Rest: bright-patch texture or edges.
+Of the plausible, on an M1 detection: n30 n40 n71 (3 of 13).
+Bright-sea new objects (1848): random 30 inspected (sample_bright.png): none showed a vessel.

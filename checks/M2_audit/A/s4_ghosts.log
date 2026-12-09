@@ -1,0 +1,33 @@
+=== 20260704: 38 objects, 0 ghosts; along unit [-0.207 -0.978]
+  kept points with a pixel >= 20 dB brighter (denoised VV and VH, same pixel window) at m = 1 or 2 offset:
+  candidates: 0
+=== 20261113: 110 objects, 7 ghosts; along unit [-0.207 -0.978]
+  ghost 35 (52 px, VV -2.9 VH -22.0 dB, z 198.9) of 13 (152 px, VV 27.3 VH 6.3): along 5181 exp 5159 m, across 27 m; dVV 30.2 dVH 28.3; labels within 400 m: []
+  ghost 39 (24 px, VV -3.6 VH -20.7 dB, z 89.7) of 56 (84 px, VV 32.9 VH 13.2): along 4968 exp 5063 m, across 150 m; dVV 36.5 dVH 33.9; labels within 400 m: []
+  ghost 54 (24 px, VV -2.9 VH -23.0 dB, z 107.7) of 73 (154 px, VV 32.5 VH 9.7): along 5145 exp 5119 m, across 177 m; dVV 35.4 dVH 32.7; labels within 400 m: []
+  ghost 75 (24 px, VV -2.5 VH -20.7 dB, z 180.6) of 56 (84 px, VV 32.9 VH 13.2): along 5167 exp 5064 m, across 124 m; dVV 35.4 dVH 33.9; labels within 400 m: []
+  ghost 78 (51 px, VV -3.0 VH -23.2 dB, z 149.3) of 86 (155 px, VV 30.3 VH 8.8): along 5100 exp 5084 m, across 148 m; dVV 33.3 dVH 32.0; labels within 400 m: []
+  ghost 84 (40 px, VV -4.6 VH -24.7 dB, z 258.0) of 68 (167 px, VV 26.2 VH 2.5): along 5134 exp 5115 m, across 48 m; dVV 30.8 dVH 27.2; labels within 400 m: []
+  ghost 95 (44 px, VV -7.1 VH -24.7 dB, z 137.9) of 86 (155 px, VV 30.3 VH 8.8): along 5083 exp 5085 m, across 127 m; dVV 37.4 dVH 33.5; labels within 400 m: []
+  kept points with a pixel >= 20 dB brighter (denoised VV and VH, same pixel window) at m = 1 or 2 offset:
+  candidates: 0
+=== 20261119: 85 objects, 6 ghosts; along unit [-0.205  0.979]
+  ghost 4 (22 px, VV -6.1 VH -22.7 dB, z 204.5) of 12 (153 px, VV 26.8 VH 5.7): along 4703 exp 4726 m, across 109 m; dVV 32.9 dVH 28.4; labels within 400 m: []
+  ghost 21 (27 px, VV -5.7 VH -23.7 dB, z 85.8) of 41 (213 px, VV 25.3 VH 3.0): along 4731 exp 4749 m, across 37 m; dVV 31.0 dVH 26.7; labels within 400 m: []
+  ghost 38 (31 px, VV -6.1 VH -21.4 dB, z 94.4) of 51 (142 px, VV 30.3 VH 12.4): along 4824 exp 4750 m, across 41 m; dVV 36.4 dVH 33.8; labels within 400 m: []
+  ghost 40 (65 px, VV -1.2 VH -15.6 dB, z 246.2) of 51 (142 px, VV 30.3 VH 12.4): along 4652 exp 4751 m, across 126 m; dVV 31.5 dVH 28.0; labels within 400 m: []
+  ghost 45 (40 px, VV -4.3 VH -20.3 dB, z 337.1) of 59 (152 px, VV 23.7 VH 6.3): along 4715 exp 4678 m, across 63 m; dVV 28.0 dVH 26.6; labels within 400 m: []
+  ghost 60 (25 px, VV -9.7 VH -20.2 dB, z 110.0) of 69 (126 px, VV 17.9 VH 6.9): along 4769 exp 4717 m, across 23 m; dVV 27.6 dVH 27.1; labels within 400 m: []
+  kept points with a pixel >= 20 dB brighter (denoised VV and VH, same pixel window) at m = 1 or 2 offset:
+  candidates: 0
+=== 20261125: 50 objects, 0 ghosts; along unit [-0.207 -0.978]
+  kept points with a pixel >= 20 dB brighter (denoised VV and VH, same pixel window) at m = 1 or 2 offset:
+  candidates: 0
+=== 20261201: 79 objects, 3 ghosts; along unit [-0.205  0.979]
+  ghost 11 (35 px, VV 0.2 VH -23.6 dB, z 366.9) of 24 (123 px, VV 34.6 VH 3.3): along 4729 exp 4726 m, across 105 m; dVV 34.4 dVH 26.9; labels within 400 m: []
+  ghost 14 (37 px, VV -7.0 VH -18.9 dB, z 238.9) of 26 (138 px, VV 22.2 VH 5.5): along 4685 exp 4628 m, across 60 m; dVV 29.2 dVH 24.4; labels within 400 m: []
+  ghost 35 (32 px, VV -1.4 VH -23.8 dB, z 102.9) of 24 (123 px, VV 34.6 VH 3.3): along 4731 exp 4726 m, across 75 m; dVV 36.0 dVH 27.1; labels within 400 m: []
+  kept points with a pixel >= 20 dB brighter (denoised VV and VH, same pixel window) at m = 1 or 2 offset:
+    point 57 (23 px, VV -1.7 VH -25.3, z 206.1): m=2 side +1: pixel (9000,1253) VV 34.6 VH 3.3 dB, land/buffer=no
+  candidates: 1
+kept points total 346

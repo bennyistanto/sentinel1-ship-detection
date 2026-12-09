@@ -1,0 +1,67 @@
+== target
+  labeller 1 all      found  25 of  33  recall 0.758  95 % CI 0.577 to 0.889
+  labeller 1 calm     found  20 of  28  recall 0.714  95 % CI 0.513 to 0.868
+  labeller 1 bright   found   5 of   5  recall 1.000  95 % CI 0.478 to 1.000
+  labeller 1 20260704 found   4 of   6  recall 0.667  95 % CI 0.223 to 0.957
+  labeller 1 20261113 found   9 of  10  recall 0.900  95 % CI 0.555 to 0.997
+  labeller 1 20261119 found   4 of   6  recall 0.667  95 % CI 0.223 to 0.957
+  labeller 1 20261125 found   6 of   7  recall 0.857  95 % CI 0.421 to 0.996
+  labeller 1 20261201 found   2 of   4  recall 0.500  95 % CI 0.068 to 0.932
+  labeller 2 all      found  24 of  33  recall 0.727  95 % CI 0.545 to 0.867
+  labeller 2 calm     found  19 of  28  recall 0.679  95 % CI 0.476 to 0.841
+  labeller 2 bright   found   5 of   5  recall 1.000  95 % CI 0.478 to 1.000
+  labeller 2 20260704 found   4 of   7  recall 0.571  95 % CI 0.184 to 0.901
+  labeller 2 20261113 found   9 of  11  recall 0.818  95 % CI 0.482 to 0.977
+  labeller 2 20261119 found   3 of   5  recall 0.600  95 % CI 0.147 to 0.947
+  labeller 2 20261125 found   6 of   7  recall 0.857  95 % CI 0.421 to 0.996
+  labeller 2 20261201 found   2 of   3  recall 0.667  95 % CI 0.094 to 0.992
+  both       all      found  24 of  30  recall 0.800  95 % CI 0.614 to 0.923
+  both       calm     found  19 of  25  recall 0.760  95 % CI 0.549 to 0.906
+  both       bright   found   5 of   5  recall 1.000  95 % CI 0.478 to 1.000
+  both       20260704 found   4 of   6  recall 0.667  95 % CI 0.223 to 0.957
+  both       20261113 found   9 of  10  recall 0.900  95 % CI 0.555 to 0.997
+  both       20261119 found   3 of   5  recall 0.600  95 % CI 0.147 to 0.947
+  both       20261125 found   6 of   6  recall 1.000  95 % CI 0.541 to 1.000
+  both       20261201 found   2 of   3  recall 0.667  95 % CI 0.094 to 0.992
+  either     all      found  25 of  36  recall 0.694  95 % CI 0.519 to 0.837
+  either     calm     found  20 of  31  recall 0.645  95 % CI 0.454 to 0.808
+  either     bright   found   5 of   5  recall 1.000  95 % CI 0.478 to 1.000
+  either     20260704 found   4 of   7  recall 0.571  95 % CI 0.184 to 0.901
+  either     20261113 found   9 of  11  recall 0.818  95 % CI 0.482 to 0.977
+  either     20261119 found   4 of   6  recall 0.667  95 % CI 0.223 to 0.957
+  either     20261125 found   6 of   8  recall 0.750  95 % CI 0.349 to 0.968
+  either     20261201 found   2 of   4  recall 0.500  95 % CI 0.068 to 0.932
+== target plus uncertain
+  labeller 1 all      found  26 of  59  recall 0.441  95 % CI 0.312 to 0.576
+  labeller 1 calm     found  21 of  51  recall 0.412  95 % CI 0.276 to 0.558
+  labeller 1 bright   found   5 of   8  recall 0.625  95 % CI 0.245 to 0.915
+  labeller 1 20260704 found   4 of   9  recall 0.444  95 % CI 0.137 to 0.788
+  labeller 1 20261113 found   9 of  23  recall 0.391  95 % CI 0.197 to 0.615
+  labeller 1 20261119 found   4 of  10  recall 0.400  95 % CI 0.122 to 0.738
+  labeller 1 20261125 found   6 of   9  recall 0.667  95 % CI 0.299 to 0.925
+  labeller 1 20261201 found   3 of   8  recall 0.375  95 % CI 0.085 to 0.755
+  labeller 2 all      found  28 of  65  recall 0.431  95 % CI 0.308 to 0.560
+  labeller 2 calm     found  22 of  55  recall 0.400  95 % CI 0.270 to 0.541
+  labeller 2 bright   found   6 of  10  recall 0.600  95 % CI 0.262 to 0.878
+  labeller 2 20260704 found   4 of   9  recall 0.444  95 % CI 0.137 to 0.788
+  labeller 2 20261113 found  11 of  27  recall 0.407  95 % CI 0.224 to 0.612
+  labeller 2 20261119 found   4 of  11  recall 0.364  95 % CI 0.109 to 0.692
+  labeller 2 20261125 found   6 of  10  recall 0.600  95 % CI 0.262 to 0.878
+  labeller 2 20261201 found   3 of   8  recall 0.375  95 % CI 0.085 to 0.755
+  both       all      found  26 of  58  recall 0.448  95 % CI 0.317 to 0.585
+  both       calm     found  21 of  50  recall 0.420  95 % CI 0.282 to 0.568
+  both       bright   found   5 of   8  recall 0.625  95 % CI 0.245 to 0.915
+  both       20260704 found   4 of   9  recall 0.444  95 % CI 0.137 to 0.788
+  both       20261113 found   9 of  23  recall 0.391  95 % CI 0.197 to 0.615
+  both       20261119 found   4 of   9  recall 0.444  95 % CI 0.137 to 0.788
+  both       20261125 found   6 of   9  recall 0.667  95 % CI 0.299 to 0.925
+  both       20261201 found   3 of   8  recall 0.375  95 % CI 0.085 to 0.755
+  either     all      found  28 of  66  recall 0.424  95 % CI 0.303 to 0.552
+  either     calm     found  22 of  56  recall 0.393  95 % CI 0.265 to 0.532
+  either     bright   found   6 of  10  recall 0.600  95 % CI 0.262 to 0.878
+  either     20260704 found   4 of   9  recall 0.444  95 % CI 0.137 to 0.788
+  either     20261113 found  11 of  27  recall 0.407  95 % CI 0.224 to 0.612
+  either     20261119 found   4 of  12  recall 0.333  95 % CI 0.099 to 0.651
+  either     20261125 found   6 of  10  recall 0.600  95 % CI 0.262 to 0.878
+  either     20261201 found   3 of   8  recall 0.375  95 % CI 0.085 to 0.755
+points inside the sampled tiles: 27; on no label (target plus uncertain, either labeller): 0

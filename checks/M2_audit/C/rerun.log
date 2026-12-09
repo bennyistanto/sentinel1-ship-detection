@@ -1,0 +1,32 @@
+S1D_IW_GRDH_1SDV_20260704T230334_20260704T230359_003530_006429_27E5_COG: 1710 eligible tiles of 200 px; drawn 100 (seed 330731036)
+sheets: 17 in C:\TEMP\claude\s\478285046627\scratchpad\audit_C\rerun\tiles_20260704
+repeat sheets for 10 tiles; key in repeat.csv (not to be opened by the labeller)
+13 marks: kept 9, corrected to uncertain 0, withdrawn 4, merged 0, kept after flag 0; final 9 (6 target, 3 uncertain) -> C:/TEMP/claude/s/478285046627/scratchpad/audit_C/rerun/final1_20260704.csv
+11 marks: kept 9, corrected to uncertain 0, withdrawn 2, merged 0, kept after flag 0; final 9 (7 target, 2 uncertain) -> C:/TEMP/claude/s/478285046627/scratchpad/audit_C/rerun/final2_20260704.csv
+S1D_IW_GRDH_1SDV_20261113T230337_20261113T230402_005455_00A6AF_ACD2_COG: 1710 eligible tiles of 200 px; drawn 100 (seed 2877673717)
+sheets: 17 in C:\TEMP\claude\s\478285046627\scratchpad\audit_C\rerun\tiles_20261113
+repeat sheets for 10 tiles; key in repeat.csv (not to be opened by the labeller)
+39 marks: kept 22, corrected to uncertain 1, withdrawn 15, merged 1, kept after flag 0; final 23 (10 target, 13 uncertain) -> C:/TEMP/claude/s/478285046627/scratchpad/audit_C/rerun/final1_20261113.csv
+35 marks: kept 23, corrected to uncertain 1, withdrawn 6, merged 2, kept after flag 3; final 27 (11 target, 16 uncertain) -> C:/TEMP/claude/s/478285046627/scratchpad/audit_C/rerun/final2_20261113.csv
+S1D_IW_GRDH_1SDV_20261119T113319_20261119T113344_005536_00A985_5177_COG: 1710 eligible tiles of 200 px; drawn 100 (seed 703434830)
+sheets: 17 in C:\TEMP\claude\s\478285046627\scratchpad\audit_C\rerun\tiles_20261119
+repeat sheets for 10 tiles; key in repeat.csv (not to be opened by the labeller)
+13 marks: kept 8, corrected to uncertain 2, withdrawn 2, merged 1, kept after flag 0; final 10 (6 target, 4 uncertain) -> C:/TEMP/claude/s/478285046627/scratchpad/audit_C/rerun/final1_20261119.csv
+16 marks: kept 9, corrected to uncertain 0, withdrawn 4, merged 1, kept after flag 2; final 11 (5 target, 6 uncertain) -> C:/TEMP/claude/s/478285046627/scratchpad/audit_C/rerun/final2_20261119.csv
+S1D_IW_GRDH_1SDV_20261125T230336_20261125T230401_005630_00ACCF_1CCF_COG: 1710 eligible tiles of 200 px; drawn 100 (seed 1623416030)
+sheets: 17 in C:\TEMP\claude\s\478285046627\scratchpad\audit_C\rerun\tiles_20261125
+repeat sheets for 10 tiles; key in repeat.csv (not to be opened by the labeller)
+12 marks: kept 8, corrected to uncertain 1, withdrawn 3, merged 0, kept after flag 0; final 9 (7 target, 2 uncertain) -> C:/TEMP/claude/s/478285046627/scratchpad/audit_C/rerun/final1_20261125.csv
+15 marks: kept 9, corrected to uncertain 1, withdrawn 5, merged 0, kept after flag 0; final 10 (7 target, 3 uncertain) -> C:/TEMP/claude/s/478285046627/scratchpad/audit_C/rerun/final2_20261125.csv
+S1D_IW_GRDH_1SDV_20261201T113319_20261201T113344_005711_00AF9F_93C1_COG: 1710 eligible tiles of 200 px; drawn 100 (seed 1226293147)
+sheets: 17 in C:\TEMP\claude\s\478285046627\scratchpad\audit_C\rerun\tiles_20261201
+repeat sheets for 10 tiles; key in repeat.csv (not to be opened by the labeller)
+11 marks: kept 8, corrected to uncertain 0, withdrawn 3, merged 0, kept after flag 0; final 8 (4 target, 4 uncertain) -> C:/TEMP/claude/s/478285046627/scratchpad/audit_C/rerun/final1_20261201.csv
+13 marks: kept 8, corrected to uncertain 0, withdrawn 5, merged 0, kept after flag 0; final 8 (3 target, 5 uncertain) -> C:/TEMP/claude/s/478285046627/scratchpad/audit_C/rerun/final2_20261201.csv
+20260704: 38 points, 38 decoys
+20261113: 103 points, 103 decoys
+20261119: 79 points, 79 decoys
+20261125: 50 points, 50 decoys
+20261201: 76 points, 76 decoys
+692 crops on 58 sheets in C:\TEMP\claude\s\478285046627\scratchpad\audit_C\rerun\crops; key in key.csv (not to be opened by a labeller)
+DONE

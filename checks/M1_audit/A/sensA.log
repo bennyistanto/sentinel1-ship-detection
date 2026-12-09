@@ -1,0 +1,54 @@
+
+== base: ch vvvh z 80.00 ring 61/31 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 1600 target px in 64 groups; differs from m1-rerun targets.tif in 0 px (35 s)
+  z_low 5 join 0: points 49 | ship 23/23 (one pt 20) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 5 join 50: points 48 | ship 23/23 (one pt 21) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 5 join 100: points 48 | ship 23/23 (one pt 21) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 5 join 200: points 47 | ship 23/23 (one pt 22) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 10 join 0: points 49 | ship 23/23 (one pt 20) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 10 join 50: points 49 | ship 23/23 (one pt 20) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 10 join 100: points 48 | ship 23/23 (one pt 21) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  ship: 23 of 23 have a point; one point 21, more than one 2 ([9, 40])
+  small: 11 of 14 have a point; one point 11, more than one 0 ([])
+  clutter: 0 of 24 have a point; one point 0, more than one 0 ([])
+  points on two or more labelled objects: 0; points on nothing labelled: 12, pixels [6, 7, 7, 9, 12, 18, 20, 21, 32, 47, 49, 59]
+  ship: length of the labelled outline, m -> length of its point object(s), m
+   7: 217 -> [222.3]; 8: 109 -> [122.1]; 9: 285 -> [72.8, 76.6]; 13: 217 -> [219.0]; 26: 42 -> [46.1]; 27: 100 -> [117.4]; 28: 205 -> [197.8]; 29: 198 -> [222.6]; 30: 124 -> [124.9]; 32: 282 -> [292.8]; 34: 153 -> [164.7]; 36: 303 -> [370.7]; 37: 205 -> [187.3]; 39: 245 -> [239.0]; 40: 371 -> [75.1, 57.7]; 42: 151 -> [161.8]; 43: 42 -> [48.2]; 45: 112 -> [122.4]; 47: 236 -> [322.3]; 48: 164 -> [174.8]; 50: 205 -> [207.9]; 59: 39 -> [54.7]; 60: 92 -> [117.9]
+
+  z_low 10 join 200: points 47 | ship 23/23 (one pt 22) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 20 join 0: points 53 | ship 23/23 (one pt 17) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 20 join 50: points 49 | ship 23/23 (one pt 20) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 20 join 100: points 49 | ship 23/23 (one pt 20) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 20 join 200: points 47 | ship 23/23 (one pt 22) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 40 join 0: points 56 | ship 23/23 (one pt 15) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 40 join 50: points 49 | ship 23/23 (one pt 20) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 40 join 100: points 49 | ship 23/23 (one pt 20) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 40 join 200: points 47 | ship 23/23 (one pt 22) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 80 join 0: points 64 | ship 23/23 (one pt 14) | small 11/14 (one pt 10) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 13
+  z_low 80 join 50: points 49 | ship 23/23 (one pt 20) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 80 join 100: points 49 | ship 23/23 (one pt 20) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  z_low 80 join 200: points 47 | ship 23/23 (one pt 22) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+
+== base-f64: ch vvvh z 80.00 ring 61/31 passes 2 grow 2 clip 6.0 noise_kept True f64 True: 1601 target px in 64 groups; differs from m1-rerun targets.tif in 1 px (48 s)
+  z_low 10 join 100: points 48 | ship 23/23 (one pt 21) | small 11/14 (one pt 11) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 12
+  ship: 23 of 23 have a point; one point 21, more than one 2 ([9, 40])
+  small: 11 of 14 have a point; one point 11, more than one 0 ([])
+  clutter: 0 of 24 have a point; one point 0, more than one 0 ([])
+  points on two or more labelled objects: 0; points on nothing labelled: 12, pixels [6, 7, 7, 9, 12, 18, 20, 21, 32, 47, 49, 59]
+  ship: length of the labelled outline, m -> length of its point object(s), m
+   7: 217 -> [222.3]; 8: 109 -> [122.1]; 9: 285 -> [72.8, 76.6]; 13: 217 -> [218.1]; 26: 42 -> [46.1]; 27: 100 -> [117.4]; 28: 205 -> [197.8]; 29: 198 -> [222.6]; 30: 124 -> [124.9]; 32: 282 -> [292.8]; 34: 153 -> [164.7]; 36: 303 -> [370.7]; 37: 205 -> [187.3]; 39: 245 -> [239.0]; 40: 371 -> [75.1, 57.7]; 42: 151 -> [161.8]; 43: 42 -> [48.2]; 45: 112 -> [122.4]; 47: 236 -> [322.3]; 48: 164 -> [174.8]; 50: 205 -> [207.9]; 59: 39 -> [54.7]; 60: 92 -> [117.9]
+
+
+== z40: ch vvvh z 40.00 ring 61/31 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 2048 target px in 102 groups (35 s)
+  z_low 10 join 100: points 81 | ship 23/23 (one pt 21) | small 12/14 (one pt 12) | clutter 3/24 (one pt 3) | on 2+ labels 1 | on nothing 43
+
+== z60: ch vvvh z 60.00 ring 61/31 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 1753 target px in 73 groups (35 s)
+  z_low 10 join 100: points 60 | ship 23/23 (one pt 21) | small 12/14 (one pt 12) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 23
+
+== z100: ch vvvh z 100.00 ring 61/31 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 1493 target px in 56 groups (34 s)
+  z_low 10 join 100: points 38 | ship 23/23 (one pt 21) | small 9/14 (one pt 9) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 4
+
+== z120: ch vvvh z 120.00 ring 61/31 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 1429 target px in 49 groups (35 s)
+  z_low 10 join 100: points 36 | ship 23/23 (one pt 21) | small 8/14 (one pt 8) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 3
+
+== z160: ch vvvh z 160.00 ring 61/31 passes 2 grow 2 clip 6.0 noise_kept True f64 False: 1296 target px in 42 groups (34 s)
+  z_low 10 join 100: points 32 | ship 23/23 (one pt 21) | small 5/14 (one pt 5) | clutter 0/24 (one pt 0) | on 2+ labels 0 | on nothing 2

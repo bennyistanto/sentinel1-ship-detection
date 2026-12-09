@@ -1,0 +1,10 @@
+marks.csv target: tiles A 31 B 31 both 28 of 500 po 0.988 kappa 0.897; marks A 37 B 36 matched 32; positive agreement 2m/(a+b) 0.877
+marks.csv any: tiles A 68 B 70 both 60 of 500 po 0.964 kappa 0.849; marks A 88 B 90 matched 77; positive agreement 2m/(a+b) 0.865
+final.csv target: tiles A 29 B 30 both 27 of 500 po 0.990 kappa 0.910; marks A 33 B 33 matched 30; positive agreement 2m/(a+b) 0.909
+final.csv any: tiles A 49 B 54 both 49 of 500 po 0.990 kappa 0.946; marks A 59 B 65 matched 58; positive agreement 2m/(a+b) 0.935
+  L2-only target T1062 A8 ; L1 marks near: [(0, 8, 'uncertain')]
+  L2-only target T2098 H0 ; L1 marks near: [(7, 0, 'uncertain')]
+  L1-only target T3015 D1 ; L2 marks near: [(3, 1, 'uncertain')]
+  L2-only target T4007 G9 ; L1 marks near: [(6, 9, 'uncertain')]
+  L1-only target T4052 F2 ; L2 marks near: [(5, 2, 'uncertain')]
+  L1-only target T5082 H3 ; L2 marks near: [(7, 3, 'uncertain')]

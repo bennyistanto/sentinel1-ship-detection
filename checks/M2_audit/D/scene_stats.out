@@ -1,0 +1,5 @@
+20260704: valid pixels 103,295,035; zero after denoising VV 0.03 %, VH 41.06 %; tiles with bright share > 0.1: 0 of 100 (max 0.000)
+20261113: valid pixels 103,303,663; zero after denoising VV 25.78 %, VH 46.64 %; tiles with bright share > 0.1: 36 of 100 (max 1.000)
+20261119: valid pixels 103,277,545; zero after denoising VV 0.17 %, VH 46.24 %; tiles with bright share > 0.1: 0 of 100 (max 0.040)
+20261125: valid pixels 103,286,683; zero after denoising VV 4.31 %, VH 43.11 %; tiles with bright share > 0.1: 10 of 100 (max 1.000)
+20261201: valid pixels 103,266,152; zero after denoising VV 0.14 %, VH 45.59 %; tiles with bright share > 0.1: 0 of 100 (max 0.000)

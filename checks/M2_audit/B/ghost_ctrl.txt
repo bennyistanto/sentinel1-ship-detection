@@ -1,0 +1,5 @@
+angle 0 20: candidate ghosts: 7
+angle 20 40: candidate ghosts: 6
+angle 40 60: candidate ghosts: 17
+angle 60 80: candidate ghosts: 7
+angle 70 90: candidate ghosts: 11

@@ -1,0 +1,8 @@
+grid M1 (638910.0, 10.0, 0.0, 331830.0, 0.0, -10.0) labels (638910.0, 10.0, 0.0, 331830.0, 0.0, -10.0)
+open sea px 68169856
+vvvh share above 10: 1.065e-04 (7257 px)
+  vv: z with the same share: 6.63
+  vh: z with the same share: 6.02
+vvvh share above 80: 4.107e-07 (28 px)
+  vv: z with the same share: 34.79
+  vh: z with the same share: 17.20

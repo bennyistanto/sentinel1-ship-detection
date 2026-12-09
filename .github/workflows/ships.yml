@@ -1,0 +1,123 @@
+# One run of the pipeline on a GitHub runner, started by hand (milestone M3 of PLAN.md).
+# Steps 1 to 9 are tools/run.py, the same script that runs on the reader's computer. The run reads only the sea box
+# of one scene over S3 (decision D2) with the keys in the repository secrets CDSE_S3_ACCESS_KEY and CDSE_S3_SECRET_KEY.
+#
+# Two ways to get GDAL on the runner are measured for decision D4: the official GDAL container image, and a conda
+# environment with the same versions as the author's computer. They run one after the other, never at the same time,
+# because a free CDSE account allows 4 S3 connections at a time (claims S8).
+#
+# Rules (PLAN G9): no pull_request_target; the secrets are given only to the step that reads S3; the inputs reach the
+# shell as environment variables, never pasted into a command.
+
+name: ships
+
+on:
+  workflow_dispatch:
+    inputs:
+      scene:
+        description: "Scene id to process (empty: the newest over the box; it stops if that one is already in the history)"
+        required: false
+        default: ""
+      days:
+        description: "How far back to search, days"
+        required: false
+        default: "40"
+      software:
+        description: "How to get GDAL on the runner (decision D4)"
+        type: choice
+        options: [both, container, conda]
+        default: both
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ships
+  cancel-in-progress: false
+
+jobs:
+  container:
+    if: inputs.software != 'conda'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    container:
+      image: ghcr.io/osgeo/gdal:ubuntu-small-3.12.3-r1
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Disk before
+        run: df -h / /tmp; date -u +%FT%TZ
+      - uses: actions/checkout@v7.0.1
+      - name: Add scipy (the image has GDAL, its Python bindings and numpy)
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends python3-scipy
+          python3 -c "import numpy, scipy; from osgeo import gdal; print('numpy', numpy.__version__, 'scipy', scipy.__version__, 'gdal', gdal.__version__)"
+      - name: Run steps 1 to 9
+        env:
+          CDSE_S3_ACCESS_KEY: ${{ secrets.CDSE_S3_ACCESS_KEY }}
+          CDSE_S3_SECRET_KEY: ${{ secrets.CDSE_S3_SECRET_KEY }}
+          SCENE: ${{ inputs.scene }}
+          DAYS: ${{ inputs.days }}
+        run: |
+          set -o pipefail
+          ID=(); if [ -n "$SCENE" ]; then ID=(--id "$SCENE"); fi
+          python3 tools/run.py --work /tmp/run --days "$DAYS" "${ID[@]}" 2>&1 | tee /tmp/run.log
+      - name: Disk after
+        if: always()
+        run: df -h / /tmp; du -sh /tmp/run || true; date -u +%FT%TZ
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: run-container
+          path: |
+            /tmp/run.log
+            /tmp/run/run.json
+            /tmp/run/targets.gpkg
+          if-no-files-found: warn
+          retention-days: 30
+
+  conda:
+    needs: [container]
+    if: always() && inputs.software != 'container'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - name: Disk before
+        run: df -h / /tmp; date -u +%FT%TZ
+      - uses: actions/checkout@v7.0.1
+      - uses: mamba-org/setup-micromamba@v3.2.1
+        with:
+          environment-name: ships
+          create-args: >-
+            -c conda-forge python=3.14 gdal=3.12.3 numpy=2.5.4 scipy=1.18.1
+          cache-environment: false
+      - name: Versions
+        run: python -c "import numpy, scipy; from osgeo import gdal; print('numpy', numpy.__version__, 'scipy', scipy.__version__, 'gdal', gdal.__version__)"
+      - name: Run steps 1 to 9
+        env:
+          CDSE_S3_ACCESS_KEY: ${{ secrets.CDSE_S3_ACCESS_KEY }}
+          CDSE_S3_SECRET_KEY: ${{ secrets.CDSE_S3_SECRET_KEY }}
+          SCENE: ${{ inputs.scene }}
+          DAYS: ${{ inputs.days }}
+        run: |
+          set -o pipefail
+          ID=(); if [ -n "$SCENE" ]; then ID=(--id "$SCENE"); fi
+          python tools/run.py --work /tmp/run --days "$DAYS" "${ID[@]}" 2>&1 | tee /tmp/run.log
+      - name: Disk after
+        if: always()
+        run: df -h / /tmp; du -sh /tmp/run || true; date -u +%FT%TZ
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: run-conda
+          path: |
+            /tmp/run.log
+            /tmp/run/run.json
+            /tmp/run/targets.gpkg
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,13 @@
+n,fid,audit_label,reason
+1,2,boat,compact point in VV and VH with faint VV tail
+2,3,boat,compact point in VV and VH
+3,6,boat,point clear in VV weak in VH
+4,7,clutter,piece of a curved bright filament 5.6 km from the labelled one
+5,14,clutter,thin 170 m streak in VV only nothing in VH
+6,15,clutter,part of a long thin curving bright line visible in 1.3 km context (filament) in VV and VH
+7,18,clutter,diffuse blob at edge of bright-patch area
+8,33,unsure,point in VV only nothing in VH (same type as labelled 56 and 68)
+9,36,boat,faint point in VV and VH
+10,40,boat,faint point in VV and VH
+11,41,boat,faint point in VV and VH
+12,44,unsure,very faint barely above speckle

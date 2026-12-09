@@ -1,0 +1,26 @@
+== 20260704: 38 points, 0 with VH peak < -22 dB
+== 20261113: 103 points, 10 with VH peak < -22 dB
+  id 24 px 6 VV -8.9 VH -27.6 z 81.9; exp offset 5168 m; box edge along +64600 / -9100 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: (np.float64(1.6), 4, 8264, 261, 11.8, 22.4); crops: uncertain / uncertain
+  id 63 px 17 VV -12.4 VH -22.5 z 115.7; exp offset 5230 m; box edge along +54500 / -19150 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: None; crops: target / target
+  id 72 px 20 VV -12.1 VH -22.5 z 81.2; exp offset 5141 m; box edge along +52350 / -21300 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: None; crops: uncertain / uncertain
+  id 87 px 21 VV -8.2 VH -26.5 z 144.8; exp offset 5158 m; box edge along +46300 / -27350 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: (np.float64(3.4), 32, 17536, 50, 17.6, 28.9); crops: target / uncertain
+  id 88 px 40 VV -10.2 VH -25.1 z 143.4; exp offset 5157 m; box edge along +46300 / -27400 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: (np.float64(3.4), 32, 17535, 101, 19.6, 27.5); crops: target / uncertain
+  id 96 px 9 VV -13.2 VH -25.4 z 82.1; exp offset 5227 m; box edge along +38000 / -35700 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: None; crops: target / uncertain
+  id 98 px 40 VV -2.6 VH -25.1 z 446.1; exp offset 5177 m; box edge along +34150 / -39550 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: None; crops: target / target
+  id 107 px 36 VV -2.5 VH -25.9 z 459.8; exp offset 5168 m; box edge along +14750 / -58900 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: None; crops: target / target
+  id 108 px 48 VV -0.5 VH -24.5 z 516.5; exp offset 5040 m; box edge along +8600 / -33250 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: None; crops: target / target
+  id 109 px 20 VV -12.3 VH -24.0 z 119.9; exp offset 5217 m; box edge along +7150 / -66500 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: (np.float64(11.08), 21, 57809, 62, 27.3, 32.4); crops: target / uncertain
+== 20261119: 79 points, 2 with VH peak < -22 dB
+  id 31 px 43 VV -4.3 VH -23.4 z 114.5; exp offset 4759 m; box edge along +14150 / -600 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: None; crops: target / uncertain
+  id 49 px 29 VV -7.8 VH -22.8 z 120.3; exp offset 4666 m; box edge along +19850 / -53800 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: None; crops: target / uncertain
+== 20261125: 50 points, 2 with VH peak < -22 dB
+  id 36 px 20 VV -5.0 VH -23.1 z 145.4; exp offset 5154 m; box edge along +42450 / -31200 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: None; crops: target / target
+  id 42 px 15 VV -11.9 VH -24.0 z 98.5; exp offset 5110 m; box edge along +35000 / -38650 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: (np.float64(4.27), 21, 21842, 94, 25.3, 22.7); crops: target / target
+== 20261201: 76 points, 7 with VH peak < -22 dB
+  id 42 px 26 VV -8.6 VH -22.4 z 99.8; exp offset 4666 m; box edge along +19850 / -53800 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: None; crops: target / target
+  id 47 px 17 VV 0.6 VH -25.8 z 88.4; exp offset 5273 m; box edge along +20550 / -53100 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: None; crops: uncertain / uncertain
+  id 48 px 38 VV 6.3 VH -25.5 z 302.1; exp offset 5273 m; box edge along +20750 / -52900 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: None; crops: uncertain / uncertain
+  id 51 px 22 VV -2.0 VH -26.8 z 85.2; exp offset 5257 m; box edge along +19950 / -52300 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: None; crops: target / target
+  id 57 px 23 VV -1.7 VH -25.3 z 206.1; exp offset 4726 m; box edge along +22250 / -40150 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: (np.float64(2.0), 24, 9438, 76, 36.3, 28.6); crops: target / target
+  id 58 px 32 VV -2.6 VH -23.2 z 81.5; exp offset 5253 m; box edge along +15400 / -51150 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: None; crops: target / target
+  id 75 px 14 VV -1.9 VH -24.5 z 97.2; exp offset 5265 m; box edge along +46600 / -27050 m; brighter point (>=10 dB VV, <=300 m across) nearest integer multiple: None; crops: target / uncertain
