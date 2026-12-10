@@ -1,0 +1,471 @@
+# Bab 6, edisi Bahasa Indonesia. Build: python tools/i18n.py build 6
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch06.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 6
+source: en/06-how-good.ipynb
+comments:
+  "# noqa: E402  tools/score_m2.py, the matching rule and the interval of the test scenes": "# noqa: E402  tools/score_m2.py, aturan pencocokan dan interval citra uji"
+  "\"\"\"crop -> the answers of the two labellers.\"\"\"": "\"\"\"potongan citra -> jawaban kedua pelabel.\"\"\""
+  "#| fig-alt: \"Two maps of the sea box side by side, easting 640 to 740 km across and northing 260 to 330 km up. Left, the classic detector: 285 grey points that appear once and 61 orange points at places that come back, grouped mostly in the west and the north. Right, the machine learning detector: 671 grey points crowding the north-west and the north-east, and 188 orange points spread over the whole box.\"": "#| fig-alt: \"Dua peta kotak laut berdampingan, easting 640 sampai 740 km mendatar dan northing 260 sampai 330 km ke atas. Kiri, detektor klasik: 285 titik abu-abu yang muncul sekali dan 61 titik oranye di tempat yang berulang, sebagian besar mengelompok di barat dan utara. Kanan, detektor pembelajaran mesin: 671 titik abu-abu yang berkerumun di barat laut dan timur laut, dan 188 titik oranye yang tersebar di seluruh kotak.\""
+  "# the unjudged at the share of the judged new points": "# yang tidak dinilai, dengan proporsi titik baru yang dinilai"
+  "# how much the answer depends on the 100 m of the rule": "# seberapa besar jawabannya bergantung pada 100 m dalam aturan itu"
+  "# the sea box (Chapter 1)": "# kotak laut (Bab 1)"
+  "# files of the same month can overlap": "# berkas dari bulan yang sama bisa tumpang tindih"
+  "# their product id differs from ours; the date and time do not": "# id produk mereka berbeda dari milik kita; tanggal dan waktunya tidak"
+  "# see the next cell": "# lihat sel berikutnya"
+  "\"\"\"Indices of A and of B matched one to one, nearest first, within radius metres.\"\"\"": "\"\"\"Indeks A dan B yang dipasangkan satu lawan satu, yang terdekat lebih dulu, dalam jarak radius meter.\"\"\""
+  "\"\"\"Mark each GFW detection and each point with whether the other side has it.\"\"\"": "\"\"\"Tandai setiap deteksi GFW dan setiap titik dengan apakah pihak lainnya memilikinya.\"\"\""
+  "# one row per structure: its place, label and dates": "# satu baris per struktur: lokasinya, labelnya, dan tanggal-tanggalnya"
+  "# one detection a month for each structure": "# satu deteksi per bulan untuk setiap struktur"
+  "# 11:33 UTC or 23:03 UTC (Chapter 7)": "# pukul 11.33 UTC atau 23.03 UTC (Bab 7)"
+cells:
+  - n: 0
+    en: "d8821a108bdc"
+    id: |-
+      ---
+      title: "Bab 6: Penilaian akurasi"
+      glance:
+        build: "pengukuran detektor-detektor pada lima citra yang diperiksa secara visual: berapa banyak target yang mereka temukan, berapa banyak titik mereka yang merupakan target, dan di mana mereka keliru; detektor klasik, random forest dari Bab 5, dan ambang lebih rendah yang menggantikannya"
+        needs: "repositori (label, potongan citra yang dinilai secara visual, dan titik-titiknya ada di checks/); untuk bagian 9, unduhan gratis dari Global Fishing Watch"
+        time: "sekitar satu menit, dengan berkas-berkas Global Fishing Watch"
+        level: "sedikit Python; sedikit statistik, dijelaskan sambil jalan"
+      ---
+
+      # Bab 6: Penilaian akurasi
+
+      Bab 4 dan 5 membangun dua detektor, detektor klasik dan sebuah random forest, dan Bab 5 mendapati bahwa ambang skor
+      yang lebih rendah sama baiknya dengan forest. Bab ini mengukur ketiganya pada lima citra yang sama, dengan cara yang
+      sama: detektor klasik dan forest secara penuh, ambang lebih rendah pada titik-titiknya yang sudah dinilai. Sebuah
+      detektor bisa gagal dengan dua cara: melewatkan target, atau menaruh titik di tempat yang tidak ada targetnya.
+      Masing-masing memiliki pertanyaannya sendiri, dan ujinya sendiri:
+
+      - **Berapa banyak target yang ditemukannya?** Pelabel menandai setiap target yang bisa mereka lihat pada petak-petak
+        acak laut, sebelum detektor apa pun dijalankan; hitung berapa banyak tanda itu yang memiliki titik di atasnya.
+      - **Berapa banyak titiknya yang merupakan target?** Tunjukkan setiap titik, dicampur dengan tempat-tempat acak,
+        kepada pelabel yang tidak diberi tahu mana yang mana; hitung berapa banyak titik yang mereka sebut target.
+
+      Bab ini tidak memerlukan data radar dan selesai dalam kurang dari satu menit: semua yang dibacanya ada di
+      repositori, di bawah `checks/`, kecuali bagian 9, yang membandingkan kedua detektor dengan deteksi Global Fishing
+      Watch, yang dicocokkan dengan laporan posisi dari kapal itu sendiri.
+
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - membedakan recall dari presisi, dan menjelaskan mengapa satu angka saja tidak dapat menggambarkan sebuah detektor;
+      - memberi interval pada proporsi yang diukur dari beberapa puluh kasus;
+      - menjalankan uji buta atas titik-titik sebuah detektor, dan menjelaskan untuk apa kontrolnya (tempat-tempat acak);
+      - membandingkan detektor klasik, detektor pembelajaran mesin, dan ambang lebih rendah, dan menjelaskan apa
+        konsekuensi masing-masing;
+      - menemukan tempat yang berulang di setiap citra.
+  - n: 1
+    en: "cf4d2ed7c8b4"
+    id: |-
+      ## 1. Persiapan
+  - n: 3
+    en: "3a382c34755f"
+    id: |-
+      Titik-titik klasik adalah titik dari eksekusi yang dibekukan pada lima citra uji (ledger L36); kunci potongan citra
+      yang pertama mencantumkan setiap titik itu beserta lokasinya. Titik-titik pembelajaran mesin dibuat oleh
+      `tools/ml_detect.py --exclude-own`: untuk setiap citra, sebuah forest dilatih pada empat citra lainnya, sehingga
+      tidak ada citra yang dinilai oleh forest yang sudah melihat labelnya (ledger L77).
+
+      ## 2. Dua proporsi dan intervalnya
+
+      Tulis $F$ untuk jumlah target berlabel yang memiliki titik di atasnya, dari $N$ target berlabel, dan $T$ untuk
+      jumlah titik yang disebut target, dari $M$ titik. Kedua proporsi itu adalah recall, bagian target yang ditemukan,
+      dan presisi, bagian titik yang merupakan target:
+
+      $$\text{recall} = \frac{F}{N}, \qquad \text{precision} = \frac{T}{M}$$
+
+      Detektor yang menaruh titik pada setiap piksel memiliki recall 1 dan presisi mendekati 0; detektor yang hanya
+      mempertahankan satu objek paling terangnya memiliki presisi mendekati 1 dan recall mendekati 0. Tidak satu pun dari
+      kedua angka itu, sendirian, menunjukkan apakah sebuah detektor baik.
+
+      Kedua proporsi di sini bertumpu pada beberapa puluh hingga beberapa ratus kasus, sehingga masing-masing disertai
+      interval 95%: interval **Clopper-Pearson** (Clopper dan Pearson 1934), yang oleh SciPy disebut metode "exact" dari
+      `binomtest(...).proportion_ci`. `score_m2.cp`, yang dipakai untuk detektor klasik, menghitungnya dari kuantil
+      distribusi beta:
+
+      $$\text{low} = B^{-1}\left(0.025;\, k,\, n-k+1\right), \qquad \text{high} = B^{-1}\left(0.975;\, k+1,\, n-k\right)$$
+
+      untuk $k$ kasus dari $n$, dengan $B^{-1}(q; a, b)$ kuantil $q$ dari distribusi beta dengan parameter $a$ dan $b$
+      (dan low bernilai 0 bila $k = 0$, high bernilai 1 bila $k = n$). Periksa bahwa keduanya sama:
+  - n: 5
+    en: "83567e8a184c"
+    id: |-
+      ## 3. Berapa banyak target yang ditemukan?
+
+      Labelnya adalah label dari Bab 5, bagian 3: 100 petak acak berukuran 2 kali 2 km per citra, setiap target ditandai
+      oleh dua pelabel yang bekerja terpisah. Sebuah tanda dihitung ditemukan bila ada titik di sel 200 m-nya atau di sel
+      di sebelahnya, satu titik per tanda, yang terdekat lebih dulu (`score_m2.find`). Nilai kedua detektor berdasarkan
+      titik-titiknya, pada tanda yang dibuat oleh salah satu pelabel dan pada tanda yang dibuat oleh keduanya:
+  - n: 7
+    en: "ac21a43d2a53"
+    id: |-
+      Angka klasik adalah angka dari eksekusi yang dibekukan (ledger L36), dan angka pembelajaran mesin adalah angka dari
+      Bab 5, bagian 7, kini dinilai berdasarkan titik, bukan kandidat.
+
+      ## 4. Berapa banyak titik yang merupakan target?
+
+      Recall tidak mengatakan apa pun tentang titik yang tidak berada pada sebuah tanda: sebagian besar laut berada di luar
+      petak acak. Untuk titik-titik itu, ujinya dibalik. Setiap titik dipotong menjadi potongan citra (crop) berukuran
+      600 kali 600 m, VV dan VH berdampingan, lalu dicampur dengan potongan laut acak dalam jumlah yang sama (lebih dari
+      800 m dari daratan, diambil dengan seed tetap), dalam urutan acak. Dua pelabel, yang tidak tahu potongan mana yang
+      berasal dari titik dan tidak tahu jawaban pelabel lainnya, menyatakan untuk setiap potongan apakah ada target terang
+      yang kompak di sel 200 m di tengahnya: `target`, `uncertain` atau `nothing`. Potongan acak adalah **kontrol**: bila
+      pelabel menyebut banyak di antaranya target, penilaian mereka atas titik-titik itu tidak banyak artinya.
+
+      Ada dua uji semacam itu:
+
+      - **Uji pertama**, pada 346 titik klasik (ledger L37), 692 potongan citra;
+      - **Bab ini**, pada 525 titik pembelajaran mesin yang tidak punya titik klasik dalam jarak 100 m, 1.050 potongan
+        citra, dengan instruksi yang sama, diambil oleh alat yang sama
+        (`tools/label_crops.py --points ml_new.gpkg --tag " ml"`), dilabeli oleh dua pelabel yang baru mengerjakan tugas
+        ini (ledger L78).
+
+      334 titik pembelajaran mesin lainnya terletak dalam jarak 100 m dari sebuah titik klasik, yang potongannya sudah
+      dinilai; titik-titik itu memakai penilaian tersebut. Baca jawabannya:
+  - n: 9
+    en: "906e8a9f587e"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Tidak satu pun pelabel menyebut satu pun potongan acak sebagai target, di kedua uji:
+      0 dari 346 dan 0 dari 525. Beberapa potongan acak disebut `uncertain`. Jadi ketika pelabel menyebut sebuah titik
+      target, itu bukan karena mereka menyebut apa saja yang terang sebagai target.
+  - n: 10
+    en: "48d2d26f0800"
+    id: |-
+      Sekarang beri setiap titik jawabannya. Titik klasik punya potongannya sendiri. Titik pembelajaran mesin punya
+      potongannya sendiri (titik baru) atau memakai potongan titik klasik terdekat dalam jarak 100 m:
+  - n: 12
+    en: "896fdf29c0ee"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Titik klasik: 270 dari 346 disebut target oleh kedua pelabel, 0,78, sama seperti
+      pada uji pertama. Titik pembelajaran mesin yang terletak dekat titik klasik sama baiknya, 0,79: sebagian besar,
+      keduanya adalah objek yang sama. Titik baru tidak: 236 dari 525, 0,45. Secara keseluruhan, detektor pembelajaran
+      mesin memiliki presisi 0,58 dibanding 0,78 untuk detektor klasik, dan kedua intervalnya tidak bertumpang tindih. Ada
+      dua batasan pada perbandingan itu: potongan citra klasik dan titik-titik baru dinilai oleh pasangan pelabel yang
+      berbeda, sehingga perbedaan antarpelabel tidak dapat dibedakan dari perbedaan antardetektor; dan interval
+      memperlakukan setiap titik sebagai independen, padahal titik-titik itu berasal dari lima citra yang sangat berbeda
+      satu sama lain (bagian 6).
+
+      Bab 5 memperkirakan, dari petak acak, sekitar 31 kandidat dipertahankan per citra yang tidak dekat dengan label apa
+      pun. Potongan citra menghitung dengan cara lain: sekitar 72 titik per citra yang tidak disebut target oleh kedua
+      pelabel (bagian 8), dengan `uncertain` dihitung bersama `nothing`. Keduanya memakai aturan yang berbeda dan tidak
+      saling memeriksa. Bab 5, bagian 9 mengajukan sebuah alasan, yang belum diuji: hanya 46 dari 500 petak acaknya yang
+      memuat banyak laut terang, sehingga forest hanya melihat sedikit contoh negatif dari laut terang.
+  - n: 13
+    en: "f55384329cb9"
+    id: |-
+      ## 5. Apakah para pelabel sepakat?
+
+      Uji buta hanya sebaik para penilainya. Silangkan jawaban kedua pelabel pada potongan citra titik-titik baru:
+  - n: 15
+    en: "104340613896"
+    id: |-
+      Angka terakhir, **kappa Cohen** (Cohen 1960), menghilangkan kesepakatan yang akan dicapai dua pelabel secara
+      kebetulan, mengingat seberapa sering masing-masing memakai setiap jawaban. Dengan $p_o$ proporsi potongan citra
+      yang jawabannya mereka sepakati, dan $p_e$ kesepakatan yang diharapkan bila masing-masing menjawab secara acak
+      dengan proporsi ketiga jawaban milik mereka sendiri (jumlah, atas semua jawaban, dari hasil kali proporsi kedua
+      pelabel), scikit-learn mendefinisikannya sebagai
+
+      $$\kappa = \frac{p_o - p_e}{1 - p_e}$$
+
+      Nilainya 1 bila mereka selalu sepakat, dan 0 bila kesepakatan mereka tidak lebih dari yang dihasilkan kebetulan.
+
+      **Lihat dulu sebelum lanjut.** Kedua pelabel memberi jawaban yang sama pada 449 dari 525 potongan citra titik
+      baru, dan tidak pernah menyebut sebuah potongan target ketika pelabel lainnya menyebut tidak ada apa-apa. Ketika
+      mereka berbeda, salah satunya menjawab `uncertain`. Kappa 0,77 jauh di atas kebetulan (tidak ada skala kesepakatan
+      yang dipakai di sini). Banyak titik baru, 150, disebut `uncertain` oleh keduanya: sesuatu yang terang, tetapi tidak
+      jelas berupa target yang kompak.
+  - n: 16
+    en: "070f2824ee6b"
+    id: |-
+      ## 6. Di mana titik-titik baru keliru?
+
+      Forest memberi setiap titik sebuah skor $p$ (Bab 5, bagian 6: sebuah skor, bukan probabilitas). Bila forest
+      mengurutkan titik-titik itu dengan baik, titik baru dengan $p$ tinggi semestinya lebih sering berupa target. Bagi
+      titik-titik itu ke dalam tiga rentang, bandingkan urutannya dengan urutan menurut skor Bab 4 saja, dan lihat per
+      citra:
+  - n: 18
+    en: "624be22a9c38"
+    id: |-
+      **Lihat dulu sebelum lanjut.** $p$ yang tinggi hanya membantu di bagian teratas: dari titik baru dengan $p$ 0,9
+      atau lebih, 0,73 disebut target oleh kedua pelabel, dibanding 0,32 untuk titik yang berada antara 0,5 dan 0,7. Dan
+      di antara titik-titik baru ini, skor Bab 4 saja mengurutkan jawaban pelabel lebih baik daripada $p$ (luas di bawah
+      kurva 0,763 berbanding 0,689): ukuran-ukuran tambahan forest tidak membantu di sini. Dan citra-citranya sangat
+      berbeda satu sama lain. Pada 2026-07-04 dan 2026-12-01 sebagian besar titik baru adalah target (0,86 dan 0,82). Pada
+      2026-11-13 dan 2026-11-25, citra yang petak acaknya memuat laut terang paling banyak (36 dan 10 dari 100 petak
+      dengan lebih dari 10%, tidak ada di tiga citra lainnya; ledger L34), sebagian besar bukan target (0,34 dan 0,28),
+      dan kedua citra itu memuat 348 dari 525 titik baru.
+
+      Menaikkan ambang forest akan mengurangi titik palsu, tetapi dengan mengorbankan recall yang tidak dapat diukur secara
+      jujur oleh bab ini: ambang yang dipilih dengan melihat potongan-potongan citra ini akan disesuaikan pada data uji. Setiap
+      ambang baru harus ditetapkan lebih dulu, lalu diuji pada citra yang belum dipakai, seperti citra dari eksekusi harian.
+
+      Para pelabel meninggalkan catatan singkat. Kata-kata yang paling sering muncul dalam catatan untuk titik baru yang
+      oleh setidaknya satu pelabel disebut tidak ada apa-apa:
+  - n: 20
+    en: "582a63f5ff6d"
+    id: |-
+      ## 7. Tempat yang berulang
+
+      Kapal bergerak; anjungan, pelampung, atau bangkai kapal tidak. Titik yang terletak dalam jarak 150 m dari titik
+      citra lain berada di tempat yang **berulang**, sebagaimana dihitung untuk citra uji (ledger L40,
+      `tools/recurring.py`). Hitung titik-titik itu untuk kedua metode, dan lihat bagaimana pelabel menilainya:
+  - n: 23
+    en: "800a534a15ba"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Jauh lebih banyak titik pembelajaran mesin yang berulang, 188 dibanding 61, dan
+      titik-titik itu tersebar di seluruh kotak. Polanya kebalikan dari pola klasik. Untuk detektor klasik, tempat yang
+      berulang lebih jarang disebut target (0,62 dibanding 0,81 untuk yang lain): sebagian di antaranya adalah bangunan
+      tetap atau *clutter* yang berulang. Untuk detektor pembelajaran mesin, tempat itu lebih sering disebut target (0,68
+      dibanding 0,55), karena titik-titik lainnya mencakup bercak-bercak terang. Titik yang berulang bukan bukti adanya
+      bangunan tetap: dua kapal pada hari yang berbeda bisa lewat dalam jarak 150 m dari tempat yang sama.
+  - n: 24
+    en: "8fcf4838c625"
+    id: |-
+      ## 8. Kedua detektor berdampingan
+
+      Gabungkan angka-angkanya. Titik palsu per citra adalah angka turunan: titik per citra dikalikan proporsi titik yang
+      tidak disebut target oleh kedua pelabel.
+  - n: 26
+    en: "ba91959d9486"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Tidak ada detektor yang lebih baik pada kedua ukuran. Detektor pembelajaran mesin
+      menemukan hampir semua target berlabel, 34 dari 36 dibanding 25, tetapi menaruh sekitar 172 titik pada satu citra,
+      dan sekitar 72 di antaranya tidak disebut target oleh kedua pelabel; detektor klasik menaruh sekitar 69, dan sekitar
+      15 di antaranya. Mana yang lebih baik bergantung pada untuk apa petanya: untuk melewatkan sesedikit mungkin kapal,
+      titik pembelajaran mesin; untuk bisa memercayai setiap titik yang ditampilkan, titik klasik.
+
+      ### Ambang lebih rendah
+
+      Bab 5, bagian 9 mengganti forest dengan skor saja di atas 25 (`tools/low_detect.py`). Titik-titiknya untuk setiap
+      citra dalam riwayat ada di `inputs/history/low_points.csv`. Nilai titik-titik itu dengan cara yang sama. Recall-nya
+      berasal dari petak, seperti di atas. Presisinya hanya dapat diukur di tempat pelabel melihatnya: titik yang dekat
+      dengan titik klasik memakai jawaban potongan citra titik klasik itu, seperti pada forest; titik baru memakai, dengan
+      aturan yang sama, jawaban titik baru forest yang terdekat dalam jarak 100 m, yang potongan citranya dilihat pelabel.
+      Sisanya tidak pernah ditunjukkan kepada siapa pun, dan dihitung terpisah:
+  - n: 28
+    en: "967221d6e37f"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Ambang lebih rendah menemukan target berlabel sebanyak forest, 34 dari 36 (29 dari
+      30 yang ditandai keduanya, dibanding 30), dengan titik yang lebih sedikit: sekitar 161 per citra dibanding 172. Di
+      tempat titik-titiknya dinilai, 0,70 dari titiknya adalah target bagi kedua pelabel, dibanding 0,58 untuk forest;
+      titik barunya 0,61 dibanding 0,45. Menurut setiap ukuran di sini, hasilnya setidaknya sama baiknya dengan forest.
+      Dua peringatan. 121 titiknya yang tidak dilihat siapa pun lebih lemah (median skor 29), dan proporsinya bergantung
+      pada seberapa dekat sebuah potongan citra harus berada agar dihitung: 0,85 dalam 1 m, 0,61 dalam 100 m, karena
+      pasangan yang paling dekat adalah objek yang terpisah dan kompak, yang lebih sering berupa target. Dan ambangnya
+      dipilih pada citra-citra ini. Sekitar 51 titiknya per citra tidak disebut target oleh kedua pelabel, dibanding 15
+      untuk detektor klasik: konsekuensi dari menemukan target-target yang lemah.
+  - n: 29
+    en: "24e86b89bf4c"
+    id: |-
+      ## 9. Pemeriksaan dari luar: Global Fishing Watch
+
+      Semua yang dibahas sejauh ini bertumpu pada label visual. Global Fishing Watch menjalankan detektornya sendiri pada
+      citra Sentinel-1 perairan pesisir dunia dan menerbitkan deteksinya, masing-masing dicocokkan, bila memungkinkan,
+      dengan laporan posisi yang dikirim kapal melalui AIS (Paolo dkk. 2024; "SAR vessel detections" di portal unduhan
+      datanya). Kecocokan AIS adalah hal yang paling mendekati kebenaran yang tersedia di perairan ini: kapal yang memberi
+      tahu di mana ia berada. Dua aturan detektor itu penting di sini, keduanya dari makalah tersebut: detektor itu tidak
+      mengklasifikasikan objek "within 1 km of shore, because of ambiguous coastlines and rocks", dan melewatkan "most
+      vessels less than 15 m in length".
+
+      **Sebelum menjalankan** bagian ini, ambil deteksinya dari portal unduhan data Global Fishing Watch,
+      <https://globalfishingwatch.org/data-download/>:
+
+      1. Portal itu memerlukan login. Pengguna baru mendaftar dulu untuk mendapat akun.
+      2. Pilih dataset SAR vessel detections dan minta berkas CSV bulanan untuk Juni sampai November 2026. Saat penulis
+         melakukannya (2026-12-09), berkas tidak langsung terunduh: tautannya dikirim lewat email.
+      3. Untuk bagian akhir bagian ini, minta juga satu berkas bulanan dari dataset SAR fixed infrastructure: penulis
+         memakai Agustus 2026, `sar_fixed_infrastructure_202608.csv`, sekitar 0,9 GB, yang memuat deteksi sejak 2017.
+         Berkas yang lebih baru memberi angka yang sedikit berbeda.
+      4. Taruh berkas-berkas CSV itu dalam satu folder, dan tuliskan folder itu sebagai `gfw` di `config.yml`, atau di
+         variabel lingkungan `GFW_DATA`.
+
+      Berkas-berkas itu hanya boleh dipakai untuk pekerjaan
+      nonkomersial, di bawah CC BY-NC 4.0, dan bukan bagian dari repositori ini. [Powered by Global Fishing Watch](https://globalfishingwatch.org).
+  - n: 31
+    en: "548dd61a6ef7"
+    id: |-
+      Satu kolom perlu diperhatikan. `mmsi` adalah nomor kapal yang laporan AIS-nya dicocokkan dengan deteksi itu, tetapi
+      kolom ini juga terisi untuk kandidat yang ditolak oleh pencocokan, dengan `matched_category` bernilai `unmatched`.
+      Nilai `matching_score` mereka menunjukkan batasnya:
+  - n: 33
+    en: "26421219a9b6"
+    id: |-
+      Kedua kelompok tidak bertumpang tindih: setiap kandidat yang ditolak memiliki skor di bawah 0,01, setiap pencocokan
+      yang diterima di atasnya. Di bawah ini, sebuah deteksi dihitung cocok dengan AIS hanya bila kategorinya bukan
+      `unmatched`.
+
+      Ukur jarak dari daratan setiap deteksi dan setiap titik, dengan daratan dari Bab 3 (`inputs/land_osm.geojson`):
+  - n: 35
+    en: "862dd103d420"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Unduhan itu memuat 34 citra di atas kotak, dari Juni sampai akhir November, sehingga
+      mencakup empat dari lima citra bab ini; 2026-12-01 lebih baru daripada berkas terakhir. Pada keempat citra itu Global
+      Fishing Watch menemukan 176 objek, 140 di antaranya dicocokkan dengan laporan AIS sebuah kapal. Yang terdekat
+      terletak 4,0 km dari daratan, jauh di luar aturan 1 km-nya: di kotak ini, semuanya berada di tengah selat.
+
+      Sebuah deteksi dan sebuah titik kita adalah objek yang sama bila keduanya terletak cukup dekat. Seberapa dekat?
+      Kedua detektor menempatkan sebuah objek di lokasi yang sedikit berbeda, dan posisi dalam unduhan dibulatkan secara
+      berbeda. Coba beberapa jarak, dengan pencocokan satu lawan satu, yang terdekat lebih dulu, seperti di bagian 3:
+  - n: 37
+    en: "b1ab41cc134d"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Antara 100 m dan 200 m kedua hitungan naik, dan di atas 200 m keduanya hampir tidak
+      bergerak (pada 500 m metode klasik menemukan dua deteksi lagi, salah satunya cocok dengan AIS). Jadi 200 m cukup
+      lebar untuk menangkap objek yang sama yang ditempatkan berbeda, dan tidak terlalu lebar sampai mulai menangkap objek
+      tetangga. Sisa bagian ini memakai 200 m.
+  - n: 39
+    en: "cb0568700bd0"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Ini adalah recall dari bagian 3 lagi, tetapi terhadap daftar dari luar. Dari 140
+      kapal yang melaporkan posisinya, metode klasik menemukan 138 (0,99) dan pembelajaran mesin 139 (0,99); selisihnya
+      satu kapal. Keduanya melewatkan kapal kargo 256 m yang sama pada 2026-11-13; metode klasik juga melewatkan sebuah
+      perahu penangkap ikan 18 m.
+
+      Angka lainnya adalah proporsi titik kita, yang berjarak lebih dari 1 km dari daratan, yang terletak pada sebuah
+      deteksi GFW: 0,62 untuk metode klasik dan 0,24 untuk pembelajaran mesin. Itu bukan presisi. Titik yang tidak
+      memiliki apa pun di bawahnya bisa berupa perahu di bawah 15 m, bangunan tetap, atau pelampung, yang semuanya memang
+      tidak dimaksudkan untuk ditemukan oleh detektor kapal industri.
+
+      Sebaliknya, titik-titik yang tidak dimiliki Global Fishing Watch mengatakan sesuatu tentang label bagian 4.
+      Bandingkan, untuk titik yang berjarak lebih dari 1 km dari daratan, jawaban uji buta dengan ada atau tidaknya
+      deteksi GFW pada titik itu:
+  - n: 41
+    en: "b6ee8867c6a2"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Arah kedua pemeriksaan itu sama. Di antara titik yang disebut target oleh kedua
+      pelabel, 0,74 dari titik klasik dan 0,42 dari titik pembelajaran mesin terletak pada sebuah deteksi GFW; di antara
+      sisanya, 0,20 dan 0,04. Jadi label visual dan daftar dari luar cenderung memilih titik yang sama. Keduanya juga
+      mengatakan objek jenis apa titik-titik tambahan pembelajaran mesin itu: sebagian besar titik yang diterima pelabel
+      (224 dari 384) tidak ada dalam daftar Global Fishing Watch, jadi objeknya kecil atau sama sekali bukan kapal, atau
+      tidak ada di sana.
+  - n: 42
+    en: "ea83d282966c"
+    id: |-
+      ### Lebih banyak citra
+
+      Empat citra itu sedikit. Riwayat eksekusi harian (Bab 7) kini memuat setiap citra sejak Juni 2026, dan citra-citra
+      Juni sampai Oktober diproses setelah detektor dibekukan, sehingga tidak ada yang disesuaikan pada citra-citra itu
+      (ledger L83). Titik-titik pembelajaran mesinnya ada di `checks/ML_backfill/points.csv`, dibuat oleh
+      `tools/ml_detect.py` dengan forest yang dilatih pada seluruh tabel Bab 5, dan titik-titik ambang lebih rendah ada di
+      `inputs/history/low_points.csv`. Bandingkan kedua metode dengan Global Fishing Watch pada setiap citra ini yang
+      dicakup oleh unduhan. Satu akuisisi, 2026-08-27, muncul dalam unduhan sebagai dua produk dari gambar yang sama,
+      dengan deteksi yang hampir sama; pertahankan yang pertama:
+  - n: 44
+    en: "4b573747717f"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Pada 19 citra, dengan 564 kapal yang melaporkan posisinya, metode klasik menemukan
+      552 (0,979), pembelajaran mesin 562 (0,996), dan ambang lebih rendah seluruh 564. Angka ini dekat dengan angka
+      keempat citra uji, kini pada citra yang tidak dipakai untuk memilih atau menyesuaikan apa pun. Selisihnya tidak
+      banyak mengatakan tentang kedua metode baru itu: keduanya mempertahankan sekitar dua kali lebih banyak titik, dan
+      kapal yang melaporkan posisinya biasanya besar dan terang, dan objek semacam itu ditemukan oleh skor. Proporsi titik
+      yang berjarak lebih dari 1 km dari daratan yang terletak pada sebuah deteksi GFW, 0,57, 0,31, dan 0,27, dekat
+      dengan proporsi pada citra uji untuk dua yang pertama (0,62 dan 0,24): hampir setiap kapal yang melapor ditemukan,
+      dan sebagian yang cukup besar dari titik-titik itu, untuk kedua metode baru sebagian besarnya, adalah sesuatu yang
+      lain.
+
+      ### Bangunan tetap
+
+      Sebagian titik yang tidak memiliki kapal di bawahnya mungkin berada di atas sesuatu yang tidak bergerak. Global
+      Fishing Watch juga menerbitkan bangunan tetap yang ditemukannya di laut: dataset "SAR fixed infrastructure" miliknya,
+      dari komposit enam bulan citra Sentinel-1 dan Sentinel-2, yang di dalamnya kapal yang bergerak tidak meninggalkan
+      jejak. Setiap struktur memiliki label. Dua di antaranya penting di sini: `oil` dan `noise`, yang oleh makalah itu
+      digambarkan sebagai "rocks, small islands, sea ice, radar ambiguities and image artefacts" (Paolo dkk. 2024,
+      Methods). Struktur-struktur itu, seperti kapal-kapalnya, baru dimulai pada jarak 1 km dari pantai. Baca struktur di
+      dalam kotak dari berkas bulanan terbaru dalam unduhan:
+  - n: 46
+    en: "776d26f6df9b"
+    id: |-
+      Sebuah struktur berdiri pada bulan sebuah citra bila struktur itu mulai pada bulan itu atau sebelumnya dan tidak
+      memiliki tanggal akhir, atau berakhir pada bulan itu atau sesudahnya. Berkas itu tertinggal tiga bulan, sehingga
+      hanya citra sampai bulan terakhirnya yang dapat dinilai. Pilah setiap titik yang berjarak lebih dari 1 km dari
+      daratan ke dalam tiga kelompok: pada sebuah deteksi kapal; bila tidak, dalam jarak 200 m dari struktur yang berdiri;
+      bila tidak juga, bukan keduanya. Pisahkan juga menurut lintasan, karena lintasan naik dan lintasan turun memandang
+      laut dari sisi yang berlawanan:
+  - n: 48
+    en: "f63272fc7469"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Berkas itu memuat 98 struktur di dalam kotak, 86 di antaranya berlabel `noise`. Pada
+      11 citra sampai Agustus, seperlima titik klasik dari lintasan naik (0,20) terletak pada sebuah struktur, sebagian
+      besar `noise`, dibanding 0,07 pada lintasan turun; lintasan naik juga memiliki lebih sedikit titik pada sebuah kapal
+      (0,48 dibanding 0,67). Forest dan ambang lebih rendah menunjukkan pembagian yang sama. Jadi titik-titik tambahan
+      dari lintasan naik, untuk sebagian yang cukup besar, berada di tempat-tempat yang juga dilihat Global Fishing Watch
+      sebagai sesuatu yang terang dan menetap, dan yang oleh pengklasifikasinya sendiri disebut derau. Penyebab mana dalam
+      daftarnya (batuan, ambiguitas, artefak) yang berlaku untuk hal ini tidak dipastikan di sini; bahwa hal ini
+      bergantung pada lintasan menunjukkan bahwa hal ini bergantung pada arah radar memandang. Sebuah titik pada struktur
+      semacam itu, apa pun wujudnya, kemungkinan besar bukan kapal.
+  - n: 49
+    en: "07f167b55787"
+    id: |-
+      ## 10. Apa yang tidak dikatakan angka-angka ini
+
+      - **Pelabel bukan kebenaran.** Para pelabel dalam uji-uji ini membaca citra yang sama dengan cara yang sama,
+        sehingga mereka bisa memiliki titik buta yang sama (`checks/M2_labelling.md`, "Limits that stay"). Kesepakatan
+        mereka menunjukkan konsistensi, bukan kebenaran. Bagian 9 adalah satu-satunya pemeriksaan terhadap posisi kapal:
+        empat dari lima citra uji, lalu 19 citra Juni sampai Oktober, dan hanya kapal yang dideteksi Global Fishing Watch.
+      - **Global Fishing Watch juga tidak lengkap.** Detektornya tidak mencakup kilometer pertama dari pantai dan sebagian
+        besar kapal di bawah 15 m (Paolo dkk. 2024), sehingga titik yang tidak memiliki deteksi di atasnya masih bisa
+        berupa perahu.
+      - **"Target" bukan "kapal".** Objek terang yang kompak bisa berupa kapal, perahu, pelampung, anjungan, atau sepotong
+        *clutter*; satu citra radar tidak dapat membedakannya.
+      - **Di sini, uncertain dihitung sebagai bukan target.** Bila `uncertain` dibaca sebagai setengah target, kedua
+        presisi akan lebih tinggi, terutama presisi pembelajaran mesin, karena 150 titik barunya disebut `uncertain` oleh
+        keduanya.
+      - **Ambang lebih rendah hanya dinilai sebagian.** Titik-titik barunya hanya dinilai di tempat forest mempertahankan
+        objek yang sama; sisanya tidak pernah ditunjukkan kepada siapa pun (bagian 8), dan ambang 25-nya dipilih pada label
+        kelima citra ini (Bab 5, bagian 9).
+      - **Jawaban warisan.** 334 titik pembelajaran mesin yang dekat dengan titik klasik memakai jawaban yang diberikan
+        untuk potongan citra titik itu, yang pusatnya bisa berjarak hingga 100 m.
+      - **Lima citra.** Setiap angka di bagian 2 sampai 8 berasal dari lima citra bulan Juli, November, dan Desember 2026,
+        dan citra-citra itu sangat berbeda satu sama lain; bagian 9 menambahkan 19 citra Juni sampai Oktober, hanya
+        terhadap Global Fishing Watch. Dua minggu pertama eksekusi harian menambahkan citra baru yang dapat dipakai untuk
+        mengukur detektor-detektor itu lagi, tanpa ada yang disesuaikan pada citra tersebut.
+  - n: 50
+    en: "0280347707ec"
+    id: |-
+      ## Checkpoint {#checkpoint}
+  - n: 52
+    en: "5930d648d9b9"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `FileNotFoundError` di bawah `checks/` | repositorinya tidak lengkap | klon ulang repositori |
+      | recall klasik bukan 25 dari 36 | `tools/score_m2.py` telah diubah | pulihkan dari repositori |
+      | `FileNotFoundError: ... low_points.csv` | salinan repositori yang lebih lama, dari sebelum ambang lebih rendah | tarik (pull) repositori lagi |
+      | angka lain di bagian 4 | `checks/ML_crops/points.csv` dibuat ulang dengan versi scikit-learn yang lain | pakai berkas di repositori, atau lihat Bab 5 |
+
+      ## Selanjutnya
+
+      [Bab 7](07-every-day.ipynb) menjalankan detektor setiap hari dengan sendirinya: jadwal di GitHub, pencarian citra
+      baru, dan berkas-berkas yang disimpannya.
+
+      ## Referensi
+
+      - F. S. Paolo, D. Kroodsma, J. Raynor, T. Hochberg, P. Davis, J. Cleary, L. Marsaglia, S. Orofino, C. Thomas dan
+        P. Halpin (2024), Satellite mapping reveals extensive industrial activity at sea, Nature 625, 85-91,
+        <https://doi.org/10.1038/s41586-023-06825-8>, Methods, "Limitations of our study" (kutipan 1 km dan 15 m);
+        salinan terbuka <https://europepmc.org/article/PMC/PMC10764273> (ledger L82)
+      - Kode makalah itu, termasuk pencocokan dengan AIS: <https://github.com/GlobalFishingWatch/paper-industrial-activity>;
+        ambangnya berlaku untuk skor yang tidak ada dalam unduhan, dan kolom-kolom unduhan tidak dijelaskan di
+        halaman-halaman yang dibaca, sehingga aturan bagian 9 bertumpu pada skor yang diukur di sana (ledger L82)
+      - Global Fishing Watch, SAR vessel detections, portal unduhan data <https://globalfishingwatch.org/data-download/>,
+        berkas bulanan Juni sampai November 2026 (pipeline v4 dan v5), diunduh 2026-12-09; ketentuan: penggunaan
+        nonkomersial, CC BY-NC 4.0, <https://globalfishingwatch.org/our-apis/documentation/docs/license-rate-limits>
+        (ledger L82)
+      - Global Fishing Watch (2024, diperbarui setiap hari), SAR fixed infrastructure v1.1, portal unduhan data
+        <https://globalfishingwatch.org/data-download/>, berkas Agustus 2026, diunduh 2026-12-09, CC BY-NC 4.0 (ledger L85)
+      - Citra Juni sampai Oktober 2026 dan titik-titiknya: ledger L83; perbandingan pada citra-citra itu: ledger L84, L85
+      - C. J. Clopper dan E. S. Pearson (1934), The use of confidence or fiducial limits illustrated in the case of the
+        binomial, Biometrika 26(4), 404-413, <https://doi.org/10.1093/biomet/26.4.404>; metode "exact" dari
+        `scipy.stats.binomtest(...).proportion_ci` di SciPy 1.18.1 (docstring paket yang terpasang) (ledger L76,
+        L78)
+      - J. Cohen (1960), A coefficient of agreement for nominal scales, Educational and Psychological Measurement 20(1),
+        37-46, <https://doi.org/10.1177/001316446002000104>, sebagaimana dikutip oleh scikit-learn 1.9.1,
+        `cohen_kappa_score`, yang definisinya dipakai di sini (artikelnya sendiri tidak dibaca) (ledger L78)
+      - Label dan uji potongan citra: `checks/M2_labelling.md`; ledger L34 sampai L37 dan L40 (citra uji), L77 dan L78
+        (bab ini)
+
+      Contains modified Copernicus Sentinel data 2026 (ledger L64).

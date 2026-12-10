@@ -1,0 +1,308 @@
+# Bab 3, edisi Bahasa Indonesia. Build: python tools/i18n.py build 3
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch03.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 3
+source: en/03-on-the-map.ipynb
+comments:
+  "# noqa: E402  tools/run.py, the daily run, for its map grid": "# noqa: E402  tools/run.py, eksekusi harian, untuk grid petanya"
+  "# noqa: E402  tools/search_scenes.py (the sea box)": "# noqa: E402  tools/search_scenes.py (kotak laut)"
+  "# pixel and line, in the box": "# piksel dan baris, di dalam kotak"
+  "# longitude and latitude, degrees": "# bujur dan lintang, derajat"
+  "# height, m (+ 0.0 turns -0.0 into 0.0)": "# tinggi, m (+ 0.0 mengubah -0.0 menjadi 0.0)"
+  "#| fig-alt: \"Two scatter plots of the same 210 ground control points, coloured by height. Left, in the image: a regular grid of points in rows and columns, with the box of Chapter 2 drawn as a red rectangle holding 36 of them. Right, on the Earth: the same grid turned and sheared into slanted rows, with the sea box drawn as a red rectangle of longitude and latitude; the points inside it are at 0 metres, and the heights rise to about 1,400 metres in the south-west.\"": "#| fig-alt: \"Dua diagram pencar dari 210 titik kontrol tanah yang sama, diwarnai menurut tinggi. Kiri, di dalam citra: grid titik yang teratur dalam baris dan kolom, dengan kotak Bab 2 digambar sebagai persegi panjang merah yang memuat 36 titik di antaranya. Kanan, di Bumi: grid yang sama terputar dan miring menjadi baris-baris yang condong, dengan kotak laut digambar sebagai persegi panjang merah dalam bujur dan lintang; titik-titik di dalamnya berada pada 0 meter, dan tingginya naik sampai sekitar 1.400 meter di barat daya.\""
+  "\"\"\"The kernel of the spline, r^2 ln r^2, taken as 0 at r = 0.\"\"\"": "\"\"\"Kernel spline, r^2 ln r^2, dianggap 0 pada r = 0.\"\"\""
+  "# longitude and latitude, two right-hand sides": "# bujur dan lintang, dua ruas kanan"
+  "\"\"\"Longitude and latitude of (pixel, line) points, from the spline solved above.\"\"\"": "\"\"\"Bujur dan lintang titik-titik (piksel, baris), dari spline yang diselesaikan di atas.\"\"\""
+  "# longitude first": "# bujur lebih dulu"
+  "\"\"\"Longitude and latitude of (pixel, line) points, from a GDAL transformer.\"\"\"": "\"\"\"Bujur dan lintang titik-titik (piksel, baris), dari sebuah transformer GDAL.\"\"\""
+  "\"\"\"Run a GDAL program in the results folder, print the command, return the seconds it took.\"\"\"": "\"\"\"Menjalankan program GDAL di folder hasil, mencetak perintahnya, dan mengembalikan lamanya dalam detik.\"\"\""
+  "# blocks of 4 by 4 km: the share of each on which the two disagree, and the share of land in OpenStreetMap": "# blok 4 kali 4 km: proporsi tiap blok tempat keduanya tidak sepakat, dan proporsi daratan menurut OpenStreetMap"
+  "# blocks with both land and sea in OpenStreetMap": "# blok yang memuat daratan sekaligus laut menurut OpenStreetMap"
+  "#| fig-alt: \"Left: the sea box in VV on the map, north up, about 100 by 72 km, dark sea with brighter patches, the coast of Sumatra in the south-west and a few small islands in the north, the coast of OpenStreetMap drawn in orange along them, and a small red square on the coast at about 10 km east and 14 km north. Right: that square, 4 by 4 km, in VH: bright land on the left, dark speckled sea on the right; the coast of the radar in cyan follows the coast of OpenStreetMap in orange along the shore, and around 1 km north a bright patch reaches about a kilometre farther into the sea than the coast of OpenStreetMap.\"": "#| fig-alt: \"Kiri: kotak laut dalam VV di peta, utara di atas, sekitar 100 kali 72 km, laut gelap dengan bercak-bercak yang lebih terang, pantai Sumatra di barat daya dan beberapa pulau kecil di utara, garis pantai OpenStreetMap digambar oranye di sepanjangnya, dan sebuah persegi merah kecil di pantai pada sekitar 10 km ke timur dan 14 km ke utara. Kanan: persegi itu, 4 kali 4 km, dalam VH: daratan terang di kiri, laut gelap berbintik di kanan; garis pantai radar berwarna sian mengikuti garis pantai OpenStreetMap yang oranye di sepanjang tepi pantai, dan sekitar 1 km ke utara sebuah bercak terang menjorok sekitar satu kilometer lebih jauh ke laut daripada garis pantai OpenStreetMap.\""
+  "# m, the default of tools/detect.py (ledger L17)": "# m, nilai bawaan tools/detect.py (ledger L17)"
+  "#| fig-alt: \"Map of the sea box coloured by distance from land, dark blue near land and fading to white at 10 kilometres and more. The coast of Sumatra in the south-west and two small groups of islands in the north are the only land; a thin red line follows each of them at 800 metres. Most of the box is white, more than 10 kilometres from land.\"": "#| fig-alt: \"Peta kotak laut yang diwarnai menurut jarak dari daratan, biru tua di dekat daratan dan memudar menjadi putih pada 10 kilometer atau lebih. Pantai Sumatra di barat daya dan dua kelompok pulau kecil di utara adalah satu-satunya daratan; sebuah garis merah tipis mengikuti masing-masing pada jarak 800 meter. Sebagian besar kotak berwarna putih, lebih dari 10 kilometer dari daratan.\""
+cells:
+  - n: 0
+    en: "7118afa4f087"
+    id: |-
+      ---
+      title: "Bab 3: Georeferensi dan mask daratan"
+      glance:
+        build: "kotak laut pada grid peta 10 m di UTM zona 47N, mask daratan dari OpenStreetMap, dan jarak dari daratan untuk setiap piksel: grid tempat detektor Bab 4 bekerja"
+        needs: "Bab 2 sudah dijalankan sekali, sehingga empat citra kotak ada di folder data"
+        time: "sekitar satu setengah menit (sebagian besar untuk melakukan warp pada empat citra)"
+        level: "sedikit Python dan NumPy; satu sistem linear kecil, dijelaskan ketika muncul"
+      ---
+
+      # Bab 3: Georeferensi dan mask daratan
+
+      Citra-citra Bab 2 masih berada dalam geometri radar: kolom membentang melintang lajur sapuan (swath), baris
+      mengikuti orbit, dan Bab 1 mendapati gambarnya terbalik seperti cermin dan terputar dibandingkan peta. Detektor sebenarnya bisa
+      bekerja dalam geometri itu, tetapi setiap langkah berikutnya lebih mudah pada grid peta: posisi kapal berupa
+      koordinat, jarak dari pantai dinyatakan dalam meter, dan data daratan OpenStreetMap bisa ditumpangkan di atas laut.
+      Bab ini mengubah kotak ke grid semacam itu, proses yang disebut *warp*, dengan titik kontrol tanah dari produk,
+      membakar (*burn*) daratan ke grid yang sama, dan mengukur seberapa jauh setiap piksel dari daratan.
+
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - menjelaskan bagaimana geotransform menempatkan sebuah citra, dan mengapa produk GRD justru membawa titik kontrol
+        tanah;
+      - menuliskan thin plate spline melalui titik-titik kontrol tanah, menyelesaikannya sendiri, dan memeriksanya
+        terhadap GDAL;
+      - membandingkan spline dengan pencocokan polinomial, dalam meter di permukaan tanah;
+      - memilih grid peta (proyeksi, ukuran piksel, cakupan) dan melakukan warp ke grid itu sehingga setiap nilai tetap
+        merupakan nilai hasil pengukuran;
+      - mengubah poligon daratan menjadi mask dan jarak dari daratan, lalu memeriksa mask itu terhadap garis pantai
+        yang terlihat oleh radar.
+  - n: 1
+    en: "e52c6c402833"
+    id: |-
+      ## 1. Persiapan
+
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali: bab itu menulis empat citra kotak ke `ch02/` di folder
+      data. Bab ini menulis hasilnya ke `ch03/`. Bab ini memanggil program baris perintah GDAL (`gdalwarp`, `ogr2ogr`,
+      `gdal_rasterize`, `gdal_proximity`), yang sudah tersedia dalam paket `gdal` di lingkungan (environment) tutorial
+      ini.
+  - n: 3
+    en: "f8ae93a4fcc1"
+    id: |-
+      ## 2. Dua cara menempatkan citra
+
+      GDAL mengenal dua cara untuk mengaitkan piksel sebuah citra dengan tempat di Bumi. Cara pertama, dan yang paling
+      umum, adalah **geotransform**: enam angka $GT_0$ sampai $GT_5$ yang mengubah piksel $P$ dan baris $L$ menjadi
+      koordinat peta (GDAL, Raster Data Model):
+
+      $$X = GT_0 + P \, GT_1 + L \, GT_2, \qquad Y = GT_3 + P \, GT_4 + L \, GT_5$$
+
+      Ini persamaan garis lurus: langkah yang sama pada $P$ menggeser posisi sejauh yang sama di peta, di mana pun di
+      dalam citra. Untuk peta dengan utara di atas, $GT_2 = GT_4 = 0$, $GT_1$ adalah lebar satu piksel dan $GT_5$
+      tingginya (negatif, karena baris berjalan ke selatan). Cara kedua adalah sekumpulan **titik kontrol tanah** (GCP):
+      "a set of control points relating one or more positions on the raster to georeferenced coordinates" (halaman yang
+      sama), yaitu titik-titik yang mengaitkan posisi pada raster dengan koordinat di Bumi, tanpa aturan tentang apa yang terjadi di antara titik-titik itu. Lihat kotak Bab 2:
+  - n: 5
+    en: "20a1d4b6bbbd"
+    id: |-
+      Kotak ini tidak punya geotransform, hanya GCP dalam bujur dan lintang. Citra GRD berada dalam jarak tanah (ground
+      range), tetapi baris dan kolomnya tidak mengikuti peta: orbit melintasi selat dengan sudut miring, dan jarak
+      antarpiksel di permukaan tanah berubah perlahan sepanjang lebar lajur sapuan. Garis lurus tidak dapat
+      menggambarkan hal itu, jadi produk memberikan posisi pada sebuah grid titik dan menyerahkan sisanya kepada
+      pengguna.
+  - n: 6
+    en: "3034e056371a"
+    id: |-
+      ## 3. Titik kontrol tanah
+
+      `tools/calibrate.py` menyalin GCP seluruh citra ke dalam kotak dan menggesernya ke piksel dan baris kotak itu
+      sendiri, sehingga sebagian GCP berada di luar kotak. Hitung jumlahnya, lalu lihat jarak antartitik dan tingginya:
+  - n: 9
+    en: "e98c71d113fd"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Di dalam citra, GCP membentuk grid yang teratur, berjarak sekitar 1.265 piksel
+      melintang lajur sapuan dan 2.015 baris di sepanjangnya, yang pada 10 m per piksel kira-kira sama dengan 13 kali
+      20 km. Di Bumi, grid yang sama terputar dan miring: setiap baris titik adalah satu baris citra, satu saat dalam
+      orbit, dan membentang melintang lajur sapuan dari barat laut ke tenggara. Kotak Bab 2 adalah persegi panjang di
+      dalam citra yang harus memuat kotak laut, yaitu persegi panjang di peta, sehingga isinya lebih dari kotak laut.
+      Ke-36 GCP di dalamnya semuanya berada pada 0 m, jadi posisi yang diberikannya adalah posisi permukaan laut. Di
+      luarnya, di daratan sebelah barat daya, tingginya naik sampai 1.370 m.
+  - n: 10
+    en: "9ee654c4bda8"
+    id: |-
+      ## 4. Thin plate spline melalui titik-titik
+
+      Spline yang dipakai di sini adalah spline yang dipakai `gdalwarp` dengan opsi `-tps`, yang memaksa
+      pemakaian thin plate spline: "Force use of Thin Plate Spline transformer based on available GCPs" (GDAL,
+      gdalwarp). Untuk bujur $\lambda$ bentuknya
+      sebagai berikut, dengan $(p_i, l_i)$ piksel dan baris GCP ke-$i$ dan $n$ jumlah GCP:
+
+      $$\lambda(p, l) = a_0 + a_1 p + a_2 l + \sum_{i=1}^{n} w_i \, U(r_i^2)$$
+
+      $$r_i^2 = (p - p_i)^2 + (l - l_i)^2, \qquad U(r^2) = r^2 \ln r^2$$
+
+      dan lintang punya bentuk yang sama dengan $a$ dan $w$ miliknya sendiri. Tiga suku pertama adalah sebuah bidang
+      datar, sebuah geotransform dalam segala hal kecuali namanya. Penjumlahannya menambahkan lengkungan halus di sekitar
+      setiap GCP. Fungsi $U$ disalin dari kode sumber GDAL, tempat kuadrat jarak `dist` menghasilkan `dist * log(dist)`
+      (GDAL, `alg/thinplatespline.cpp`). Ada $n + 3$ besaran yang belum diketahui. Menuntut spline melewati setiap GCP
+      secara tepat memberikan $n$ persamaan, $\lambda(p_j, l_j) = \lambda_j$; tiga syarat lagi melengkapi sistemnya:
+
+      $$\sum_i w_i = 0, \qquad \sum_i w_i \, p_i = 0, \qquad \sum_i w_i \, l_i = 0$$
+
+      Syarat-syarat ini mencegah lengkungan menambahkan kemiringan sendiri, karena kemiringan adalah tugas bidang datar.
+      Bersama-sama, semuanya menjadi $n + 3$ persamaan linear dengan $n + 3$ besaran yang belum diketahui. Sel di bawah
+      menuliskannya sebagai satu matriks `A`: di blok kiri atasnya nilai $U(r^2)$ antara setiap pasang GCP, di samping
+      dan di bawahnya baris-baris $(1, p_j, l_j)$ dari bidang datar, dan nol di sudutnya. Sel itu menyelesaikannya untuk
+      bujur dan lintang sekaligus:
+  - n: 12
+    en: "3d0518cc0e39"
+    id: |-
+      Sekarang bandingkan dengan spline milik GDAL sendiri pada piksel-piksel acak di dalam kotak. Selisih dalam derajat
+      sulit dinilai, jadi keduanya diubah ke meter dalam UTM zona 47N, peta pada bagian 6:
+  - n: 14
+    en: "435c6413cb2b"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Pada GCP, spline buatan sendiri meleset sekitar 1e-13 derajat, sebesar pembulatan
+      bilangan 64-bit: spline itu melewati setiap titik. Di antara titik-titik itu, hasilnya sama dengan spline GDAL
+      hingga sekitar 2e-8 m. Jadi persamaan di atas adalah persamaan yang diselesaikan GDAL, dan `-tps` mempertahankan
+      setiap posisi yang diberikan produk.
+  - n: 15
+    en: "8070a819c495"
+    id: |-
+      ## 5. Spline dibandingkan dengan polinomial
+
+      Tanpa `-tps`, `gdalwarp` justru mencocokkan sebuah polinomial dalam $p$ dan $l$ melalui GCP, dengan orde yang dipilih
+      menurut jumlah GCP: "the default is to select a polynomial order based on the number of GCPs" (GDAL, gdalwarp). Polinomial orde 1 adalah bidang datar; orde 2
+      dan 3 menambahkan kelengkungan. Tidak satu pun dapat melewati 210 titik dengan paling banyak 10 koefisien, sehingga
+      masing-masing sedikit meleset dari GCP. Ukur seberapa besar melesetnya, dan seberapa jauh masing-masing
+      menempatkan piksel kotak dari tempat yang diberikan spline, pada grid 60 kali 50 piksel:
+  - n: 17
+    en: "b5b93015fef4"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Setiap polinomial meleset dari GCP sekitar 100 sampai 220 m pada median dan hingga
+      870 m pada kasus terburuk. Orde yang lebih tinggi tidak membantu: orde 3 meleset sama besarnya dengan orde 2. Di
+      dalam kotak, orde 2 paling dekat dengan spline, 26 m pada median, tetapi masih sampai 134 m jauhnya, lebih dari
+      sepuluh piksel. Ini nilai yang sama dengan yang ditemukan ledger L12 pada citra 2026-12-07. Satu kemungkinan
+      penyebabnya, yang tidak diuji di sini: GCP mencakup laut yang datar dan pegunungan hingga 1.370 m, dan polinomial
+      untuk seluruh citra harus mengikuti keduanya dengan sedikit koefisien, sedangkan spline hanya melengkung di sekitar
+      setiap titik. Spline tepat di GCP; di antaranya, yang berjarak 13 sampai 20 km, spline adalah interpolasi, dan bab
+      ini tidak menguji seberapa dekat interpolasi itu dengan posisi yang sebenarnya. Bagian 9 memeriksa hasilnya secara
+      keseluruhan.
+  - n: 18
+    en: "73da449e5389"
+    id: |-
+      ## 6. Grid peta
+
+      Grid peta memerlukan tiga pilihan.
+
+      - **Proyeksi.** WGS 84 / UTM zone 47N (EPSG:32647), proyeksi transverse Mercator dengan meridian tengah 99° BT,
+        false easting 500.000 m dan faktor skala 0,9996, untuk dipakai di antara 96° dan 102° BT di belahan bumi
+        utara: "between 96°E and 102°E, northern hemisphere" (EPSG:32647). Kotak ini, dari 100,25° sampai 101,15° BT, berada di dalam jalur itu. Satuannya meter, sehingga
+        satu piksel berukuran sama di mana pun di dalam kotak, dan Bab 4 dapat menghitung jarak dalam piksel.
+      - **Ukuran piksel.** 10 m, jarak antarpiksel produk yang dicetak di Bab 1.
+      - **Cakupan.** Kotak laut dari `tools/search_scenes.py`, diubah ke UTM dan dibulatkan ke luar menjadi piksel utuh.
+        Tepi-tepinya menjadi lengkung di UTM, jadi sel di bawah mengikuti setiap tepi dalam 100 langkah alih-alih hanya
+        mengubah sudut-sudutnya.
+  - n: 20
+    en: "09d6d819359b"
+    id: |-
+      ## 7. Melakukan warp
+
+      `gdalwarp` mengerjakan sisanya. Untuk setiap piksel grid baru, program ini mencari tempatnya di dalam kotak dengan
+      spline dan mengambil nilai di tempat itu. `-r near` mengambil nilai piksel terdekat (resampling tetangga terdekat):
+      "nearest neighbour resampling (default for non-COG drivers, fastest algorithm, worst interpolation quality)"
+      (GDAL, gdalwarp). Kata "worst" (terburuk) mengacu pada kehalusan. Untuk detektor, inilah pilihan yang tepat, karena dengan begitu setiap nilai di peta adalah
+      nilai yang diukur radar, dan piksel terang tidak tersebar ke piksel-piksel tetangganya. Opsinya sama dengan langkah
+      5 dari eksekusi harian.
+
+      **Sel lambat:** kurang dari satu menit di komputer penulis, untuk empat citra.
+  - n: 22
+    en: "57c937c934b1"
+    id: |-
+      Periksa dua janji itu: setiap nilai hasil warp adalah nilai dari kotak, dan gridnya terisi penuh. Uji pertama
+      mengurutkan semua nilai kotak dan mencari sampel 100.000 nilai hasil warp di antara nilai-nilai itu:
+  - n: 24
+    en: "bdea6a56518a"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Setiap nilai sampel di peta adalah nilai dari kotak, dan tidak ada piksel grid yang
+      kosong, jadi kotak laut seluruhnya berada di dalam citra. Peta berisi 72 juta piksel, dibandingkan 103 juta di
+      kotak: kotak Bab 2 adalah jendela citra yang memuat kotak laut, dan karena kotak laut terletak terputar di dalam
+      citra, sudut-sudut jendela itu jatuh di luar grid peta.
+  - n: 25
+    en: "aaec2a1a4fc0"
+    id: |-
+      ## 8. Daratan pada grid yang sama
+
+      Poligon daratan OpenStreetMap di `inputs/land_osm.geojson` dinyatakan dalam bujur dan lintang. `ogr2ogr`
+      memproyeksikannya ke UTM zona 47N, dan `gdal_rasterize` membakar poligon itu ke dalam raster:
+      "burns vector geometries (points, lines, and polygons) into the raster band(s) of a raster image" (GDAL,
+      gdal_rasterize), pada grid bagian 6: 1 untuk daratan, 0 untuk laut. Tanpa
+      opsi `-at`, sebuah piksel dibakar bila pusatnya jatuh di dalam poligon, bukan bila poligon hanya menyentuhnya
+      (halaman yang sama).
+  - n: 27
+    en: "fd4ad94cbbf0"
+    id: |-
+      ## 9. Apakah radar sesuai dengan daratan?
+
+      Jika spline menempatkan citra di tempat yang salah, garis pantai pada radar tidak akan bertemu dengan garis pantai
+      OpenStreetMap. Daratan tampak terang dalam VH dan laut yang tenang tampak gelap (Bab 2), jadi ambang sederhana sudah
+      cukup untuk menemukan daratan menurut radar: VH, derau dihapus, dirata-ratakan pada 3 kali 3 piksel (30 m) untuk
+      meredam speckle, di atas -22 dB, sesuai aturan `tools/check_coast.py` (ledger L13). Proporsi piksel tempat keduanya
+      sepakat adalah uji pertama; gambarnya menunjukkan di mana keduanya tidak sepakat.
+  - n: 30
+    en: "d4c89c5f7ca7"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Radar dan OpenStreetMap sepakat pada 99,79% kotak. Di tempat keduanya tidak
+      sepakat, ada dua jenis penyebab. Blok dengan ketidaksesuaian terbanyak, 12% dari luasnya, sama sekali tidak berisi
+      daratan menurut OpenStreetMap: blok itu terletak di bercak laut terang di timur laut, yang dihitung sebagai daratan
+      oleh ambang -22 dB. Itu keterbatasan aturan sederhana tersebut, bukan kesalahan penempatan, dan itulah sebabnya
+      radar menemukan daratan sedikit lebih banyak (3,98%) daripada OpenStreetMap (3,81%). Di garis pantai itu sendiri,
+      blok dengan ketidaksesuaian terbanyak adalah persegi merah: di sepanjang tepi pantai kedua garis pantai saling
+      menumpuk, dan seperti itulah penempatan yang benar terlihat; tetapi di satu tempat ada sesuatu yang terang menjorok
+      sekitar satu kilometer ke laut melewati garis pantai OpenStreetMap. Bangunan di air, gosong lumpur, atau air laut
+      yang lebih surut daripada saat peta itu digambar, semuanya akan tampak seperti ini, dan citra saja tidak dapat
+      membedakannya. Bab 4 menjauhkan detektor dari tempat-tempat seperti itu dengan jarak dari daratan.
+  - n: 31
+    en: "b10d291a0cb9"
+    id: |-
+      ## 10. Jarak dari daratan
+
+      Detektor Bab 4 perlu tahu di mana lautnya, dan juga seberapa dekat laut itu ke pantai: dekat daratan, laut sering
+      tampak terang karena ombak yang pecah, perangkap ikan, dan lumpur, dan kecerahan itu bukan kapal. `gdal_proximity`
+      membuat peta kedekatan, yaitu jarak setiap piksel ke piksel target terdekat: "generates a raster proximity map
+      indicating the distance from the center of each pixel to the center of the nearest pixel identified as a target
+      pixel" (GDAL, gdal_proximity); di sini piksel targetnya adalah daratan, dan
+      `-distunits GEO` memberikan jarak dalam meter, bukan dalam piksel. Di luar `-maxdist`, 10 km, sebuah piksel
+      mendapat nilai 65535.
+  - n: 33
+    en: "abe73af732e0"
+    id: |-
+      Detektor hanya memakai laut yang berjarak lebih dari 800 m dari daratan. Jarak itu diukur pada citra 2026-12-07:
+      dalam 50 m dari garis pantai, piksel laut yang terang puluhan hingga ratusan kali lebih sering muncul daripada di
+      laut lepas, dan baru turun ke tingkat laut lepas setelah sekitar 800 m (ledger L17). Ini pilihan yang dibuat pada
+      satu citra dan satu garis pantai, dan Bab 6 kembali membahas konsekuensinya: kapal yang berada lebih dekat ke daratan
+      dari jarak itu tidak diperiksa.
+  - n: 35
+    en: "1ffdab66c573"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Pantai Sumatra di barat daya dan beberapa pulau kecil di utara adalah satu-satunya
+      daratan di kotak ini. Sebanyak 0,65% lautnya berada dalam 800 m dari daratan dan diabaikan oleh detektor; 84,8%
+      berada lebih dari 10 km dari daratan. Hanya daratan di dalam grid yang diperhitungkan: `gdal_proximity` tidak tahu
+      tentang daratan di luar tepi grid, sehingga di dekat tepi kotak jaraknya bisa lebih besar daripada yang
+      sebenarnya.
+  - n: 36
+    en: "0280347707ec"
+    id: |-
+      ## Checkpoint {#checkpoint}
+  - n: 38
+    en: "78370a3cf3af"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `run Chapter 2 first` | empat citra kotak tidak ada di `ch02/` | jalankan Bab 2 |
+      | `FileNotFoundError` untuk `gdalwarp` atau `ogr2ogr` | program GDAL tidak ada di path | jalankan Jupyter dari lingkungan yang sudah diaktifkan |
+      | `gdal_proximity` tidak ditemukan | GDAL versi lama hanya memasangnya sebagai skrip Python | sel ini beralih ke `gdal_proximity.py`; skrip itu memerlukan binding Python GDAL |
+      | spline bagian 4 berbeda dari spline GDAL hingga beberapa meter | GCP dibaca dari berkas lain, bukan dari berkas yang dipakai GDAL | pakai `ds` yang sama untuk keduanya |
+      | radar dan OpenStreetMap sepakat jauh di bawah 99% | citra di-warp dengan metode atau grid lain | lakukan warp dengan `-tps` dan grid bagian 6 |
+      | `MemoryError` di bagian 7 | mengurutkan 100 juta nilai memerlukan sekitar 1 GB | periksa bagian kotak yang lebih kecil |
+
+      ## Selanjutnya
+
+      [Bab 4](04-finding-ships.ipynb) mencari kapal pada grid ini: setiap piksel laut yang berjarak lebih dari 800 m dari
+      daratan dibandingkan dengan cincin laut di sekelilingnya, dan piksel yang menonjol diubah menjadi titik.
+
+      ## Referensi
+
+      - GDAL, Raster Data Model: geotransform dan titik kontrol tanah,
+        <https://gdal.org/en/stable/user/raster_data_model.html> (dibaca 2026-12-09)
+      - GDAL, gdalwarp: `-tps`, `-order`, `-r near`, <https://gdal.org/en/stable/programs/gdalwarp.html> (dibaca 2026-12-09)
+      - Kode sumber GDAL, `alg/thinplatespline.cpp`, fungsi `VizGeorefSpline2DBase_func`: kernel spline,
+        <https://github.com/OSGeo/gdal/blob/master/alg/thinplatespline.cpp> (cabang master, dibaca 2026-12-09)
+      - GDAL, gdal_rasterize, <https://gdal.org/en/stable/programs/gdal_rasterize.html>, dan gdal_proximity,
+        <https://gdal.org/en/stable/programs/gdal_proximity.html> (dibaca 2026-12-09)
+      - EPSG:32647, WGS 84 / UTM zone 47N, basis data EPSG 13.102, <https://epsg.io/32647> (dibaca 2026-12-09)
+      - Grid peta dan perbandingan spline dengan polinomial pada citra 2026-12-07: ledger L12; mask daratan dan jarak
+        dari daratan: ledger L15 dan L16; garis pantai radar dibandingkan dengan OpenStreetMap: ledger L13; penyangga
+        800 m: ledger L17
+      - Poligon daratan: kontributor OpenStreetMap, ODbL (ledger L14), `inputs/README.md` di repositori
+
+      Contains modified Copernicus Sentinel data 2026 (ledger L64).

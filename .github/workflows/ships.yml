@@ -135,6 +135,9 @@ jobs:
               echo "committed: ${added}"
               exit 0
             fi
+            # A pull that stopped on a conflict leaves the rebase open, and every later attempt would fail on it
+            # (final audit C8): undo it, so the next attempt starts again from the run's own commit.
+            git rebase --abort 2>/dev/null || true
             sleep 15
           done
           echo "could not push the history after 3 attempts"

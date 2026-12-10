@@ -1,0 +1,240 @@
+# Bab 8, edisi Bahasa Indonesia. Build: python tools/i18n.py build 8
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch08.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 8
+source: en/08-web-map.ipynb
+comments:
+  "# noqa: E402  tools/history.py, the history of the scheduled run": "# noqa: E402  tools/history.py, riwayat eksekusi terjadwal"
+  "# everything this chapter writes goes here": "# semua yang ditulis bab ini masuk ke sini"
+  "#| fig-alt: \"Grey radar picture of the sea box, longitude 100.25 to 101.15 east and latitude 2.35 to 3.00 north: bright land in the lower left corner, a band of medium grey sea along the coast, dark calm sea in the middle and the lower right, and large bright cloud-like patches at the upper left and the upper right.\"": "#| fig-alt: \"Gambar radar abu-abu dari kotak laut, bujur 100,25 sampai 101,15 timur dan lintang 2,35 sampai 3,00 utara: daratan terang di sudut kiri bawah, pita laut abu-abu sedang di sepanjang pantai, laut tenang yang gelap di tengah dan di kanan bawah, dan bercak terang besar menyerupai awan di kiri atas dan di kanan atas.\""
+  "#| fig-alt: \"The same radar picture with the points drawn on it: about 40 green classic points spread over the strait, 7 white circles with a purple ring for recurring places, and 65 small pink points of the lower threshold, spread thinly over the whole strait, with small groups near the coast at the upper left and at the edge of the bright patch at the upper right.\"": "#| fig-alt: \"Gambar radar yang sama dengan titik-titik digambar di atasnya: sekitar 40 titik klasik hijau yang tersebar di selat, 7 lingkaran putih bercincin ungu untuk tempat yang berulang, dan 65 titik ambang lebih rendah kecil berwarna merah muda, tersebar tipis di seluruh selat, dengan kelompok-kelompok kecil dekat pantai di kiri atas dan di tepi bercak terang di kanan atas.\""
+  "# YAML 1.1 reads the key `on` as true": "# YAML 1.1 membaca kunci `on` sebagai true"
+cells:
+  - n: 0
+    en: "4c3e9019c059"
+    id: |-
+      ---
+      title: "Bab 8: Menerbitkan peta web"
+      glance:
+        build: "data peta web dari riwayat: gambar kecil sebuah citra yang ditempatkan menurut sudut-sudutnya, titik-titik kedua metode sebagai GeoJSON, penanda tempat yang berulang, dan workflow yang menerbitkan semuanya"
+        needs: "Bab 3 sudah dijalankan sekali (citra contoh pada grid UTM); tanpa kunci, tanpa internet"
+        time: "sekitar 30 detik"
+        level: "sedikit Python; perkenalan pertama dengan peta web"
+      ---
+
+      # Bab 8: Menerbitkan peta web
+
+      Riwayat dari Bab 7 terdiri atas beberapa berkas CSV dan satu folder gambar. Pembaca peta melihat hal lain: selat,
+      gambar radar dari satu citra, titik-titiknya, kalender setiap citra, dan diagram titik per citra. Bab ini mengikuti
+      alur dari yang satu ke yang lain: bagaimana gambar sebuah citra dibuat dan ditempatkan, bagaimana titik-titik menjadi
+      GeoJSON, bagaimana sebuah titik ditandai sebagai tempat yang berulang, bagaimana titik-titik kedua metode berbagi satu
+      peta, dan bagaimana situs diterbitkan setelah setiap eksekusi.
+
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - membuat gambar kecil sebuah citra yang digambar oleh peta, dan memilih ukuran pikselnya berdasarkan biayanya;
+      - menempatkan sebuah gambar di peta web menurut keempat sudutnya;
+      - menulis titik sebagai GeoJSON dan membaca berkas-berkas yang dimuat peta;
+      - menerapkan aturan yang menandai tempat yang berulang;
+      - menampilkan dua detektor di satu peta tanpa mencampuradukkannya;
+      - membaca workflow yang menerbitkan situs, dan melihat pratinjau peta di komputer Anda sendiri.
+  - n: 1
+    en: "cf4d2ed7c8b4"
+    id: |-
+      ## 1. Persiapan
+  - n: 3
+    en: "556d30c16fb5"
+    id: |-
+      ## 2. Dari apa peta dibuat
+
+      Peta adalah satu halaman web yang membaca beberapa berkas. Dua skrip membuat berkas-berkas itu, dan satu workflow
+      menerbitkannya:
+
+      | Berkas | Dibuat oleh | Isinya |
+      |---|---|---|
+      | `inputs/history/scenes.csv`, `points.csv`, `images.csv`, `images/` | eksekusi terjadwal (Bab 7) | setiap citra, titik-titik klasiknya, gambarnya |
+      | `inputs/history/low_points.csv` | ambang lebih rendah (Bab 5, bagian 9), untuk sementara dijalankan terpisah dari eksekusi harian | titik-titik dengan skor di atas 25 |
+      | `data/scenes.json` | `tools/webmap.py` | daftar citra yang ditampilkan halaman, beserta jumlahnya |
+      | `data/points/<scene>.geojson`, `data/points_low/<scene>.geojson` | `tools/webmap.py` | titik-titik satu citra, untuk setiap metode |
+      | `data/images/<scene>.webp` | disalin dari riwayat | gambar satu citra |
+      | `map/index.html`, `app.js`, `i18n.js`, `style.css` | ditulis secara manual | halaman, kodenya, dan teksnya dalam dua bahasa |
+
+      Lihat seberapa besar riwayat itu dan berapa ukuran setiap bagiannya:
+  - n: 5
+    en: "85c659df1a48"
+    id: |-
+      ## 3. Gambar kecil sebuah citra
+
+      Peta menampilkan citra radar di bawah titik-titik, agar pembaca dapat melihat apa yang dilihat detektor. Citra dari
+      Bab 3 terlalu berat untuk halaman web. `history.make_image` mengubahnya menjadi gambar abu-abu kecil: fungsi itu
+      merata-ratakan piksel ke grid yang lebih kasar dalam Web Mercator, proyeksi yang dipakai untuk menggambar peta,
+      mengubah sigma0 menjadi desibel, merentangkan -25 sampai -5 dB ke tingkat abu-abu 1 sampai 255, menyisakan 0 untuk
+      "tanpa data" dengan piksel transparan, dan menulis WebP, format yang memampatkan abu-abunya secara lossy (dengan
+      kehilangan) dan mempertahankan transparansinya tanpa kehilangan ("lossy encoding for RGB channels and lossless
+      encoding for the alpha channel", dokumentasi WebP dari Google).
+
+      Buat gambar citra contoh dari berkas Bab 3, lalu bandingkan dengan gambar yang disimpan oleh eksekusi terjadwal:
+  - n: 7
+    en: "7123710af93e"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Citra Bab 3, 10.019 kali 7.203 piksel berukuran 10 m, besarnya 233,6 MB; gambarnya
+      192,4 KB, sekitar 1.200 kali lebih kecil. Gambar itu sama persis, byte demi byte, dengan gambar yang disimpan dalam
+      riwayat untuk citra ini (dibuat dari berkas yang sama, ledger L55), dengan cakupan yang sama: langkah yang sama pada
+      data yang sama menghasilkan berkas yang sama.
+
+      Mengapa 80 m? Buat gambar itu pada tiga ukuran piksel dan bandingkan biaya masing-masing:
+  - n: 9
+    en: "3bc2cebb772b"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Setiap kali ukuran piksel dibagi dua, jumlah byte menjadi sekitar lima kali lipat:
+      35 KB pada 160 m, 192 KB pada 80 m, 1.014 KB pada 40 m. Pada 80 m, sebuah kapal 100 m kira-kira satu piksel, sehingga
+      gambar itu tidak menampilkan kapal dengan baik; itu tugas titik-titik. Gambar itu menampilkan tempat titik-titik itu
+      berada: daratan, laut tenang dan laut berombak, bercak terang. Dengan sekitar 60 citra setahun, 80 m memakan sekitar
+      12 MB gambar per tahun di repositori, dan setiap citra dimuat dengan cepat.
+
+      Lihat gambar itu sebagaimana peta akan menampilkannya (transparan di tempat yang tidak ada datanya):
+  - n: 11
+    en: "a5d06c4decd7"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Daratan adalah sudut terang di kiri bawah. Lautnya jauh dari merata: pita abu-abu di
+      sepanjang pantai, air tenang yang gelap di tengah dan di kanan bawah, dan dua bercak terang besar di kiri atas dan di
+      kanan atas. Bercak-bercak itulah yang oleh Bab 4 disebut laut terang, tempat detektor mana pun mengalami kesulitan.
+
+      ## 4. Menempatkan gambar
+
+      Peta web tidak membaca georeferensi sebuah berkas gambar. Peta itu diberi tahu di mana sudut-sudutnya harus
+      diletakkan. Peta ini memakai MapLibre, yang sumber `image`-nya menerima "`[longitude, latitude]` pairs for the image
+      corners listed in clockwise order: top left, top right, bottom right, bottom left" (MapLibre Style Specification,
+      Sources, `image`). Karena gambar itu dibuat pada Web Mercator, grid tempat peta digambar, keempat sudutnya
+      menempatkan setiap piksel dengan tepat. Berikut sudut-sudutnya sebagaimana ditulis oleh `tools/webmap.py`:
+  - n: 13
+    en: "4733877e357d"
+    id: |-
+      ## 5. Titik sebagai GeoJSON
+
+      Titik-titik dikirim ke halaman sebagai GeoJSON, format teks untuk fitur (feature) yang memiliki geometri dan
+      properti. Dalam GeoJSON, sebuah posisi ditulis bujur dulu, lalu lintang, dalam derajat desimal WGS 84: "The first two
+      elements are longitude and latitude, or easting and northing, precisely in that order" (RFC 7946, bagian 3.1.1).
+      `tools/webmap.py` menulisnya dengan 6 desimal, yang "amounts to about 10 centimeters" (RFC 7946, bagian 11.2), jauh
+      lebih halus daripada piksel 10 m.
+
+      Bangun data peta dari riwayat, ke dalam folder sementara:
+  - n: 16
+    en: "03a1dccafd7d"
+    id: |-
+      **Lihat dulu sebelum lanjut.** `scenes.json` memuat satu baris per citra: waktunya, lintasannya, jumlah titik (di
+      sini 50), berapa di antaranya yang merupakan tempat yang berulang (7), dan berapa titik yang hanya ditemukan oleh
+      ambang lebih rendah (65). Setiap titik adalah fitur GeoJSON dengan posisinya, bujur dulu, dan beberapa angka yang
+      ditampilkan popup; sekitar 190 byte per titik. Seluruh data peta, termasuk gambar-gambarnya, berukuran 5,7 MB untuk
+      29 citra.
+
+      ## 6. Tempat yang berulang
+
+      Kapal bergerak; anjungan, pelampung, atau bangunan tetap untuk menangkap ikan tidak. Peta menandai sebuah titik
+      sebagai **tempat yang berulang** bila titik-titik muncul kembali di dekatnya, menurut aturan yang ditetapkan sebelum
+      eksekusi harian dimulai (keputusan D7):
+
+      - jendela $W$ adalah 10 citra sebelumnya yang terbaru dengan arah lintasan yang sama (Bab 6, bagian 9: kedua arah
+        memandang laut dari sisi yang berlawanan);
+      - sebuah titik menghitung citra-citra $W$, ditambah citranya sendiri, yang memiliki titik dalam jarak 150 m darinya;
+      - titik itu berulang bila hitungan itu mencapai $\max(3, \lceil (|W| + 1) / 2 \rceil)$, setidaknya setengah dari
+        citra-citra itu.
+
+      Terapkan aturan itu pada citra contoh dengan `history.flag`, fungsi yang dipakai peta:
+  - n: 18
+    en: "1da99ddc4368"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Jendela itu memuat 10 citra lintasan turun sebelumnya, sehingga sebuah tempat
+      memerlukan titik di 6 dari 11 citra. Dari 50 titik, 39 tidak memiliki titik di dekatnya pada 10 citra lintasan turun
+      sebelumnya: benda yang ada di sana sekali saja, seperti kapal yang bergerak. Tujuh mencapai ambang, empat di antaranya
+      pada semua 11 citra: kemungkinan besar benda yang tidak bergerak, seperti bangunan, atau artefak terang yang berulang,
+      bukan lalu lintas yang lewat (Bab 6, bagian 7: berulang bukan bukti adanya bangunan). Hitungan ini cocok dengan
+      `scenes.json`, karena peta memakai fungsi yang sama pada riwayat yang sama.
+
+      ## 7. Dua metode di satu peta
+
+      Ambang lebih rendah dari Bab 5 (skor di atas 25, bukan 80) menemukan kembali titik-titik klasik dan masih banyak lagi.
+      Menggambar semua titiknya akan menyembunyikan metode mana yang menemukan apa, sehingga peta menggambar titik klasik
+      seperti sebelumnya dan menambahkan, dengan warnanya sendiri, hanya titik-titik ambang lebih rendah yang tidak memiliki
+      titik klasik dalam jarak 100 m (keputusan D12, D13). Hitung titik-titik itu untuk citra contoh:
+  - n: 21
+    en: "33c3d93c1d97"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Ambang lebih rendah mempertahankan 114 titik pada citra ini; 49 terletak pada titik
+      klasik, 65 baru, dan peta hanya menampilkan 65 titik itu, berwarna merah muda. Skornya berkisar dari 25 hingga 76,
+      separuhnya di bawah 41: semuanya lebih lemah daripada titik klasik mana pun, sesuai cara penyusunannya. Di tempat
+      pelabel melihat titik-titik semacam itu, Bab 6 mendapati sekitar 0,61 disebut target oleh kedua pelabel, dibanding
+      0,78 untuk titik klasik. Itulah sebabnya titik-titik itu memiliki warna sendiri dan catatan di peta: pembaca dapat
+      mematikannya, dan sebaiknya membacanya sebagai "mungkin", bukan sebagai kapal.
+
+      ## 8. Halaman
+
+      Halaman itu, `map/index.html`, memuat MapLibre dan `app.js`. Ketika pembaca memilih sebuah citra, `app.js` mengambil
+      berkas-berkas dari bagian 5 dan menyerahkannya ke peta. Baca baris-baris yang melakukannya:
+  - n: 23
+    en: "23f04b45eb56"
+    id: |-
+      Halaman yang sama melayani kedua bahasa: halaman itu membaca `lang` halaman dan mengambil kata-katanya dari
+      `i18n.js`. Citra yang ditampilkan ada di alamat setelah `#`, yaitu tanggalnya, sehingga sebuah tautan membuka peta
+      pada citra itu.
+
+      ## 9. Penerbitan
+
+      Situs, yaitu tutorial ini dan peta, diterbitkan di GitHub Pages oleh workflow-nya sendiri, `pages`. Baca kapan
+      workflow itu berjalan dan apa yang dilakukannya:
+  - n: 25
+    en: "040539750c51"
+    id: |-
+      **Lihat dulu sebelum lanjut.** `pages` berjalan setelah setiap eksekusi `ships`, apa pun hasilnya, dan setelah push
+      yang mengubah tutorial, peta, atau riwayat. Push oleh token milik eksekusi terjadwal itu sendiri tidak memulai workflow
+      apa pun (sumber keputusan G13), itulah sebabnya `pages` justru mengikuti `ships`. Job build hanya dapat membaca
+      repositori; hanya job deploy yang boleh menulis ke Pages, melalui dua action yang disediakan GitHub untuk workflow
+      kustom ("The `deploy-pages` action handles the necessary setup for deploying artifacts", GitHub Docs). Data peta
+      berukuran 5,7 MB, jauh di bawah 1 GB yang boleh ditampung sebuah situs Pages (G6).
+
+      ## 10. Melihat peta di komputer Anda sendiri
+
+      Sajikan halaman itu dengan server web kecil, bukan dengan membuka berkasnya: halaman itu mengambil berkas-berkas
+      datanya, dan itu berfungsi melalui `http://`. Dari folder teratas repositori, di terminal:
+
+      ```
+      python tools/webmap.py
+      python -m http.server 8765 --directory map
+      ```
+
+      lalu buka <http://localhost:8765>. Perintah pertama menulis `map/data/` dari riwayat (diabaikan oleh git); perintah
+      kedua menyajikan folder itu. Peta dasar (basemap) berasal dari internet, sisanya dari disk Anda. Untuk melihat
+      seluruh situs, tutorial dan peta, sebagaimana akan diterbitkan: `python tools/site.py render`, lalu sajikan `_site`
+      dengan cara yang sama.
+
+      ## Checkpoint
+  - n: 27
+    en: "e40714fe0dff"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `FileNotFoundError` untuk `utm_sigma0_VV.tif` | Bab 3 belum dijalankan, atau `config.yml` menunjuk ke tempat lain | jalankan Bab 3, atau atur `data` / `S1_DATA` |
+      | byte gambar tidak sama dengan gambar yang disimpan | pustaka GDAL atau WebP yang berbeda | bandingkan cakupan dan tampilannya; byte-nya bisa berbeda |
+      | `KeyError` untuk citra di bagian 3 | citra di `config.yml` tidak ada di riwayat | pakai citra `config.yml` sebagaimana disertakan |
+      | halaman peta kosong | dibuka sebagai berkas, tidak disajikan | sajikan seperti di bagian 10 |
+      | peta tidak memiliki peta dasar | tidak ada internet | titik dan gambar tetap tampil |
+
+      ## Selanjutnya
+
+      [Bab 9](09-keeping-it-running.ipynb) menjaganya tetap berjalan: catatan eksekusinya, pemeriksaan apakah peta
+      sudah mutakhir, batas dan kuota, memperbarui kunci, dan apa yang harus dilakukan ketika sebuah eksekusi gagal.
+
+      ## Referensi
+
+      - MapLibre Style Specification, Sources: <https://maplibre.org/maplibre-style-spec/sources/> (ledger L87)
+      - H. Butler dkk. (2016), The GeoJSON Format, RFC 7946, bagian 3.1.1, 4 dan 11.2,
+        <https://www.rfc-editor.org/rfc/rfc7946> (ledger L87)
+      - Google, WebP compression techniques, "Lossy WebP with Alpha", <https://developers.google.com/speed/webp/docs/compression>
+        (ledger L87)
+      - GitHub Docs, Using custom workflows with GitHub Pages,
+        <https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages>
+        (ledger L87); event dari token workflow (G13); batas Pages (G6): `decisions.md`, "Sources"
+      - Keputusan D7 (tempat yang berulang), D8 (satu gambar per citra), D9 (cara situs diterbitkan), D12 dan D13 (kedua
+        metode di peta); ledger L55 sampai L57, L86; bab ini: ledger L87

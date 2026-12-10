@@ -1,0 +1,248 @@
+# Bab 7, edisi Bahasa Indonesia. Build: python tools/i18n.py build 7
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch07.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 7
+source: en/07-every-day.ipynb
+comments:
+  "# noqa: E402  tools/history.py, the history of the scheduled run": "# noqa: E402  tools/history.py, riwayat eksekusi terjadwal"
+  "# noqa: E402  tools/calibrate.py, steps 2 to 4": "# noqa: E402  tools/calibrate.py, langkah 2 sampai 4"
+  "# YAML 1.1 reads the key `on` as the value true": "# YAML 1.1 membaca kunci `on` sebagai nilai true"
+  "# h, the latest publication of the 11 scenes (ledger L49)": "# jam, publikasi paling lambat dari 11 citra (ledger L49)"
+  "#| fig-alt: \"Two horizontal bar charts of the 13 steps of one scene on the runner. Left, seconds: the four calibration steps take 20 to 25 s each, the four georeferencing steps 6 to 8 s, detection 16 s, points 5 s, the land steps under 3 s. Right, the work folder after each step grows from 334 MB to 2,428 MB, mostly during calibration and georeferencing.\"": "#| fig-alt: \"Dua diagram batang horizontal dari 13 langkah satu citra di runner. Kiri, detik: keempat langkah kalibrasi masing-masing memakan 20 sampai 25 detik, keempat langkah georeferensi 6 sampai 8 detik, deteksi 16 detik, titik 5 detik, langkah-langkah daratan di bawah 3 detik. Kanan, folder kerja setelah setiap langkah bertambah dari 334 MB menjadi 2.428 MB, sebagian besar selama kalibrasi dan georeferensi.\""
+  "#| fig-alt: \"Bar chart of points per scene against date, June to December 2026: ascending (blue) and descending (orange) scenes alternating every 5.5 to 7 days, with gaps of 12 days in June and October; 38 to 134 points each, the largest the ascending scene of 2026-11-07.\"": "#| fig-alt: \"Diagram batang jumlah titik per citra menurut tanggal, Juni sampai Desember 2026: citra lintasan naik (biru) dan turun (oranye) bergantian setiap 5,5 sampai 7 hari, dengan jeda 12 hari pada Juni dan Oktober; masing-masing 38 sampai 134 titik, yang terbesar adalah citra lintasan naik 2026-11-07.\""
+cells:
+  - n: 0
+    en: "42054f6245f5"
+    id: |-
+      ---
+      title: "Bab 7: Pemrosesan otomatis harian"
+      glance:
+        build: "pemahaman tentang eksekusi terjadwal: kapan ia dimulai dan mengapa pada waktu itu, bagaimana ia tahu sebuah citra itu baru, mengapa ia hanya membaca seperempat dari setiap citra, berapa biaya satu citra di runner, dan apa yang disimpannya"
+        needs: "Bab 1 sudah dijalankan sekali (zip citra contoh); koneksi internet; tanpa kunci S3"
+        time: "sekitar 20 detik"
+        level: "sedikit Python; perkenalan pertama dengan GitHub Actions"
+      ---
+
+      # Bab 7: Pemrosesan otomatis harian
+
+      Bab 1 sampai 4 menjalankan setiap langkah secara manual, pada satu citra. Peta memerlukan setiap citra, segera
+      setelah citra itu ada di arsip, tanpa ada yang menekan tombol. Bab ini mengikuti eksekusi terjadwal yang melakukannya:
+      sebuah workflow di GitHub Actions yang dimulai dua kali sehari, menanyakan citra baru ke katalog, hanya membaca kotak
+      laut dari setiap citra melalui jaringan, menjalankan langkah-langkah yang sama seperti Bab 2 sampai 4, dan
+      meng-commit titik-titiknya ke repositori.
+
+      Tidak ada bagian di sini yang memerlukan kunci penyimpanan objek: bab ini membaca katalog, berkas workflow, riwayat
+      di repositori, dan satu catatan dari sebuah eksekusi di runner GitHub.
+
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - memilih waktu-waktu sebuah jadwal berdasarkan kapan citra diambil dan kapan citra sampai di katalog;
+      - menjelaskan apa yang membuat sebuah citra "baru", dan melihat apa yang akan diambil sebuah eksekusi tanpa
+        menjalankannya;
+      - mengukur seberapa banyak bagian citra yang diperlukan kotak laut, dari tile (petak) berkas citra;
+      - membaca berkas workflow dan menyebutkan langkah mana yang mendapat secret mana;
+      - membaca riwayat yang disimpan oleh eksekusi itu, dan catatan tentang biaya satu citra.
+  - n: 1
+    en: "cf4d2ed7c8b4"
+    id: |-
+      ## 1. Persiapan
+  - n: 3
+    en: "fd8017c65b59"
+    id: |-
+      ## 2. Apa yang dilakukan satu eksekusi
+
+      Workflow memanggil satu skrip, `tools/run.py`, skrip yang sama dengan yang berjalan di komputer Anda. Untuk setiap
+      citra baru, skrip itu melakukan apa yang dilakukan Bab 1 sampai 4 secara manual:
+
+      | Langkah | Apa | Bab |
+      |---|---|---|
+      | 1 | cari citra di atas kotak di katalog, pertahankan yang lebih baru daripada riwayat | 1 |
+      | 2 sampai 4 | baca kotak laut VV dan VH melalui jaringan, kalibrasi, dengan derau dihapus dan dipertahankan | 2 |
+      | 5, 6 | tempatkan pada grid UTM, mask daratan, ukur jarak dari daratan | 3 |
+      | 8, 9 | skor, objek, titik, bayangan palsu dibuang | 4 |
+      | setelah 9 | beri penanda pada titik di tempat yang berulang, tambahkan citra dan titik-titiknya ke riwayat, simpan gambar 80 m | bab ini, 8 |
+
+      (Langkah 7, filter speckle, tidak dipakai: Bab 4 bekerja pada citra yang tidak difilter.) Langkah-langkah detektor
+      dibekukan: sebelum hal lain, eksekusi itu memeriksa bahwa `tools/calibrate.py`, `detect.py`, `points.py` dan empat
+      berkas lain sama, di luar perbedaan akhir baris (line ending), dengan yang diuji pada lima citra uji
+      (`checks/M2_frozen.json`), dan berhenti bila ada satu yang tidak.
+
+      ## 3. Kapan menjalankan
+
+      Sebuah citra baru berguna setelah citra itu ada di katalog. Di atas kotak ini satelit lewat pada dua waktu dalam
+      sehari: ketika terbang ke utara (naik) dan ketika terbang ke selatan (turun). Baca waktunya dari riwayat:
+  - n: 5
+    en: "b06479ee41cb"
+    id: |-
+      Sebuah citra sampai di katalog beberapa jam setelah diambil. Untuk 11 citra di atas kotak dari Oktober sampai
+      Desember 2026, waktu `published` di katalog adalah 3,3 sampai 5,6 jam setelah akuisisi (ledger L49). Dengan yang
+      paling lambat di antaranya, jadwal harus dimulai setelah citra-citra dari setiap lintasan masuk. Jadwal workflow
+      adalah ekspresi **cron**, lima kolom: menit, jam, hari dalam bulan, bulan, hari dalam minggu, dalam UTC. Baca dari
+      berkas workflow:
+  - n: 7
+    en: "b1625d809ff3"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Setiap citra lintasan naik sejauh ini diambil sekitar pukul 11.34 UTC dan setiap
+      citra lintasan turun sekitar pukul 23.04 UTC. Dengan publikasi paling lambat yang teramati, citra lintasan naik sudah
+      ada di katalog sekitar pukul 17.10 UTC dan citra lintasan turun sekitar pukul 04.40 UTC keesokan paginya. Eksekusi pada
+      pukul 18.23 dan 06.23 UTC datang 1,2 dan 1,7 jam setelahnya: cukup awal sehingga peta menyusul lintasan dalam waktu
+      kurang dari sehari, cukup lambat sehingga publikasi yang lambat masih tertangkap. Citra yang dipublikasikan lebih
+      lambat dari itu tidak hilang: eksekusi berikutnya, dua belas jam kemudian, mengambilnya.
+
+      Dua fakta lain menentukan menitnya. GitHub menunda eksekusi terjadwal pada saat beban tinggi, termasuk "the start of
+      every hour", dan dapat membuang job yang sedang mengantre (decisions.md, sumber G4); menit ke-23 setelah jam penuh
+      menghindari saat tersibuk. Dan di repositori publik, jadwal dimatikan setelah 60 hari tanpa aktivitas di repositori
+      (sumber G5); commit riwayat yang dibuat oleh eksekusi itu sendiri adalah semacam aktivitas, tetapi apa yang dihitung
+      sebagai aktivitas tidak didefinisikan di halaman itu.
+
+      ## 4. Adakah yang baru?
+
+      Langkah 1 menanyakan ke katalog, yang tidak memerlukan akun, citra-citra di atas kotak dalam 40 hari terakhir, dan
+      mempertahankan yang lebih baru daripada citra terbaru di riwayat. `--dry-run` berhenti di situ, sehingga Anda dapat
+      melihat apa yang akan diambil sebuah eksekusi tanpa membaca citra apa pun:
+  - n: 9
+    en: "399155c1969a"
+    id: |-
+      Sekarang anggap citra terbaru tidak pernah diproses: salin riwayat tanpa citra terakhirnya, lalu tanyakan lagi.
+  - n: 11
+    en: "8dd0d3471378"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Dengan riwayat yang sebenarnya, eksekusi itu menemukan 7 citra dari 40 hari terakhir,
+      tidak satu pun lebih baru daripada citra terbaru di riwayat, dan berhenti dengan kode keluar (exit code) 0: tidak ada
+      yang perlu dikerjakan, dan tidak ada yang dibaca. Dengan citra terbaru, 2026-12-07, dihilangkan dari salinan,
+      pencarian yang sama menyebutnya sebagai citra yang akan diproses. "Baru" berarti lebih baru daripada citra terbaru
+      di riwayat, bukan "tidak ada di dalamnya": citra lama yang tidak pernah diproses tidak diambil dengan sendirinya;
+      citra itu harus disebutkan dengan `--id`.
+
+      Sebuah eksekusi mengambil paling banyak tiga citra, yang terlama lebih dulu. Bila satu gagal, eksekusi itu berhenti dengan
+      kode keluar 1, dan citra-citra sesudahnya menunggu eksekusi berikutnya: riwayat hanya pernah bertambah dengan citra
+      yang diproses sepenuhnya, sehingga tidak ada yang terlewat.
+
+      ## 5. Hanya membaca kotak
+
+      Bab 1 mengunduh seluruh zip, sekitar 1,2 GB. Eksekusi terjadwal tidak melakukannya: ia membaca berkas citra di
+      tempatnya, di penyimpanan objek arsip, melalui `/vsis3/` milik GDAL (keputusan D2). Itu hanya menghemat sesuatu
+      karena berkas citranya adalah **Cloud Optimized GeoTIFF**: citra dipotong menjadi tile (petak), dan header berkas
+      menyebutkan di mana setiap tile dimulai dan berapa panjangnya, sehingga pembaca dapat mengambil hanya tile yang
+      diperlukannya. GDAL menampilkan tabel itu; buka berkas citra VV dari citra contoh, di dalam zip Bab 1:
+  - n: 13
+    en: "d8d3b325ca5e"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Citranya berukuran 25.297 kali 16.790 piksel, disimpan dalam 425 tile berukuran
+      1.024 kali 1.024. Jendela kotak menyentuh 120 di antaranya pada setiap polarisasi. Untuk VV dan VH bersama-sama,
+      itu 225 MB, 19% dari zip yang berukuran 1.176 MB.
+
+      Di runner, berkas yang sama dibuka sebagai `/vsis3/eodata/Sentinel-1/...`, bukan `/vsizip/...`, dengan kedua kunci
+      S3 di variabel lingkungan; `tools/calibrate.py` tidak berubah. Ketika ini diukur melalui jaringan untuk citra
+      2026-12-07, membaca dan mengalibrasi kotak satu kali memindahkan 277 MB dalam 136 permintaan, 23% dari zip,
+      dibanding unduhan seluruh 1.185 MB (ledger L11, keputusan D2). Itu lebih banyak daripada tile di atas, yang berasal
+      dari citra lain; header berkas dan berkas anotasi produk, yang ikut dibaca, kemungkinan merupakan sebagian dari
+      selisihnya, tidak dirinci. Eksekusi itu membaca setiap polarisasi dua kali, dengan derau dihapus dan dipertahankan:
+      552 MB dalam 276 permintaan di runner (ledger L52).
+
+      ## 6. Satu citra di runner
+
+      Eksekusi itu menulis catatan untuk setiap citra: waktu setiap langkah, ukuran folder kerjanya setelah langkah itu, dan
+      ruang disk yang masih kosong. Berikut catatan dari kode eksekusi terjadwal yang pertama kali berjalan di runner GitHub,
+      untuk citra 2026-11-01 (eksekusi 48268044136, ledger L52), yang disimpan di repositori:
+  - n: 16
+    en: "32fc5eb84200"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Citra itu memakan 142 detik. Hampir dua pertiganya (91 detik) adalah keempat langkah
+      kalibrasi, yang membaca melalui jaringan; detektornya sendiri memakan 16 detik. Folder kerja tumbuh hingga 2,4 GB, yang
+      muat di runner dengan sisa 9,6 GB, dan dibuang ketika job selesai: hanya riwayat yang disimpan. Catatan itu tidak
+      memuat angka jaringan; log eksekusi itu memuatnya, dan untuk citra ini keempat langkah kalibrasi membaca 552 MB dalam
+      276 permintaan (ledger L52), lebih banyak daripada tile di bagian 5 karena setiap berkas citra dibaca dua kali,
+      dengan derau dihapus dan dipertahankan.
+
+      ## 7. Berkas workflow
+
+      Workflow adalah berkas YAML di `.github/workflows/`. Baca bagian-bagian yang penting, dari berkas itu sendiri:
+  - n: 18
+    en: "316e90f25809"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Workflow dimulai menurut jadwal atau secara manual (`workflow_dispatch`), boleh
+      menulis ke isi repositori dan tidak ke hal lain, dan tidak pernah berjalan dua kali sekaligus
+      (`cancel-in-progress: false` membiarkan eksekusi yang sedang berlangsung selesai). Hanya dua langkah yang melihat kunci
+      S3: langkah yang menjalankan pipeline dan langkah yang memeriksa bahwa tidak ada catatan yang memuatnya. Hanya
+      langkah commit yang mendapat token yang dapat melakukan push.
+
+      Aturan di baliknya ada di komentar di bagian atas berkas. Secret dibaca melalui konteks `secrets`, dan GitHub tidak
+      meneruskannya ke eksekusi yang dimulai dari fork milik orang lain; `pull_request_target`, yang akan meneruskannya,
+      tidak dipakai (sumber G9). Checkout tidak menyimpan token, sehingga langkah yang menjalankan pipeline tidak dapat
+      melakukan push. Sebelum apa pun diunggah atau di-commit, sebuah langkah mencari kedua kunci itu di setiap catatan
+      dan di log, dan berhenti bila menemukan salah satunya. Dan commit yang dibuat dengan token milik workflow itu
+      sendiri tidak memulai workflow lain (sumber G13), itulah sebabnya situs dibangun ulang oleh workflow terpisah yang
+      mengikuti workflow ini, bukan oleh commit tersebut.
+
+      ## 8. Apa yang disimpan eksekusi itu
+
+      Riwayat terdiri atas tiga berkas CSV dan satu folder gambar, yang di-commit ke `main` oleh eksekusi itu (keputusan D5,
+      D8):
+  - n: 21
+    en: "130116509e65"
+    id: |-
+      **Lihat dulu sebelum lanjut.** 29 citra sejauh ini, 2.014 titik, sekitar 140 byte per titik: dengan sekitar 60
+      citra setahun, tabel-tabelnya bertambah jauh di bawah satu megabyte per tahun; gambar-gambarnya, masing-masing
+      sekitar 180 KB, merupakan sebagian besar ukurannya: sekitar 11 MB setahun (Bab 9 mengukurnya bersama titik-titik
+      ambang lebih rendah). Eksekusi terjadwal dimulai pada 2026-12-09. Sebelum itu, citra-citra November dan
+      Desember diproses secara manual (ledger L36, L46, L52), dan citra Juni sampai Oktober ditambahkan kemudian, satu
+      per satu dengan
+      `tools/run.py --id <scene> --days 200 --add-to-history`, langkah-langkah beku yang sama (ledger L83).
+
+      Setiap titik juga mendapat penanda bila terletak di tempat yang berulang: dengan $W$ 10 citra sebelumnya yang
+      terbaru dengan arah lintasan yang sama, sebuah titik diberi penanda bila setidaknya 3 dari citra-citra $W$ dan citra
+      baru, dan setidaknya setengah dari $|W| + 1$ dibulatkan ke atas, memiliki titik dalam jarak 150 m darinya
+      (keputusan D7, `tools/history.py`). Aturan ini ditetapkan lebih dulu dan hanya menandai titik; Bab 6 mengukur
+      bagaimana tempat-tempat seperti itu dinilai. Peta Bab 8 menampilkan penanda tersebut.
+
+      ## 9. Eksekusi yang sudah berlangsung
+
+      GitHub menyimpan catatan setiap eksekusi workflow. Di repositori publik, daftarnya dapat dibaca tanpa akun:
+  - n: 23
+    en: "06bfb2c7e39e"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Pada saat penulisan, setiap eksekusi dimulai secara manual, selama workflow sedang
+      diuji; jadwal dimulai pukul 18.23 UTC pada 2026-12-09. Satu-satunya kegagalan adalah eksekusi 2026-11-01: citranya
+      diproses dan di-commit, tetapi langkah commit berakhir dengan kode keluar 1 di login shell; perbaikannya ada di
+      ledger L52 dan diperiksa pada eksekusi berikutnya (L53). Jalankan lagi nanti dan daftar itu akan memuat eksekusi
+      terjadwal.
+
+      ## 10. Menjalankannya di salinan Anda sendiri
+
+      Untuk menjalankan workflow yang sama di salinan repositori:
+
+      1. Jadikan salinan itu (fork atau repositori baru) publik, agar eksekusinya tidak berbiaya (sumber G3).
+      2. Buat kunci S3 untuk Copernicus Data Space Ecosystem, dan tambahkan sebagai repository secret bernama
+         `CDSE_S3_ACCESS_KEY` dan `CDSE_S3_SECRET_KEY` (Settings, Secrets and variables, Actions). Kunci itu kedaluwarsa
+         pada tanggal yang dipilih saat dibuat; Bab 9 membahas cara memperbaruinya.
+      3. Mulai workflow sekali secara manual (Actions, ships, Run workflow), dengan kolom citra dibiarkan kosong, lalu
+         baca log-nya.
+      4. Kosongkan `inputs/history/` terlebih dahulu bila Anda ingin salinan Anda memulai riwayatnya sendiri; bila tidak,
+         salinan itu melanjutkan riwayat ini.
+
+      ## Checkpoint
+  - n: 25
+    en: "2ec2be7a9974"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | dry run mengatakan "nothing new" | tidak ada citra yang lebih baru daripada riwayat dalam 40 hari terakhir | wajar di antara dua lintasan; lihat bagian 3 |
+      | dry run gagal di langkah 1 | katalog tidak dapat dijangkau | periksa koneksi; eksekusi itu mencoba empat kali |
+      | `FileNotFoundError` untuk zip di bagian 5 | Bab 1 belum dijalankan, atau `config.yml` menunjuk ke tempat lain | jalankan Bab 1, atau atur `data` / `S1_DATA` |
+      | bagian 9 mencetak "could not reach GitHub" | tidak ada koneksi, atau batas per jam untuk permintaan tanpa akun | coba lagi nanti |
+      | eksekusi terjadwal tidak dimulai | GitHub menunda atau membuangnya, atau mematikan jadwal setelah 60 hari tanpa aktivitas | Actions, ships: "Enable workflow", atau mulai secara manual |
+
+      ## Selanjutnya
+
+      [Bab 8](08-web-map.ipynb) mengubah riwayat menjadi peta web: gambar setiap citra, titik-titiknya, tempat yang
+      berulang, dan titik-titik kedua metode.
+
+      ## Referensi
+
+      - Copernicus Data Space Ecosystem, katalog dan akses S3: keputusan D1, D2; ledger L11, L49
+      - Dokumentasi GitHub Actions: jadwal (G4, G5), secret (G9), runner dan biaya (G1, G3), event yang dibuat oleh token
+        workflow (G13); alamat dan tanggal yang dibaca ada di `decisions.md`, "Sources"
+      - Eksekusi workflow: ledger L46 sampai L53; riwayat: keputusan D5, D7, D8, ledger L50, L51, L55; bab ini: ledger L79

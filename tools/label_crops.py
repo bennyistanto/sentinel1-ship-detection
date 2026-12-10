@@ -12,6 +12,9 @@ Every crop is drawn the same way as the tiles of `label_tiles.py`: VV (dB -30 to
 --size pixels across (default 60, 600 m) enlarged --zoom times, with red ticks on the margins at the central
 200 m cell. The question for each crop: is there a target in the central cell? Answer target, uncertain or nothing.
 
+--points names the point file in each scene folder (default targets.gpkg, layer targets), and --tag is added to the
+seeds of the decoys and of the order, so a second test draws other decoys (default empty: the crops of M2, unchanged).
+
 Writes `crops_NN.png` (numbered C1..CN) and `key.csv` (crop, scene, kind point or decoy, fid, x, y): the key is not
 to be opened by a labeller.
 """
@@ -73,6 +76,8 @@ def main() -> None:
     ap.add_argument("--per-sheet", type=int, default=12)
     ap.add_argument("--cols", type=int, default=3)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--points", default="targets.gpkg")
+    ap.add_argument("--tag", default="")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -80,7 +85,7 @@ def main() -> None:
     items = []  # (scene, kind, fid, x, y)
     for s in a.scenes:
         d = Path(a.dir.format(scene=s))
-        src = ogr.Open(str(d / "targets.gpkg"))  # keep the dataset referenced while its layer is read
+        src = ogr.Open(str(d / a.points))  # keep the dataset referenced while its layer is read
         pts = [(f.GetFID(), float(f.GetField("x")), float(f.GetField("y")))
                for f in src.GetLayerByName("targets")]
         src = None
@@ -88,7 +93,7 @@ def main() -> None:
         ds = gdal.Open(str(d / "utm_sigma0_VV.tif"))
         gt = ds.GetGeoTransform()
         dist = gdal.Open(str(d / "distance.tif")).ReadAsArray()
-        rng = np.random.default_rng(seed_of(s + " decoys"))
+        rng = np.random.default_rng(seed_of(s + " decoys" + a.tag))
         band = ds.GetRasterBand(1)
         got = 0
         while got < len(pts):
@@ -99,7 +104,7 @@ def main() -> None:
             items.append((s, "decoy", -got, gt[0] + (c + 0.5) * gt[1], gt[3] + (r + 0.5) * gt[5]))
         print(f"{s}: {len(pts)} points, {got} decoys")
 
-    order = np.random.default_rng(seed_of(" ".join(a.scenes) + " crops")).permutation(len(items))
+    order = np.random.default_rng(seed_of(" ".join(a.scenes) + " crops" + a.tag)).permutation(len(items))
     items = [items[i] for i in order]
     with open(out / "key.csv", "w", newline="") as f:
         w = csv.writer(f)

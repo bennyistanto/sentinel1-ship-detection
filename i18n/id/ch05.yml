@@ -1,0 +1,371 @@
+# Bab 5, edisi Bahasa Indonesia. Build: python tools/i18n.py build 5
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch05.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 5
+source: en/05-machine-learning.ipynb
+comments:
+  "# noqa: E402  tools/detect.py, step 8": "# noqa: E402  tools/detect.py, langkah 8"
+  "# noqa: E402  tools/ml_candidates.py, candidates and their features": "# noqa: E402  tools/ml_candidates.py, kandidat dan ukurannya"
+  "# noqa: E402  tools/points.py, step 9": "# noqa: E402  tools/points.py, langkah 9"
+  "# noqa: E402  tools/score_m2.py, the matching rule of the test scenes": "# noqa: E402  tools/score_m2.py, aturan pencocokan citra uji"
+  "# the date of the scene, as in the label folders": "# tanggal citra, seperti pada folder label"
+  "#| fig-alt: \"Scatter plot of 1,040 candidates from the random tiles: best score on a log scale across, contrast in VH up. Grey points, labelled nothing, form a dense cloud at scores of 10 to about 80 and contrasts of 1 to 8 dB. Red points, labelled target, run from inside that cloud up to scores of millions and contrasts near 40 dB. A dashed line at a score of 80 has only red points to its right; about twenty red points lie left of it, some inside the grey cloud and some above it.\"": "#| fig-alt: \"Diagram sebar 1.040 kandidat dari petak acak: skor terbaik pada skala logaritmik di sumbu mendatar, kontras di VH di sumbu tegak. Titik abu-abu, berlabel nothing, membentuk awan padat pada skor 10 hingga sekitar 80 dan kontras 1 hingga 8 dB. Titik merah, berlabel target, membentang dari dalam awan itu hingga skor jutaan dan kontras mendekati 40 dB. Garis putus-putus pada skor 80 hanya memiliki titik merah di sebelah kanannya; sekitar dua puluh titik merah terletak di sebelah kirinya, sebagian di dalam awan abu-abu dan sebagian di atasnya.\""
+  "\"\"\"The tiles, the targets either labeller marked and the targets both marked, for scene s.\"\"\"": "\"\"\"Petak, target yang ditandai salah satu pelabel, dan target yang ditandai keduanya, untuk citra s.\"\"\""
+  "# the score p from the forest that did not see that scene": "# skor p dari random forest yang tidak melihat citra itu"
+  "# one tile is 4 km2; 100 tiles per scene": "# satu petak 4 km2; 100 petak per citra"
+  "# the score of each table row": "# skor setiap baris tabel"
+  "# as many as the forest kept on this scene": "# sebanyak yang dipertahankan random forest pada citra ini"
+  "# the n brightest by score": "# n yang paling terang menurut skor"
+  "#| fig-alt: \"Line chart of the share of targets found, from 0.6 to 1, against the number of kept candidates labelled nothing, for the forest with thresholds 0.95 to 0.05 (blue) and for the score alone with thresholds 80 down to 12 (grey, dashed). Both rise steeply and lie on each other up to about 0.92; the forest reaches 1.0 at 29 candidates labelled nothing, the score at 83, and the score's last point lies at 353. The forest's threshold 0.5 is circled at 9 and 0.94; a red square for the classic detector sits at 0 and 0.67.\"": "#| fig-alt: \"Grafik garis proporsi target yang ditemukan, dari 0,6 hingga 1, terhadap jumlah kandidat yang dipertahankan dan berlabel nothing, untuk random forest dengan ambang 0,95 hingga 0,05 (biru) dan untuk skor saja dengan ambang 80 turun hingga 12 (abu-abu, putus-putus). Keduanya naik tajam dan saling berimpit hingga sekitar 0,92; random forest mencapai 1,0 pada 29 kandidat berlabel nothing, skor pada 83, dan titik terakhir skor terletak pada 353. Ambang 0,5 random forest dilingkari pada 9 dan 0,94; sebuah persegi merah untuk detektor klasik berada pada 0 dan 0,67.\""
+  "# the score alone, with lower thresholds": "# skor saja, dengan ambang lebih rendah"
+  "# noqa: E402  tools/low_detect.py, the lower threshold on a scene folder": "# noqa: E402  tools/low_detect.py, ambang lebih rendah pada folder citra"
+  "#| fig-alt: \"The sea box in VV with two sets of points. 48 red circles, the candidates above a score of 80, each with a cyan dot inside. 114 cyan dots, the points of the lower threshold, spread thinly over the whole box, with a cluster at the edge of the bright patch by the coast in the north-west and a short row in the east.\"": "#| fig-alt: \"Kotak laut dalam VV dengan dua kelompok titik. 48 lingkaran merah, kandidat dengan skor di atas 80, masing-masing dengan titik sian di dalamnya. 114 titik sian, titik ambang lebih rendah, tersebar tipis di seluruh kotak, dengan sekelompok titik di tepi bercak terang di dekat pantai di barat laut dan sebuah deret pendek di timur.\""
+cells:
+  - n: 0
+    en: "7d523863174f"
+    id: |-
+      ---
+      title: "Bab 5: Pembelajaran mesin dan ambang lebih rendah"
+      glance:
+        build: "sebuah random forest yang memutuskan kandidat lemah mana yang dipertahankan, diuji pada citra yang tidak dipakai untuk melatihnya dan dibandingkan dengan skor saja; hasilnya tidak lebih baik, sehingga detektor kedua seri ini adalah skor dengan ambang lebih rendah, z di atas 25"
+        needs: "Bab 4 sudah dijalankan sekali; scikit-learn"
+        time: "sekitar dua setengah menit (sebagian besar untuk skor dan kandidat di bagian 2)"
+        level: "sedikit Python; tidak perlu pengetahuan pembelajaran mesin sebelumnya"
+      ---
+
+      # Bab 5: Pembelajaran mesin dan ambang lebih rendah
+
+      Detektor klasik Bab 4 mempertahankan sebuah objek bila skornya mencapai 80. Pada lima citra uji Bab 4, para
+      pelabel menemukan 36 target di 500 petak acak laut, dan detektor klasik menemukan sekitar dua pertiganya; target
+      yang terlewat memiliki skor di bawah ambangnya (ledger L36, L38). Menurunkan ambang akan menemukan target-target itu,
+      tetapi juga banyak hal lain: bintik-bintik laut, potongan bercak terang. Dapatkah sebuah pengklasifikasi yang melihat
+      beberapa ukuran dari setiap objek mempertahankan target dan membuang sisanya dengan lebih baik daripada skor saja?
+      Bagian 7 mengujinya: pada label-label ini, hasilnya tidak lebih baik secara terukur. Jadi detektor kedua seri ini,
+      yang ada di peta, adalah yang paling sederhana: skor Bab 4 dengan ambang lebih rendah (bagian 9).
+
+      Bab ini menambahkan langkah kedua. Skor dengan ambang rendah mengusulkan **kandidat**; sebuah **pengklasifikasi**
+      melihat beberapa ukuran dari setiap kandidat dan memutuskan mana yang dipertahankan. Sebuah survei deteksi target SAR
+      menggambarkan pembagian ini: sebuah detektor, "also known as prescreener", diikuti sebuah "low-level classifier
+      (LLC, also known as discriminator)" (El-Darymli dkk. 2013, hlm. 071598-1). Di sini diskriminator itu dipelajari
+      dari contoh, dengan random forest, lalu dibandingkan dengan cara tanpa diskriminator itu.
+
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - mengubah skor Bab 4 menjadi kandidat, dan menggambarkan setiap kandidat dengan beberapa ukuran;
+      - menyusun tabel pelatihan dari label yang dibuat sebelum semua ini, dan menyatakan apa yang diklaim oleh label itu;
+      - melatih random forest, menjelaskan arti keluarannya, dan mengapa keluaran itu sebuah skor, bukan probabilitas;
+      - mengujinya secara jujur, pada citra yang tidak dipakai untuk melatihnya, dibandingkan dengan detektor klasik dan
+        dengan alternatif paling sederhana, yaitu skor saja dengan ambang lebih rendah;
+      - membandingkan sebuah model dengan alternatif paling sederhana, sebuah baseline, dan meninggalkan model itu bila
+        tidak mengunggulinya;
+      - menyatakan apa yang diperoleh ambang lebih rendah, apa konsekuensinya, dan apa yang masih belum diketahui.
+  - n: 1
+    en: "b23b182feeba"
+    id: |-
+      ## 1. Persiapan
+
+      **Sebelum menjalankan** bab ini, jalankan Bab 4 sekali (dan dengan demikian juga Bab 2 dan 3). Tabel pelatihan,
+      `inputs/ml/training.csv`, sudah ada di repositori: tabel itu disusun dari lima citra uji oleh
+      `tools/ml_candidates.py`, dan bagian 4 memeriksa baris-baris citra bab ini terhadapnya. Bab ini memerlukan
+      scikit-learn, yang tercantum di `environment.yml`.
+  - n: 3
+    en: "d9eb609b299a"
+    id: |-
+      ## 2. Kandidat
+
+      Hitung lagi skor Bab 4, dengan pengaturan yang sama, dan pertahankan setiap objek yang skornya melewati 10, bukan
+      80. Objek dikelompokkan seperti pada Bab 4: piksel di atas 10 yang memuat sebuah piksel di atas ambang kandidat,
+      digabungkan dalam jarak 100 m.
+
+      **Sel lambat:** sekitar satu setengah menit di komputer penulis.
+  - n: 5
+    en: "b41ea22b9925"
+    id: |-
+      Setiap kandidat digambarkan dengan 13 ukuran, `ml_candidates.FEATURES`:
+
+      | Ukuran | Artinya |
+      |---|---|
+      | `log10_max_z` | skor terbaik objek, sebagai pangkat dari 10 |
+      | `pixels`, `length_m`, `width_m` | dimensinya, seperti pada Bab 4, bagian 7 |
+      | `peak_vv_db`, `peak_vh_db`, `mean_vv_db`, `mean_vh_db` | σ⁰ paling terang dan σ⁰ rata-ratanya, derau dihapus |
+      | `sea_vv_db`, `sea_vh_db` | median σ⁰ laut di cincin Bab 4 di sekelilingnya, derau dipertahankan |
+      | `contrast_vv_db`, `contrast_vh_db` | piksel paling terangnya, derau dipertahankan, dikurangi median tersebut |
+      | `distance_km` | jaraknya dari daratan, paling jauh 10 km |
+
+      Tidak satu pun yang baru: masing-masing adalah angka yang juga akan ditimbang oleh seseorang yang melihat kandidat
+      itu, seperti seberapa jauh lebih terang kandidat itu dibanding lautnya sendiri, pada setiap polarisasi, dan seberapa
+      besar. Berikut tiga kandidat, tiga yang pertama dalam tabel:
+  - n: 7
+    en: "e8d8075a647e"
+    id: |-
+      ## 3. Label
+
+      Sebuah pengklasifikasi belajar dari contoh yang jawabannya diketahui. Contoh di sini adalah label yang dibuat untuk
+      citra uji sebelum detektor dijalankan pada citra-citra itu, oleh dua pelabel yang bekerja terpisah, mengikuti
+      protokol tertulis (`checks/M2_labelling.md`). Sebuah label hanya menyatakan bahwa
+      "sebuah target terang yang kompak menonjol dari laut di sekitarnya": kapal, perahu, pelampung, atau bangunan tetap
+      tidak dapat dibedakan dalam satu citra radar. Ada dua jenis:
+
+      - **Petak acak.** 100 petak berukuran 2 kali 2 km per citra, diambil secara acak, tempat para pelabel menandai
+        setiap target yang dapat mereka lihat, sebagai `target` atau `uncertain` (ledger L34, L35). Di dalam sebuah petak,
+        sebuah kandidat bernilai **1** bila terletak di sel tanda `target` dari salah satu pelabel atau di sel di
+        sebelahnya, bernilai **0** bila tidak dekat dengan tanda apa pun, dan tidak diikutkan bila hanya dekat dengan
+        tanda `uncertain`. Petaknya acak, tetapi hanya petak yang sebagian besar berupa laut terbuka (setidaknya 90% laut
+        di luar penyangga 800 m) yang diambil, dan kandidat yang dekat dengan tanda `uncertain` tidak diikutkan: angka-angka
+        0 merupakan sampel yang adil dari apa yang diloloskan oleh ambang rendah di laut terbuka yang tenang, tetapi kurang
+        adil di bercak terang dan di dekat pantai.
+      - **Potongan citra dari titik klasik.** Setiap titik dari 346 titik detektor klasik ditunjukkan kepada dua pelabel,
+        yaitu pelabel kedua dari petak dan seorang pelabel baru sebagai pengganti pelabel pertama, yang sudah melihat hasil
+        deteksi, dicampur dengan tempat acak dalam jumlah yang sama, tanpa memberi tahu mana yang mana (ledger L37). Di
+        luar petak, sebuah titik bernilai 1 bila keduanya menyebutnya `target`, dan 0 bila salah satunya menyebutnya
+        `nothing`.
+
+      `tools/ml_candidates.py --build` menerapkan aturan-aturan ini pada kandidat dari kelima citra dan menuliskan
+      hasilnya:
+  - n: 9
+    en: "1149a19fd4d1"
+    id: |-
+      ## 4. Apakah tabel cocok dengan citra ini?
+
+      Tabel disusun dari berkas hasil eksekusi yang dibekukan pada setiap citra uji. Bab ini menghitung kandidat citranya sendiri dari berkas
+      Bab 2 dan 3. Bila keduanya benar, baris-baris citra ini harus memuat angka yang sama:
+  - n: 11
+    en: "94cdc9459c20"
+    id: |-
+      ## 5. Apa yang memisahkan mereka?
+
+      Sebelum pelatihan apa pun, lihat dua ukuran untuk kandidat di petak: skor terbaik, dan kontras di VH. Detektor
+      klasik menarik garis tegak pada skor 80 dan mempertahankan apa yang ada di sebelah kanannya.
+  - n: 13
+    en: "cbb1efb634cc"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Di kanan garis putus-putus, setiap kandidat adalah target berlabel, itulah sebabnya
+      titik klasik jarang salah di petak-petak ini. Di kirinya terletak seluruh 997 kandidat berlabel nothing dan
+      target-target lemah yang dicetak di atas. Sebagian target itu berdiri jelas di luar awan abu-abu, dengan kontras VH
+      8 hingga 14 dB pada skor di bawah 80; sebagian lain berada di dalamnya. Tidak ada satu garis pun pada satu ukuran
+      yang dapat memisahkan mereka semua. Sebuah pengklasifikasi dapat menimbang beberapa ukuran sekaligus; apakah cara itu
+      lebih baik daripada garis yang lebih rendah pada skor, itulah yang diuji di bagian 7.
+  - n: 14
+    en: "e2c530ec15e9"
+    id: |-
+      ## 6. Random forest
+
+      Sebuah **pohon keputusan** mengajukan serangkaian pertanyaan ya-atau-tidak tentang ukuran-ukuran itu ("apakah
+      kontras VH di atas 6,2 dB?"), masing-masing dipilih untuk membagi contoh pelatihan menjadi kelompok yang lebih
+      murni, sampai sebuah kelompok, yaitu daun, berukuran kecil. Sebuah **random forest** "fits a number of decision
+      tree classifiers on various sub-samples of the dataset and uses averaging to improve the predictive accuracy and
+      control over-fitting" (scikit-learn 1.9.1, `RandomForestClassifier`). Untuk sebuah kandidat $x$, setiap pohon $t$
+      memberikan proporsi kelas "target" di daun tempat $x$ mendarat, $p_t(x)$, yang dihitung dengan bobot kelas di bawah
+      (setiap pohon juga ditumbuhkan pada sampel ulang dari contoh-contoh itu), dan random forest merata-ratakannya atas
+      $T$ pohonnya:
+
+      $$p(x) = \frac{1}{T} \sum_{t=1}^{T} p_t(x)$$
+
+      Sebuah kandidat dipertahankan bila $p(x) \geq 0.5$. Ambang ini ditetapkan sebelum uji apa pun di bagian 7
+      dijalankan. $p$ adalah sebuah **skor** antara 0 dan 1, bukan probabilitas bahwa kandidat itu adalah target: dengan
+      bobot di bawah, sebuah daun yang memuat satu target dan satu "nothing" memberikan sekitar 0,78, bukan 0,5, sehingga
+      $p \geq 0.5$ adalah batas yang longgar, dan tidak ada apa pun di sini yang memeriksa bahwa kandidat dengan
+      $p = 0.7$ adalah target 7 kali dari 10.
+
+      Target itu langka: sekitar satu dari 25 kandidat di petak-petak. Bila dibiarkan begitu saja, sebuah random forest
+      bisa tampak baik di atas kertas dengan menyebut semuanya "nothing". Dengan `class_weight="balanced"`, setiap contoh
+      dari kelas $c$ dihitung dengan bobot
+
+      $$w_c = \frac{n}{2 \, n_c}$$
+
+      dengan $n$ jumlah contoh dan $n_c$ jumlah contoh kelas $c$ ("n_samples / (n_classes * np.bincount(y))" dalam
+      dokumentasi scikit-learn), sehingga kedua kelas berbobot sama secara total. Pengaturannya: 500 pohon, setidaknya
+      2 contoh dalam satu daun, dan seed acak yang tetap agar hasilnya dapat diulang.
+  - n: 16
+    en: "b8779c312d07"
+    id: |-
+      ## 7. Uji yang adil: sisihkan satu citra (leave one scene out)
+
+      Uji pada contoh yang dipakai untuk melatih sebuah model tidak banyak berarti: random forest dengan 500 pohon dapat
+      mengingat contoh-contoh itu. Pembagian acak tabel juga tidak memadai, karena kandidat dari satu citra berbagi laut,
+      angin, dan lintasannya. Jadi setiap citra disisihkan bergiliran: random forest dilatih pada empat citra lainnya,
+      lalu diuji pada petak acak citra yang disisihkan, tempat setiap target diketahui. Detektor klasik dinilai pada petak
+      yang sama dengan cara yang sama, berdasarkan kandidat yang skornya di atas 80. Sebuah target dihitung ditemukan bila
+      sebuah kandidat yang dipertahankan terletak di selnya atau di sel di sebelahnya, satu kandidat per target, yang
+      terdekat lebih dulu: aturan yang dipakai untuk citra uji (`tools/score_m2.py`, ledger L36).
+
+      Dipakai dua himpunan target: yang ditandai `target` oleh **salah satu** pelabel, dan yang ditandai oleh
+      **keduanya**.
+  - n: 18
+    en: "fab1b62c3ae8"
+    id: |-
+      Intervalnya adalah interval Clopper-Pearson untuk sebuah proporsi (Clopper dan Pearson 1934), seperti pada detektor
+      klasik. Kedua metode dinilai pada target yang sama, sehingga perbandingan yang lebih adil melihat target-target yang
+      hasilnya berbeda di antara keduanya. Bila keduanya sama baiknya, sebuah target yang ditemukan hanya oleh salah
+      satunya akan sama mungkinnya ditemukan oleh detektor klasik maupun oleh detektor pembelajaran mesin, dan jumlahnya
+      akan mengikuti distribusi binomial dengan $p = 1/2$ (uji McNemar eksak):
+  - n: 20
+    en: "bbca8b0d40a4"
+    id: |-
+      Apa konsekuensinya? Sebuah kandidat yang dipertahankan tetapi tidak dekat dengan tanda apa pun adalah titik yang tidak
+      dilihat pelabel sebagai target. Hitung jumlahnya di petak yang disisihkan, untuk kedua metode:
+  - n: 22
+    en: "16305458f1f6"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Pada citra yang tidak dipakai untuk melatihnya, random forest menemukan 34 dari 36
+      target yang ditandai salah satu pelabel, dan seluruh 30 target yang ditandai keduanya; detektor klasik, yang dinilai
+      dengan cara yang sama, menemukan 24 dan 23. Random forest menemukan setiap target yang ditemukan detektor klasik,
+      ditambah 10 lagi; pembagian 10 banding 0 akan terjadi secara kebetulan dengan probabilitas 0,002. Namun random
+      forest mempertahankan 45 kandidat di 500 petak, sedangkan detektor klasik 24: uji ini menunjukkan bahwa mempertahankan
+      lebih banyak akan menemukan lebih banyak, belum menunjukkan bahwa random forest memilih dengan baik. Konsekuensinya:
+      9 dari 45 kandidat itu terletak di tempat yang tidak ditandai apa pun oleh pelabel, sedangkan pada detektor klasik
+      tidak satu pun. Bila diskalakan ke seluruh citra, itu sekitar 31 titik semacam itu per citra, angka kasar yang
+      bertumpu pada 9 kasus ([Bab 6](06-how-good.ipynb) menghitungnya dengan cara lain, pada potongan citra).
+
+      Tiga catatan. Pelabel bukanlah kebenaran: sebagian dari 9 titik itu mungkin target yang terlewat oleh mereka.
+      Kandidat yang dipertahankan di sebelah sebuah target tidak pernah dihitung palsu, sehingga 9 adalah batas bawah. Dan
+      detektor klasik di sini dinilai berdasarkan kandidat di atas 80, yang menghasilkan 24 target, bukan 25 seperti di
+      ledger L36: sebuah kandidat yang tumbuh dari ambang 10 dapat menggabungkan dua objek detektor klasik menjadi satu.
+
+      Sekarang pertanyaan bab ini: apakah random forest lebih baik daripada sekadar menurunkan ambang skor? Pada setiap
+      citra yang disisihkan, pertahankan kandidat sebanyak yang dipertahankan random forest, tetapi pilih kandidat itu
+      berdasarkan skornya saja, yang paling terang lebih dulu. Cara ini tidak memakai label apa pun, hanya jumlah dari
+      random forest, sehingga keduanya mempertahankan jumlah yang persis sama:
+  - n: 24
+    en: "f731cc6d3065"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Dengan jumlah kandidat dipertahankan yang sama, yaitu 45, skor saja menemukan 35
+      dari 36 target yang ditandai salah satu pelabel dan seluruh 30 yang ditandai keduanya, dengan 8 berlabel nothing;
+      random forest menemukan 34 dan 30, dengan 9. Skor juga mengurutkan kandidat di petak setidaknya sama baiknya (luas
+      di bawah kurva 0,985 berbanding 0,968). Jadi pada ambang ini random forest tidak lebih baik daripada ambang skor
+      yang lebih rendah: 10 target tambahan itu berasal dari mempertahankan lebih banyak. Inilah sebabnya sebuah model
+      selalu dibandingkan dengan alternatif paling sederhana, sebuah **baseline**, dan tidak hanya dengan metode yang
+      digantikannya.
+  - n: 25
+    en: "c2f26412a63e"
+    id: |-
+      Ambang $p \geq 0.5$ adalah satu titik pada sebuah kurva. Menurunkannya menemukan lebih banyak target dan
+      mempertahankan lebih banyak sisanya; menaikkannya berakibat sebaliknya. Kurva di bawah digambar dari skor yang sama
+      pada citra yang disisihkan, sehingga kurva itu menunjukkan apa yang akan dihasilkan ambang lain, bukan ambang yang
+      dipilih berdasarkan uji. Di sampingnya, kurva yang sama untuk skor saja, dengan ambangnya diturunkan dari 80 hingga
+      12:
+  - n: 27
+    en: "8fcf65ceb296"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Kedua kurva saling berimpit hingga sekitar 0,92 dari target. Di atas itu random
+      forest mempertahankan lebih sedikit kandidat palsu: random forest menemukan setiap target dengan 29 berlabel
+      nothing, skor saja dengan 83 (ambang 15). Keunggulan itu bertumpu pada dua atau tiga target terakhir dari 36, di
+      lima citra, terlalu sedikit untuk menyebut random forest lebih baik.
+
+      ## 8. Apa yang diperhatikan random forest
+
+      **Kepentingan permutasi** (permutation importance) "involves randomly shuffling the values of a single feature and
+      observing the resulting degradation of the model's score" (scikit-learn 1.9.1, Permutation feature importance).
+      Acak setiap ukuran bergiliran di petak yang disisihkan pada setiap citra, dan lihat seberapa besar presisi
+      rata-rata (average precision) random forest turun:
+  - n: 29
+    en: "9d82c454df18"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Skor terbaik paling berpengaruh, lalu luas dalam piksel, lalu kontras di VV dan
+      jarak dari daratan. Random forest masih bersandar pada skor, tetapi tidak hanya pada skor: luas dan kontras
+      memungkinkannya mempertahankan target yang lemah tetapi kompak dan membuang sebuah bintik. Penurunannya kecil dan
+      berbeda dari citra ke citra, karena sebuah citra yang disisihkan hanya memiliki 6 hingga 14 kandidat target
+      berlabel di petaknya; dengan jumlah sesedikit itu, urutan di bawah dua teratas tidak dapat diandalkan.
+  - n: 30
+    en: "0a5830e1bd6a"
+    id: |-
+      ## 9. Detektor kedua: ambang lebih rendah
+
+      Bagian 7 menunjukkan bahwa mempertahankan kandidat berdasarkan skornya saja sama baiknya dengan random forest. Karena
+      itu detektor kedua tutorial ini adalah yang paling sederhana: skor Bab 4 dengan ambang lebih rendah. Ambang berapa?
+      Bacalah dari kurva abu-abu di bagian 7 dengan satu aturan: ambang terendah yang kandidat berlabel nothing-nya tidak
+      lebih banyak daripada milik random forest pada $p \geq 0.5$. Aturan ini memakai label yang sama dengan uji,
+      sehingga ambangnya dipilih berdasarkan label itu; citra eksekusi harian, yang belum tersentuh, adalah yang pertama
+      mengujinya.
+  - n: 32
+    en: "418502fc5e99"
+    id: |-
+      Sekarang jalankan pada setiap kandidat citra bab ini, seperti yang dilakukan `tools/low_detect.py` pada folder
+      citra dari eksekusi harian: objek yang ditumbuhkan dari piksel di atas 25 turun hingga 10, digabungkan dalam jarak
+      100 m, dan dengan panjang paling banyak 600 m, seperti pada Bab 4.
+  - n: 35
+    en: "16b32e624502"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Ambang lebih rendah mempertahankan setiap kandidat di atas 80, sesuai cara
+      penyusunannya, ditambah 66 lainnya pada citra ini (random forest bagian 8, yang dilatih pada empat citra lainnya,
+      mempertahankan 101 lainnya). Titik-titik baru tersebar tipis di seluruh kotak; sekelompok titik berada di tepi
+      bercak terang di dekat pantai di barat laut.
+  - n: 36
+    en: "00599a99b2aa"
+    id: |-
+      Di mana titik-titik tambahan itu berada? Gunakan aturan Bab 4, bagian 2: blok 3 kali 3 km yang rata-rata VV × VH-nya
+      lebih dari dua kali blok median adalah **laut terang**. Hitung titik di dalamnya, dan hitung berapa banyak laut
+      terang yang dimuat petak acak (porsi laut terang setiap petak tercatat di `tiles.csv`, ledger L34):
+  - n: 38
+    en: "dc1fe47d50d2"
+    id: |-
+      ## 10. Apa yang diketahui, dan apa yang tidak
+
+      Sel di atas menghitungnya: 17 dari 66 titik baru terletak di laut terang, yang merupakan sekitar seperenam laut
+      (15,6%), demikian pula 25 dari 48 titik klasik. Petak acak hanya memuat sedikit contoh laut terang (46 dari 500
+      petak dengan lebih dari 10%), itulah sebabnya pengklasifikasi yang dilatih dengan petak itu tidak dapat
+      mempelajarinya. Apa yang telah ditunjukkan bab ini, dan apa yang belum:
+
+      - **Ditunjukkan:** pada lima citra, masing-masing disisihkan bergiliran, ambang yang lebih rendah menemukan lebih
+        banyak target di petak acak daripada detektor klasik: random forest 34 dari 36, skor saja dengan jumlah
+        dipertahankan yang sama 35, detektor klasik 24. Konsekuensi keduanya: sekitar 9 kandidat dipertahankan yang
+        ditandai pelabel sebagai nothing di 500 petak, sedangkan pada detektor klasik tidak satu pun.
+      - **Tidak ditunjukkan: bahwa pembelajarannya membantu.** Random forest tidak menemukan lebih banyak target daripada
+        skor saja pada jumlah dipertahankan yang sama, dan skor mengurutkan kandidat di petak setidaknya sama baiknya;
+        random forest unggul hanya pada dua atau tiga target terakhir. Uji yang dapat menunjukkan lebih banyak memerlukan
+        contoh yang salah dinilai oleh skor, seperti bercak terang laut, yang hampir tidak ada di petak. Data pelatihan
+        semacam itulah yang diperlukan sebuah detektor hasil pembelajaran, lebih daripada algoritma lain.
+      - **Angka kecil.** Uji ini bertumpu pada 36 target di 500 petak; tingkat titik palsu bertumpu pada 8 atau 9 kasus.
+        Interval memperlakukan target sebagai independen; target-target itu berasal dari lima citra, dan citra lebih
+        berbeda satu sama lain daripada yang ditunjukkan interval.
+      - **Dipilih dengan label di depan mata.** Ambang kandidat (10, tepat di bawah target berlabel yang paling lemah), 13
+        ukuran, pengaturan random forest, dan ambang 25 dipilih ketika label dari kelima citra sudah diketahui. Citra
+        yang tidak pernah dipakai dalam pilihan apa pun adalah uji berikutnya.
+      - **Label bukanlah kebenaran.** Label adalah tanda yang dibuat secara visual, mengikuti protokol tertulis, dan belum
+        diperiksa terhadap posisi kapal (ledger L35, L36).
+      - **Presisi titik-titik baru tidak diukur di sini.** Potongan citra buta dari citra uji hanya menilai titik klasik.
+        Bab 6 menunjukkan titik-titik baru kepada pelabel secara buta.
+      - **Lima citra, tiga bulan.** Juli, November, dan Desember 2026. Bulan dan keadaan laut lainnya tidak ada dalam
+        tabel.
+      - **Belum masuk eksekusi harian.** Eksekusi terjadwal tidak boleh berubah selama dua minggu pertamanya. Titik-titik
+        ambang lebih rendah ada di peta, dengan warnanya sendiri, untuk citra hingga 2026-12-07 (Bab 8); apakah eksekusi
+        harian menambahkannya setelah itu adalah keputusan D13.
+  - n: 39
+    en: "0280347707ec"
+    id: |-
+      ## Checkpoint {#checkpoint}
+  - n: 41
+    en: "f89a6eb4a2fc"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `ModuleNotFoundError: sklearn` | scikit-learn belum terpasang | pasang lagi environment dari `environment.yml` |
+      | pemeriksaan di bagian 4 gagal | citra di `config.yml` bukan salah satu dari lima citra uji, atau Bab 2 sampai 4 dijalankan dengan pengaturan lain | gunakan citra `config.yml` yang ada di repositori |
+      | angka sedikit berbeda di bagian 7 | versi scikit-learn lain menyusun pohon secara berbeda | bandingkan dengan versi yang dicetak di bagian 1 |
+      | `MemoryError` di bagian 2 | skor memerlukan sekitar 3 GB | seperti pada Bab 4 |
+
+      ## Selanjutnya
+
+      [Bab 6](06-how-good.ipynb) menunjukkan titik-titik baru kepada pelabel secara buta, dan mengukur detektor-detektor
+      itu dengan cara yang sama, termasuk tempat yang berulang di setiap citra.
+
+      ## Referensi
+
+      - K. El-Darymli, P. McGuire, D. Power dan C. Moloney (2013), Target detection in synthetic aperture radar imagery: a
+        state-of-the-art survey, Journal of Applied Remote Sensing 7(1), 071598, <https://doi.org/10.1117/1.JRS.7.071598>;
+        dibaca pada salinan <https://arxiv.org/abs/1804.04719>: prescreener dan diskriminator (hlm. 071598-1)
+        (ledger L76)
+      - scikit-learn 1.9.1, `RandomForestClassifier` (docstring paket yang terpasang): random forest, `class_weight`,
+        `predict_proba`, <https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html>;
+        Permutation feature importance, <https://scikit-learn.org/stable/modules/permutation_importance.html> (dibaca
+        2026-12-09); metodenya adalah L. Breiman (2001), Random Forests, Machine Learning 45(1), 5-32,
+        <https://doi.org/10.1023/A:1010933404324>, sebagaimana dikutip di sana (artikelnya sendiri tidak dibaca) (ledger L76)
+      - C. J. Clopper dan E. S. Pearson (1934), The use of confidence or fiducial limits illustrated in the case of the
+        binomial, Biometrika 26(4), 404-413, <https://doi.org/10.1093/biomet/26.4.404>
+      - Label: `checks/M2_labelling.md`, ledger L34, L35, L37; hasil metode klasik pada label itu: ledger L36
+      - Tabel pelatihan dan aturannya: `tools/ml_candidates.py`, ledger L75; keputusan D10; baseline dan ambang lebih
+        rendah: `tools/low_detect.py`, ledger L89, keputusan D13
+
+      Contains modified Copernicus Sentinel data 2026 (ledger L64).

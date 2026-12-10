@@ -1,0 +1,324 @@
+# Bab 4, edisi Bahasa Indonesia. Build: python tools/i18n.py build 4
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch04.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 4
+source: en/04-finding-ships.ipynb
+comments:
+  "# noqa: E402  tools/ambiguity.py, azimuth ambiguities": "# noqa: E402  tools/ambiguity.py, ambiguitas azimut"
+  "# noqa: E402  tools/detect.py, step 8 of the daily run": "# noqa: E402  tools/detect.py, langkah 8 eksekusi harian"
+  "# noqa: E402  tools/points.py, step 9 of the daily run": "# noqa: E402  tools/points.py, langkah 9 eksekusi harian"
+  "# m, as in Chapter 3": "# m, seperti di Bab 3"
+  "# sigma0_VV x sigma0_VH, noise kept": "# sigma0_VV x sigma0_VH, derau dipertahankan"
+  "# 3 km": "# 3 km"
+  "# blocks at least half sea": "# blok yang setidaknya separuhnya laut"
+  "#| fig-alt: \"The sea box in VV times VH, dark grey sea with lighter patches, the largest in the north-east and a smaller one in the north-west, with blocks of bright sea shaded orange. Red dots, the pixels above one threshold for the whole box, crowd inside the bright patches, most of all in the north-east; only a few lie on the darker sea.\"": "#| fig-alt: \"Kotak laut dalam VV kali VH, laut abu-abu gelap dengan bercak yang lebih terang, yang terbesar di timur laut dan yang lebih kecil di barat laut, dengan blok laut terang diarsir oranye. Titik-titik merah, yaitu piksel di atas satu ambang untuk seluruh kotak, berkerumun di dalam bercak terang, paling banyak di timur laut; hanya sedikit yang berada di laut yang lebih gelap.\""
+  "\"\"\"Mean, standard deviation and score of the ring around (r, c), straight from the definition, in 64-bit floats.\"\"\"": "\"\"\"Rata-rata, simpangan baku, dan skor cincin di sekitar (r, c), langsung dari definisinya, dalam float 64-bit.\"\"\""
+  "# the guard square, target included": "# kotak pengaman, termasuk targetnya"
+  "#| fig-alt: \"Three crops of 1.6 by 1.6 kilometres around the brightest sea pixel, in VV, VH and VV times VH, each with the stencil drawn in orange: a solid square of 610 metres and a dashed guard square of 310 metres. In each a bright ship, elongated north to south and about 300 metres long, lies inside the guard square. In VV the sea is lighter and a faint cross of streaks runs through the ship; in VH the sea is darker; in the product the sea is darkest relative to the ship.\"": "#| fig-alt: \"Tiga potongan citra berukuran 1,6 kali 1,6 kilometer di sekitar piksel laut paling terang, dalam VV, VH, dan VV kali VH, masing-masing dengan stensil digambar berwarna oranye: persegi bergaris utuh 610 meter dan kotak pengaman bergaris putus-putus 310 meter. Pada masing-masing, sebuah kapal terang, memanjang dari utara ke selatan dan panjangnya sekitar 300 meter, berada di dalam kotak pengaman. Dalam VV laut lebih terang dan silang samar dari guratan-guratan melintasi kapal; dalam VH laut lebih gelap; dalam hasil kali laut paling gelap dibandingkan kapalnya.\""
+  "# the threshold of the daily run (ledger L25, L31)": "# ambang eksekusi harian (ledger L25, L31)"
+  "# the ring's standard deviation over its mean, first pass": "# simpangan baku cincin dibagi rata-ratanya, putaran pertama"
+  "#| fig-alt: \"Histogram of the score over the sea on a logarithmic scale, with the normal distribution as a dashed curve. Both peak near 0. The normal curve falls below one in ten billion before z = 7; the measured curve falls more slowly to about one in a million near z = 20, then stays nearly flat between one in ten million and one in a hundred million up to z = 100. A red line marks z = 80.\"": "#| fig-alt: \"Histogram skor di atas laut pada skala logaritmik, dengan distribusi normal sebagai kurva putus-putus. Keduanya memuncak di dekat 0. Kurva normal turun di bawah satu per sepuluh miliar sebelum z = 7; kurva terukur turun lebih lambat sampai sekitar satu per sejuta di dekat z = 20, lalu tetap hampir datar antara satu per sepuluh juta dan satu per seratus juta sampai z = 100. Sebuah garis merah menandai z = 80.\""
+  "# brightness from the images with the noise removed": "# kecerahan dari citra dengan derau dihapus"
+  "#| fig-alt: \"The sea box in VV, with 50 red circles, larger for longer objects. About a dozen lie in and around the bright patch of sea in the north-east, a few near the bright patch in the north-west, and the rest are spread over the darker sea; none lies on land.\"": "#| fig-alt: \"Kotak laut dalam VV, dengan 50 lingkaran merah, lebih besar untuk objek yang lebih panjang. Sekitar selusin berada di dalam dan di sekitar bercak laut terang di timur laut, beberapa di dekat bercak terang di barat laut, dan sisanya tersebar di laut yang lebih gelap; tidak ada yang berada di daratan.\""
+  "# 100 m pixels, in km": "# piksel 100 m, dalam km"
+cells:
+  - n: 0
+    en: "202fe28dded4"
+    id: |-
+      ---
+      title: "Bab 4: Deteksi kapal metode klasik"
+      glance:
+        build: "detektor klasik, langkah demi langkah: skor untuk setiap piksel laut terhadap laut di sekitarnya, ambang, objek, dan satu titik per objek, ditulis sebagai GeoPackage"
+        needs: "Bab 3 sudah dijalankan sekali, sehingga citra yang sudah diubah ke UTM, mask daratan, dan jarak dari daratan ada di folder data"
+        time: "sekitar satu setengah menit (sebagian besar untuk dua putaran detektor)"
+        level: "sedikit Python dan NumPy; statistiknya dijelaskan saat dibutuhkan"
+      ---
+
+      # Bab 4: Deteksi kapal metode klasik
+
+      Kapal di laut adalah pemantul yang kuat: dinding dan dek baja memantulkan sebagian besar pulsa radar kembali ke
+      satelit, sementara laut yang tenang menghamburkan sebagian besar pulsa itu ke arah lain. Pada citra Bab 3, kapal
+      tampak sebagai titik terang di atas laut yang gelap. Bab ini mengubah pengamatan itu menjadi metode yang dapat
+      dijalankan komputer setiap hari: detektor **klasik** tutorial ini, sebuah uji statistik setiap piksel terhadap laut
+      di sekitarnya. Kodenya sama dengan yang dipakai eksekusi harian, `tools/detect.py` dan `tools/points.py`, yang di sini
+      dipanggil satu fungsi demi satu fungsi agar setiap langkah dapat diperiksa.
+
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - menjelaskan mengapa satu ambang untuk seluruh laut tidak berhasil;
+      - menuliskan skor CFAR dua parameter sebuah piksel terhadap cincin laut, menghitungnya secara manual, dan
+        mencocokkannya dengan alat;
+      - menjelaskan mengapa detektor menguji VV × VH, mempertahankan derau radar, dan berjalan dua kali;
+      - menunjukkan bahwa skor di laut ini tidak Gaussian, dan apa artinya bagi ambang;
+      - mengubah piksel target menjadi objek, mengukur panjang, lebar, dan arahnya, serta membuang ambiguitas azimut.
+  - n: 1
+    en: "2dd31d06bc65"
+    id: |-
+      ## 1. Persiapan
+
+      **Sebelum menjalankan** bab ini, jalankan Bab 3 sekali: bab itu menulis citra yang sudah diubah ke UTM, `land.tif`,
+      dan `distance.tif` ke `ch03/` di folder data. Bab ini menulis titik-titiknya ke `ch04/`. Bab ini memerlukan sekitar
+      3 GB memori: kotaknya berisi 72 juta piksel, dan detektor menyimpan beberapa citra seukuran itu sekaligus.
+  - n: 3
+    en: "f4acf99ad5d0"
+    id: |-
+      ## 2. Mengapa tidak satu ambang untuk seluruh laut?
+
+      Detektor paling sederhana mempertahankan setiap piksel yang lebih terang dari suatu nilai tetap. Ambil nilai yang hanya
+      dilampaui oleh satu dari 10.000 piksel laut, lalu lihat di mana piksel-piksel itu berada. Citra yang diuji adalah
+      hasil kali VV dan VH, σ⁰_VV × σ⁰_VH, dengan derau dipertahankan (bagian 4 menjelaskan alasannya); dalam desibel,
+      hasil kali menjadi jumlah, sehingga nilai dB-nya adalah dB VV ditambah dB VH.
+
+      Untuk melihat apakah piksel terang mengikuti kapal atau mengikuti laut, kotak dipotong menjadi blok berukuran 3 kali
+      3 km, dan sebuah blok dihitung sebagai **laut terang** bila rata-ratanya lebih dari dua kali (3 dB di atas) median
+      semua blok:
+  - n: 6
+    en: "dff35572334f"
+    id: |-
+      **Lihat dulu sebelum lanjut.** 6.897 piksel laut berada di atas ambang, dan 89,9% di antaranya berada di blok laut
+      terang, yang hanya mencakup 15,6% laut. Piksel merah berkerumun di dalam bercak terang dalam gugus-gugus yang
+      mengikuti tekstur bercak, sementara di laut yang gelap hanya ada sedikit. Satu ambang untuk seluruh kotak lebih
+      banyak menemukan laut terang daripada kapal; kapal di bercak terang dan kapal di laut gelap memerlukan ambang yang
+      berbeda.
+  - n: 7
+    en: "624c6ef57d90"
+    id: |-
+      ## 3. Skor terhadap laut di sekitar setiap piksel
+
+      Detektor **CFAR** (*constant false alarm rate*, laju alarm palsu konstan) membandingkan setiap piksel dengan laut di
+      sekitarnya, sehingga ambang naik di tempat laut terang dan turun di tempat laut gelap. Piksel-piksel di sekitar
+      piksel yang diuji membentuk sebuah **stensil**: cincin batas berbentuk persegi, dengan sel pengaman di dalamnya agar
+      target itu sendiri tidak dihitung sebagai latar. Sebuah tinjauan tentang deteksi target SAR menyarankan agar jendela
+      target seukuran objek terkecil, cincin pengaman seukuran objek terbesar, dan cincin batas cukup besar untuk
+      memperkirakan statistik clutter lokal dengan akurat; dalam kata-katanya sendiri: jendela target "about the size of
+      the smallest object", cincin pengaman "about the size of the largest object", dan cincin batas "large enough to
+      estimate the local clutter statistics accurately" (El-Darymli dkk. 2013, hlm. 071598-6).
+
+      Bila laut di dalam cincin digambarkan dengan dua angka, rata-rata dan simpangan bakunya, ujinya adalah **CFAR dua
+      parameter**. Dalam bentuk yang dipakai tinjauan itu (Pers. 23 dan 25), dengan $x$ piksel yang diuji dan $x_i$
+      sebanyak $N$ piksel cincin:
+
+      $$z = \frac{x - \hat\mu_B}{\hat\sigma_B}, \qquad \hat\mu_B = \frac{1}{N} \sum_{i=1}^{N} x_i, \qquad
+      \hat\sigma_B = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (x_i - \hat\mu_B)^2}$$
+
+      dan piksel itu adalah target bila $z$ berada di atas ambang. Tinjauan itu menuliskannya untuk logaritma citra,
+      dengan asumsi bahwa clutter (hamburan latar) radar bersifat Gaussian pada kanal in-phase dan kuadraturnya, dan
+      mencatat bahwa karya-karya yang menganggap clutter berdistribusi log-normal menerapkan persamaan yang sama tanpa
+      mengambil logaritma (hlm. 071598-12). `tools/detect.py` melakukan yang kedua, pada σ⁰ dalam satuan linear.
+      Stensilnya adalah persegi 61 kali 61 piksel (610 m) dengan kotak pengaman 31 kali 31 piksel (310 m) di tengahnya;
+      hanya laut di luar penyangga 800 m yang dihitung dalam cincin.
+
+      Untuk seluruh citra, jumlah-jumlah itu tidak dihitung cincin demi cincin. Jumlah atas persegi bersisi $k$ di sekitar
+      setiap piksel adalah filter kotak, $S_k$, dan cincin adalah selisih dua persegi:
+
+      $$\sum_{\text{ring}} x_i = S_{61}(x \cdot s) - S_{31}(x \cdot s), \qquad N = S_{61}(s) - S_{31}(s),
+      \qquad \hat\sigma_B^2 = \frac{\sum_{\text{ring}} x_i^2}{N} - \hat\mu_B^2$$
+
+      dengan $s$ bernilai 1 di laut dan 0 di tempat lain. Hitung skornya secara manual di dua piksel, satu piksel biasa
+      (bagian tengah kotak) dan piksel laut paling terang di kotak yang berjarak setidaknya 2 km dari daratan, lalu dengan
+      fungsi alat untuk seluruh kotak:
+  - n: 9
+    en: "ccda62d29e43"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Di tengah kotak, hitungan manual dan alat sama sampai digit terakhir yang dicetak. Di
+      piksel paling terang keduanya sama untuk rata-rata, tetapi tidak untuk simpangan baku: 0,019 secara manual, 1e-15
+      dari alat, nilai terkecil yang diizinkannya, dan skornya meledak. Ini adalah cacat pada alat, yang ditemukan saat
+      menulis bab ini. Alat itu menghitung statistik cincin dalam float 32-bit sebagai selisih jumlah kotak, dan $x^2$
+      milik piksel terang itu sendiri, sekitar 2,5e7 (37 dB kira-kira 5.000, dikuadratkan), ada di kedua persegi. Float
+      32-bit menyimpan sekitar tujuh angka penting, sehingga ketika satu jumlah sekitar 2,5e7 dikurangkan dari jumlah
+      lain, jumlah atas cincin, sekitar 1, hilang karena pembulatan (*cancellation*). Hal yang sama terjadi pada setiap
+      piksel yang memiliki piksel sangat terang di dalam kotak pengamannya.
+
+      Apa pengaruhnya? Pada putaran kedua (bagian 5), target putaran pertama dikeluarkan dari cincin, dan bersama itu
+      nilai-nilai yang sangat besar. Pada citra bab ini, piksel target akhirnya sama dengan bila memakai jumlah 64-bit;
+      pada lima citra uji (dipilih untuk memeriksa detektor, lihat di bawah), tidak ada citra yang mendapat atau
+      kehilangan objek, beberapa objek bertambah beberapa piksel, dan penambahan piksel target terbanyak dalam satu
+      citra adalah 36 dari 4.315 (ledger L72, `tools/check_precision.py`). Eksekusi harian tidak boleh berubah selama dua
+      minggu pertamanya, sehingga perbaikannya, jumlah 64-bit, dilakukan sesudahnya.
+  - n: 10
+    en: "cdf0f5448be4"
+    id: |-
+      ## 4. Citra mana yang diuji
+
+      Skor dapat dihitung pada VV, pada VH, atau pada hasil kali keduanya. Kapal terang di kedua polarisasi; laut jauh
+      lebih gelap di VH daripada di VV (Bab 2), sedangkan bercak laut terang akibat angin dan gelombang terang terutama di
+      VV. Hasil kali hanya tinggi di tempat keduanya tinggi. Lihat piksel dari bagian 3 dan sekitarnya pada ketiga citra,
+      dengan stensil digambar di atasnya:
+  - n: 12
+    en: "2321ef5b2b19"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Kapal adalah tanda terang di tengah ketiga citra, dan hampir memenuhi kotak pengaman.
+      Dalam VV laut tampak berbintik, dan silang samar dari guratan-guratan melintasi kapal: *sidelobe* (cuping samping).
+      Dalam VH laut lebih gelap. Dalam hasil kali, laut lebih gelap lagi dibandingkan kapalnya.
+
+      Pilihan hasil kali dibuat pada citra 2026-12-07 terhadap objek yang ditandai secara visual (ledger L24 dan L25):
+      pada laju alarm palsu yang sama, VV × VH menemukan kapal sebanyak VV atau VH dan paling sedikit kelompok terang
+      lainnya. Dan citra mempertahankan derau radar, karena di tempat derau dihapus hampir separuh laut VH bernilai tepat
+      0, cincin piksel seperti itu memiliki simpangan baku mendekati 0, dan skornya dapat mencapai 1e15 (ledger L23,
+      Bab 2).
+  - n: 13
+    en: "a97ad5ae28cf"
+    id: |-
+      ## 5. Dua putaran
+
+      Cincin 610 m cukup kecil untuk mengikuti laut, tetapi kapal besar tidak selalu muat di dalam kotak pengaman 310 m.
+      Haluan atau buritannya sendiri, guratan terang yang digambar radar di sekitar target yang sangat terang (sidelobe),
+      atau kapal kedua di dekatnya kemudian dapat masuk ke dalam cincin, menaikkan simpangan bakunya, dan menurunkan skor
+      kapal itu sendiri. Pada citra 2026-12-07, satu putaran saja melewatkan 2 dari 23 kapal besar karena alasan itu
+      (ledger L22).
+
+      Karena itu `detect.cfar` berjalan dua kali. Sesudah putaran pertama, piksel di atas ambang, diperlebar 2 piksel,
+      dikeluarkan dari setiap cincin; setiap piksel cincin lainnya dibatasi paling tinggi 6 dB di atas rata-rata cincin
+      putaran pertama, agar sidelobe yang terlalu redup untuk menjadi target juga tidak dihitung penuh. Putaran kedua
+      kemudian memberi skor ulang untuk setiap piksel. Simpan skor putaran pertama sebagai pembanding, lalu jalankan kedua
+      putaran dengan pengaturan eksekusi harian:
+
+      **Sel lambat:** kurang dari satu menit di komputer penulis.
+  - n: 15
+    en: "dedbe8b1fb18"
+    id: |-
+      ## 6. Apakah skornya Gaussian?
+
+      Jika laut di setiap cincin bersifat Gaussian, bagian piksel laut dengan skor di atas $t$ akan sama dengan ekor
+      distribusi normal, dan sebuah ambang akan menetapkan laju alarm palsu: itulah arti "konstan" dalam CFAR. Bandingkan
+      bagian yang terukur di laut ini dengan ekor normal:
+  - n: 18
+    en: "84b91d28ecc7"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Pada distribusi normal, skor di atas 5 hanya akan terjadi sekali dalam sekitar 10 juta
+      piksel, dan skor di atas 80 tidak pernah. Di laut ini, 0,32% piksel memiliki skor di atas 5, dan 3,06e-05 di
+      antaranya, 2.110 piksel, di atas 80. Laut pada citra radar tidak Gaussian: speckle serta pola angin dan gelombang
+      memberinya ekor yang panjang, dan setelah sekitar z = 20 kurvanya mendatar menjadi piksel-piksel objek terang. Jadi
+      z = 80 tidak mewakili laju alarm palsu yang diketahui, dan detektor ini adalah uji bertipe CFAR, bukan CFAR yang
+      sebenarnya. Ambang dipilih pada citra 2026-12-07 terhadap objek yang ditandai secara visual (ledger L25), lalu
+      dibekukan (ledger L31).
+  - n: 19
+    en: "9acda6ccff3d"
+    id: |-
+      Berapa banyak piksel yang dipertahankan setiap ambang, untuk memberi gambaran tentang pilihannya (Bab 6 mengukur apa
+      sebenarnya piksel-piksel itu):
+  - n: 21
+    en: "a183e35906e2"
+    id: |-
+      ## 7. Dari piksel ke objek
+
+      Kapal besar sering hanya terdeteksi pada bagian-bagiannya yang paling terang, ujung-ujungnya atau bangunan atasnya,
+      sehingga piksel target belum merupakan objek (ledger L25). `points.objects` memakai dua ambang, seperti pada deteksi
+      tepi (histeresis): sebuah objek adalah sekelompok piksel yang saling terhubung dengan skor di atas ambang rendah,
+      10, yang memuat setidaknya satu piksel target, di atas 80. Kelompok-kelompok dengan piksel yang berjarak kurang dari
+      100 m menjadi satu objek.
+
+      Setiap objek kemudian diukur. Posisinya adalah rata-rata pusat pikselnya. Untuk ukurannya, bayangkan piksel-piksel
+      itu sebagai titik dengan matriks kovarians $C$ dari baris dan kolomnya. Persegi panjang penuh bersisi $L$ memiliki
+      varians $L^2/12$ sepanjang sisi itu, sehingga sisi-sisi persegi panjang dengan sebaran yang sama adalah
+
+      $$L = \sqrt{12 \, \lambda_1}, \qquad W = \sqrt{12 \, \lambda_2}$$
+
+      dengan $\lambda_1 \geq \lambda_2$ nilai eigen dari $C + \tfrac{1}{12} I$ ($\tfrac{1}{12}$ adalah sebaran satu
+      piksel), dan arah sisi panjangnya adalah vektor eigen dari $\lambda_1$. Periksa pada persegi panjang berukuran 10
+      kali 3 piksel:
+  - n: 24
+    en: "225120ac23aa"
+    id: |-
+      Sekarang kasus dari bagian 5. Ambil objek terpanjang, lalu bandingkan skor terbaiknya pada satu putaran dan dua
+      putaran, serta sebaran cincin putaran pertamanya (simpangan baku dibagi rata-rata) dengan sebaran di laut lepas:
+  - n: 26
+    en: "dba922af6ff4"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Satu putaran menghasilkan 2.708 piksel target dalam 63 kelompok, dua putaran 2.110
+      piksel dalam 72 kelompok. Objek terpanjang, 367 kali 56 m, mendapat skor 1.154 pada satu putaran dan 2.341 pada dua
+      putaran. Di piksel paling terangnya, cincin putaran pertama memiliki simpangan baku 10,8 kali rata-ratanya,
+      dibandingkan median 0,71 di laut lepas: bagian lain kapal itu berada di dalam cincinnya sendiri. Mengeluarkan
+      target putaran pertama dari cincin menggandakan skornya.
+  - n: 27
+    en: "8d187dbb1628"
+    id: |-
+      ## 8. Bayangan palsu
+
+      Citra radar dapat menampilkan target yang sangat terang untuk kedua kalinya, jauh lebih lemah, di kedua sisinya
+      sepanjang arah terbang: sebuah **ambiguitas azimut**. Salinan berorde $m$ dicitrakan di tempat target berada pada
+      sudut azimut
+
+      $$\Psi \simeq -\frac{\lambda}{2V} \, m \, \text{PRF}$$
+
+      dari garis pandang antena (Choi dan Won 2021, Pers. 2), dengan $\lambda$ panjang gelombang, $V$ kecepatan antena,
+      dan PRF frekuensi pengulangan pulsa (*pulse repetition frequency*). Di permukaan bumi, jaraknya sekitar
+      $R \, |\Psi|$, dengan $R$ jarak miring (*slant range*), sehingga untuk $m = 1$ salinan itu berada sekitar
+
+      $$d = \frac{\lambda \, R \, \text{PRF}}{2V}$$
+
+      dari kapal sepanjang arah terbang. `tools/ambiguity.py` membaca $\lambda$, PRF setiap sub-swath, kecepatan orbit,
+      dan jarak miring dari anotasi citra, lalu membuang titik yang berada pada jarak itu (dalam batas 10%, dan dalam
+      batas 300 m ke arah melintang) dari titik yang setidaknya 20 dB lebih terang di VV maupun VH:
+  - n: 29
+    en: "b3216daa454d"
+    id: |-
+      ## 9. Titik-titik
+
+      Tulis titik-titik sebagai GeoPackage dalam bujur dan lintang, berkas yang ditulis eksekusi harian untuk setiap citra,
+      lalu gambarkan di atas kotak:
+  - n: 32
+    en: "f99eb31cfb74"
+    id: |-
+      **Lihat dulu sebelum lanjut.** 50 titik, dengan panjang 28 sampai 367 m, dan tidak ada bayangan palsu di antaranya.
+      Titik-titik itu tidak tersebar merata: sekelompok berada di dalam dan di sekitar bercak terang di timur laut, dan
+      beberapa di dekat bercak di barat laut. Cincin mengikuti laut, sehingga bercak terang tidak dengan sendirinya
+      menghasilkan titik, tetapi bercak memiliki bintik-bintik yang lebih terang; apakah titik-titik ini kapal atau laut
+      terang adalah hal yang diukur Bab 6 pada citra yang diperiksa secara visual. Eksekusi yang dibekukan pada citra uji
+      menemukan 50 titik yang sama pada citra ini, di tempat yang sama, dengan panjang dan skor yang sama (ledger L36, L73).
+  - n: 33
+    en: "57f961d8458b"
+    id: |-
+      ## 10. Sekilas metode
+
+      | Langkah | Apa yang dilakukan | Pengaturan | Sumber |
+      |---|---|---|---|
+      | laut | laut yang lebih jauh dari penyangga terhadap daratan OpenStreetMap | 800 m | Bab 3; ledger L17 |
+      | citra | σ⁰_VV × σ⁰_VH, derau radar dipertahankan, tanpa filter speckle | | ledger L20, L23, L24, L25 |
+      | skor | $z = (x - \hat\mu_B) / \hat\sigma_B$ atas cincin laut | cincin 61 px (610 m), pengaman 31 px (310 m), setidaknya seperempat laut | El-Darymli dkk. 2013, Pers. 23, 25 |
+      | putaran kedua | target putaran pertama yang diperlebar 2 px dikeluarkan dari cincin; piksel cincin dibatasi | batas 6 dB di atas rata-rata cincin | ledger L22 |
+      | piksel target | $z$ di atas ambang tetap | 80 | ledger L25, L31 |
+      | objek | piksel terhubung dengan $z$ di atas ambang rendah yang memuat piksel target; kelompok yang lebih dekat dari jarak penggabungan disatukan | 10; 100 m | ledger L26 |
+      | ukuran | $L = \sqrt{12 \lambda_1}$, $W = \sqrt{12 \lambda_2}$ | objek yang lebih panjang dari 600 m dibuang | bab ini, bagian 7 |
+      | bayangan palsu | titik pada jarak ambiguitas azimut dari titik yang jauh lebih terang dibuang | 20 dB, 10%, 300 m | Choi dan Won 2021, Pers. 2; ledger L30 |
+
+      Setiap pengaturan dipilih pada citra 2026-12-07, lalu dibekukan sebelum lima citra uji, yang dipilih
+      dengan aturan yang ditulis lebih dulu, dibuka (ledger L31).
+      Bab 6 mengukur berapa banyak titik yang merupakan kapal dan berapa banyak kapal yang terlewat, pada citra yang
+      diperiksa secara visual. Bab 5 berangkat dari skor yang sama dengan ambang lebih rendah, dan membiarkan
+      pengklasifikasi memutuskan kandidat mana yang kapal.
+  - n: 34
+    en: "0280347707ec"
+    id: |-
+      ## Checkpoint {#checkpoint}
+  - n: 36
+    en: "84459d536e24"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `FileNotFoundError` untuk `utm_sigma0_VV_noise_kept.tif` | Bab 3 belum dijalankan | jalankan Bab 3 |
+      | `MemoryError` di bagian 3 atau 5 | kotak memerlukan sekitar 3 GB | tutup program lain, atau jalankan alat harian `tools/detect.py`, yang menyimpan lebih sedikit citra sekaligus |
+      | ribuan titik | yang diuji adalah citra dengan derau dihapus | uji citra dengan derau dipertahankan (bagian 4) |
+      | skor 1e15 atau lebih di mana-mana | sama: cincin penuh angka nol | seperti di atas |
+      | tidak ada bayangan palsu yang ditemukan | tidak ada yang cukup terang di citra untuk memilikinya | tidak ada yang perlu diperbaiki: sebagian besar citra tidak memilikinya |
+
+      ## Selanjutnya
+
+      [Bab 5](05-machine-learning.ipynb) berangkat dari skor yang sama dengan ambang lebih rendah, menggambarkan setiap
+      kandidat dengan beberapa ukuran, dan melatih pengklasifikasi pada objek yang ditandai secara visual untuk membedakan
+      kapal dari yang lainnya.
+
+      ## Referensi
+
+      - K. El-Darymli, P. McGuire, D. Power dan C. Moloney (2013), Target detection in synthetic aperture radar imagery: a
+        state-of-the-art survey, Journal of Applied Remote Sensing 7(1), 071598, <https://doi.org/10.1117/1.JRS.7.071598>;
+        dibaca dari salinan <https://arxiv.org/abs/1804.04719>: stensil (hlm. 071598-6), CFAR satu dan dua parameter
+        (hlm. 071598-8), Pers. 23 sampai 25 (hlm. 071598-12) (ledger L74)
+      - J. H. Choi dan J.-S. Won (2021), Efficient SAR azimuth ambiguity reduction in coastal waters using a simple rotation
+        matrix, Remote Sensing 13(23), 4865, Pers. 2, <https://doi.org/10.3390/rs13234865> (ledger L30)
+      - Pilihan-pilihan detektor, diukur pada citra 2026-12-07: ledger L19 sampai L26; dibekukan sebelum citra uji: ledger L31
+      - Kodenya: `tools/detect.py`, `tools/points.py`, `tools/ambiguity.py` di repositori
+
+      Contains modified Copernicus Sentinel data 2026 (ledger L64).

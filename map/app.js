@@ -71,6 +71,13 @@ function addLayers() {
   map.addLayer({ id: "rec", type: "circle", source: "pts", filter: ["==", ["get", "recurring"], 1], paint: {
     "circle-color": "#ffffff", "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 4.5, 12, 7.5],
     "circle-stroke-color": "#6a4ce2", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 8, 2.5, 12, 3.5] } });
+  map.addSource("low", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  map.addLayer({ id: "low", type: "circle", source: "low", layout: { visibility: $("show-low").checked ? "visible" : "none" },
+    paint: { "circle-color": "#e0218a", "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 2.5, 12, 4.5],
+      "circle-stroke-color": "#ffffff", "circle-stroke-width": 1 } }, "pts");
+  map.on("click", "low", (e) => popupLow(e.features[0], e.lngLat));
+  map.on("mouseenter", "low", () => (map.getCanvas().style.cursor = "pointer"));
+  map.on("mouseleave", "low", () => (map.getCanvas().style.cursor = ""));
   for (const id of ["pts", "rec"]) {
     map.on("click", id, (e) => popup(e.features[0], e.lngLat));
     map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer"));
@@ -95,6 +102,23 @@ async function setPoints(s) {
     if (r.ok) fc = await r.json();
   }
   if (scenes[cur] === s) map.getSource("pts").setData(fc);
+  let low = { type: "FeatureCollection", features: [] };
+  if (s.low_new !== null && s.low_new !== undefined) {
+    const r = await fetch(`${DATA}points_low/${s.scene}.geojson`);
+    if (r.ok) low = await r.json();
+  }
+  if (scenes[cur] === s) map.getSource("low").setData(low);
+}
+
+function popupLow(f, lngLat) {
+  const p = f.properties;
+  const [lon, lat] = f.geometry.coordinates;
+  new maplibregl.Popup({ closeButton: true, maxWidth: "280px" }).setLngLat(lngLat).setHTML(
+    `<b>${T.pop_low_title(p.id)}</b><table>
+     <tr><td>${T.pop_pos}</td><td>${fmtNum(lat, 4)} ${T.north}, ${fmtNum(lon, 4)} ${T.east}</td></tr>
+     <tr><td>${T.pop_len}</td><td>${fmtNum(p.length_m, 0)} m</td></tr>
+     <tr><td>${T.pop_z}</td><td>${fmtNum(p.max_z, 1)}</td></tr></table><p class="small">${T.pop_low_note}</p>`
+  ).addTo(map);
 }
 
 function popup(f, lngLat) {
@@ -130,6 +154,7 @@ function select(i, { push = true } = {}) {
   $("prev").disabled = i === 0;
   $("next").disabled = i === scenes.length - 1;
   $("newest").hidden = i === scenes.length - 1;
+  $("low-label").textContent = s.low_new === null || s.low_new === undefined ? T.low_layer_none : T.low_layer_n(s.low_new);
   if (map.getSource("pts")) { setImage(s); setPoints(s); }
   calMonth = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1));
   drawCalendar(); drawChart(); markTable();
@@ -266,6 +291,7 @@ async function start() {
   $("update-go").onclick = () => { $("update").hidden = true; select(scenes.length - 1); };
   $("show-image").onchange = (e) => map.getLayer("img") && map.setLayoutProperty("img", "visibility", e.target.checked ? "visible" : "none");
   $("opacity").oninput = (e) => map.getLayer("img") && map.setPaintProperty("img", "raster-opacity", e.target.value / 100);
+  $("show-low").onchange = (e) => map.getLayer("low") && map.setLayoutProperty("low", "visibility", e.target.checked ? "visible" : "none");
   $("show-points").onchange = (e) => ["pts", "rec"].forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", e.target.checked ? "visible" : "none"));
   addEventListener("hashchange", () => select(fromHash(), { push: false }));
   addEventListener("keydown", (e) => {

@@ -1,0 +1,254 @@
+# Bab 2, edisi Bahasa Indonesia. Build: python tools/i18n.py build 2
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch02.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 2
+source: en/02-backscatter.ipynb
+comments:
+  "# noqa: E402  tools/calibrate.py": "# noqa: E402  tools/calibrate.py"
+  "# noqa: E402  tools/search_scenes.py (the sea box)": "# noqa: E402  tools/search_scenes.py (kotak laut)"
+  "# degrees, at the pixels of the table": "# derajat, pada piksel-piksel tabel"
+  "# test window: columns 8014 to 9037": "# jendela uji: kolom 8014 sampai 9037"
+  "\"\"\"Bilinear interpolation of a table given on (table_lines x table_pixels) to rows x cols.\"\"\"": "\"\"\"Interpolasi bilinear sebuah tabel yang diberikan pada (table_lines x table_pixels) ke rows x cols.\"\"\""
+  "# every column, table lines": "# setiap kolom, baris-baris tabel"
+  "# keep the data source open while reading": "# biarkan sumber data tetap terbuka selama membaca"
+  "# lines of the image with at least one sample on land": "# baris-baris citra dengan setidaknya satu sampel di daratan"
+  "# the sea strip, in lines of the image": "# jalur laut, dalam baris citra"
+  "#| fig-alt: \"Line chart across the width of the sea box, about 114 km. VV sea sigma nought lies between about minus 13 and minus 21 decibels, about 10 decibels above its noise floor, and removing the noise hardly moves it. VH with the noise kept lies just above its own noise floor, between about minus 25 and minus 29 decibels, and follows its curved shape across the sub-swath border; with the noise removed, VH lies around minus 30 to minus 35 decibels, with narrow spikes.\"": "#| fig-alt: \"Grafik garis melintang lebar kotak laut, sekitar 114 km. Sigma nought laut pada VV berada di antara sekitar minus 13 dan minus 21 desibel, sekitar 10 desibel di atas lantai deraunya, dan menghapus derau hampir tidak menggesernya. VH dengan derau dipertahankan berada tepat di atas lantai deraunya sendiri, di antara sekitar minus 25 dan minus 29 desibel, dan mengikuti bentuk lengkungnya melintasi batas sub-swath; dengan derau dihapus, VH berada di sekitar minus 30 sampai minus 35 desibel, dengan lonjakan-lonjakan sempit.\""
+  "#| fig-alt: \"Two grey images of the sea box in VH, in decibels on the same scale. Left, with the noise kept: the sea is mid-grey, with a brightness step at a vertical line, the sub-swath border, and faint horizontal bands. Right, with the noise removed: the sea is nearly black, below the lowest value of the scale, the step and the bands are gone, and the bright dots and the land are unchanged.\"": "#| fig-alt: \"Dua citra abu-abu kotak laut pada VH, dalam desibel dengan skala yang sama. Kiri, dengan derau dipertahankan: laut berwarna abu-abu sedang, dengan loncatan kecerahan pada sebuah garis vertikal, yaitu batas sub-swath, dan pita-pita horizontal yang samar. Kanan, dengan derau dihapus: laut hampir hitam, di bawah nilai terendah skala, loncatan dan pita-pitanya hilang, sedangkan titik-titik terang dan daratan tidak berubah.\""
+cells:
+  - n: 0
+    en: "397ccbbb767d"
+    id: |-
+      ---
+      title: "Bab 2: Kalibrasi dan penghapusan derau"
+      glance:
+        build: "kotak laut dalam sigma nought (σ⁰), VV dan VH, dengan dan tanpa derau radar itu sendiri, diperiksa langkah demi langkah terhadap rumus-rumus ESA"
+        needs: "Bab 1 sudah dijalankan sekali, sehingga citranya ada di folder data"
+        time: "sekitar dua menit (sebagian besar untuk menulis empat citra kotak laut)"
+        level: "sedikit Python dan NumPy; persamaan dijelaskan saat muncul"
+      ---
+
+      # Bab 2: Kalibrasi dan penghapusan derau
+
+      Bab 1 diakhiri dengan gambar dari angka-angka tersimpan, DN. Angka-angka itu menunjukkan kontras, tetapi DN sebesar
+      300 tidak bermakna sama di tepi dekat citra dan di tepi jauhnya, juga tidak sama pada VV dan pada VH. Bab ini
+      mengubahnya menjadi **sigma nought** (σ⁰), kekuatan gema per satuan luas di permukaan tanah, dengan dua tabel yang
+      menyertai setiap produk: tabel kalibrasi dan tabel derau. Bab ini lalu membandingkan VV dengan VH di atas laut, dan
+      menunjukkan mengapa VH lebih membutuhkan tabel derau daripada VV.
+
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - menuliskan sigma nought dari angka-angka tersimpan dan tabel kalibrasi, dan memeriksa tabel itu terhadap sudut datang
+        dari Bab 1;
+      - menginterpolasi tabel yang diberikan setiap beberapa baris dan piksel ke setiap piksel;
+      - menyusun derau radar dari komponen range dan komponen azimutnya, menyatakannya sebagai lantai derau (NESZ), dan
+        menghapusnya;
+      - menjelaskan mengapa VH di atas laut yang tenang mendekati lantai derau, dan apa akibat penghapusan derau terhadapnya.
+  - n: 1
+    en: "2d7593e49632"
+    id: |-
+      ## 1. Persiapan
+
+      **Sebelum menjalankan** bab ini, jalankan Bab 1 sekali: bab itu mengunduh citra yang disebut dalam `config.yml` ke
+      folder data. Bab ini menulis hasilnya ke `ch02/` di folder tersebut.
+  - n: 3
+    en: "5d1cd78c31de"
+    id: |-
+      ## 2. Tabel kalibrasi
+
+      Berkas kalibrasi setiap polarisasi memuat sebuah daftar vektor. Setiap vektor milik satu baris citra dan memberikan,
+      pada sekumpulan piksel, empat angka: tabel Aσ (`sigmaNought`), Aβ (`betaNought`), Aγ (`gamma`), dan Adn (`dn`)
+      (ledger L66). Baca tabel untuk VV:
+  - n: 5
+    en: "6c54d9be2fac"
+    id: |-
+      Catatan kalibrasi ESA memberikan rumus-rumusnya (ledger L66). Untuk produk GRD, DN adalah angka yang tersimpan di
+      berkas pengukuran, sebuah amplitudo, sehingga kuadratnya sebanding dengan daya:
+
+      $$\sigma^0 = \frac{\mathrm{DN}^2}{A_\sigma^2}, \qquad \beta^0 = \frac{\mathrm{DN}^2}{A_\beta^2},
+      \qquad \gamma^0 = \frac{\mathrm{DN}^2}{A_\gamma^2}$$
+
+      Ketiganya hanya berbeda pada luas yang menjadi pembagi gema: luas di permukaan tanah untuk σ⁰, luas pada bidang
+      jarak miring (slant range) untuk β⁰, dan luas yang menghadap radar untuk γ⁰. Catatan itu juga menjelaskan cara
+      tabel-tabel itu dibuat, dengan $\alpha$ sudut datang pada model Bumi dan $K$ sebuah konstanta kalibrasi (catatan itu
+      menuliskannya sebagai akar kuadrat; setelah dikuadratkan, bentuknya menjadi):
+
+      $$A_\sigma^2 = \frac{A_{dn}^2 K}{\sin\alpha}, \qquad A_\beta^2 = A_{dn}^2 K,
+      \qquad A_\gamma^2 = \frac{A_{dn}^2 K}{\tan\alpha}$$
+
+      Membagi satu tabel dengan tabel lain menghilangkan $A_{dn}$ dan $K$ dan menyisakan sudutnya. Dari rumus-rumus di atas:
+
+      $$\frac{A_\beta^2}{A_\sigma^2} = \sin\alpha, \qquad \frac{A_\gamma^2}{A_\sigma^2} = \cos\alpha$$
+
+      Rasio kedua adalah rasio yang diberikan oleh catatan itu sendiri. Bab 1 membaca sudut datang dari bagian lain
+      produk, yaitu grid geolokasi. Jika tabel-tabel itu memang seperti yang dikatakan catatan, keduanya harus sesuai:
+  - n: 7
+    en: "93a8f8ae12fe"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Sudut dari kedua rasio mengikuti sudut grid geolokasi di sepanjang seluruh swath,
+      dalam batas selisih yang dicetak. Jadi tabel Aσ sebagian besar adalah sudut datang yang menyamar: kekuatan gema yang
+      sama berarti σ⁰ yang lebih besar pada sudut landai daripada pada sudut curam, karena luas piksel di permukaan tanah
+      dibagi secara berbeda. Itulah sebabnya angka tersimpan saja tidak bisa dibandingkan di seluruh citra.
+  - n: 8
+    en: "8ccdecd94572"
+    id: |-
+      ## 3. Dari tabel ke setiap piksel
+
+      Tabel memiliki nilai setiap 40 piksel pada beberapa puluh baris, sedangkan citra memiliki nilai di setiap piksel.
+      Catatan itu menyebutkan bahwa tabel-tabel berubah secara halus sehingga aman diinterpolasi ke setiap piksel: "can
+      therefore be safely interpolated to each pixel" (ledger L66). Pilihan yang umum adalah interpolasi linear, pertama sepanjang baris di antara dua
+      piksel tabel $p_j \le p < p_{j+1}$:
+
+      $$A(l_k, p) = A(l_k, p_j) + \frac{p - p_j}{p_{j+1} - p_j}\,\bigl(A(l_k, p_{j+1}) - A(l_k, p_j)\bigr)$$
+
+      lalu, dengan cara yang sama, di antara dua baris tabel $l_k \le l < l_{k+1}$. Bersama-sama, keduanya membentuk
+      interpolasi bilinear. Kode di bawah melakukannya dengan `np.interp` pada jendela uji berukuran 1.024 kali 1.024
+      piksel di dalam kotak, melintasi batas antara dua sub-swath pertama yang ditemukan di Bab 1, dan menghitung σ⁰ di
+      sana tanpa menghapus derau apa pun:
+  - n: 10
+    en: "007b0ddb31a0"
+    id: |-
+      ## 4. Derau radar
+
+      Sebagian dari setiap gema sama sekali tidak berasal dari permukaan tanah: itu adalah derau termal, yang dihasilkan di
+      dalam instrumen itu sendiri. Tingkatnya, dinyatakan sebagai σ⁰, adalah noise equivalent sigma zero, NESZ, yaitu batas
+      penampang lintang radar yang dapat diukur ("a limit to the radar cross-section that can be measured"), dan derau
+      ini lebih tampak pada polarisasi silang ("more evident in cross-polarisation"), yaitu pada citra seperti VH,
+      karena gemanya lebih rendah (ledger L67). Prosesor tidak mengurangkannya; prosesor meninggalkan tabel
+      derau di dalam produk dan sebuah penanda yang menyatakan hal itu (ledger L67):
+  - n: 12
+    en: "6f6858741912"
+    id: |-
+      Derau η pada baris $l$ dan kolom $p$ adalah hasil kali dua komponen: komponen range, yang diberikan setiap beberapa
+      ratus baris dan diinterpolasi seperti tabel kalibrasi, dan komponen azimut, yang diberikan per blok sub-swath
+      (ledger L67):
+
+      $$\eta(l, p) = \eta_\mathrm{range}(l, p)\;\eta_\mathrm{azimuth}(l, p)$$
+
+      Derau adalah daya, seperti DN², sehingga dikurangkan dari DN², bukan dari DN. Sebuah piksel bisa berakhir di bawah
+      nol, yaitu di tempat gemanya lebih lemah daripada derau rata-rata; MPC-0392 menetapkan piksel-piksel itu menjadi 0
+      (ledger L67). Dengan kalibrasi dari bagian 3:
+
+      $$\sigma^0 = \frac{\max\bigl(\mathrm{DN}^2 - \eta,\; 0\bigr)}{A_\sigma^2}$$
+
+      dan kalibrasi yang sama mengubah derau itu sendiri menjadi σ⁰, yaitu lantai derau setiap piksel:
+
+      $$\mathrm{NESZ}(l, p) = \frac{\eta(l, p)}{A_\sigma^2(l, p)}$$
+
+      Tabel derau disusun blok demi blok, per sub-swath, seperti dijelaskan MPC-0392 bagian 6.1.2; `calibrate.Noise` di
+      `tools/calibrate.py` melakukan hal itu. Gunakan pada jendela uji dan selesaikan σ⁰ secara manual:
+  - n: 14
+    en: "af39589746fa"
+    id: |-
+      ## 5. Seluruh kotak, dan pemeriksaan terhadap alat
+
+      `calibrate.calibrate` di `tools/calibrate.py` melakukan hal yang sama untuk seluruh jendela, jalur demi jalur, dan
+      menulis GeoTIFF yang mempertahankan titik kontrol tanah, untuk Bab 3. Tulis kotak dalam kedua polarisasi, sekali
+      dengan derau dihapus dan sekali dengan derau dipertahankan.
+
+      **Sel lambat:** sekitar satu setengah menit di komputer penulis, untuk empat citra berukuran sekitar 11.000 kali
+      9.000 piksel.
+  - n: 16
+    en: "ea5d465a4dfb"
+    id: |-
+      Baca kembali jendela uji dari citra VV yang ditulis alat itu dan bandingkan dengan σ⁰ yang dihitung secara manual di
+      bagian 3 dan 4. Alat itu menulis bilangan float 32-bit, sehingga selisih sekitar satu per sepuluh juta adalah
+      pembulatan:
+  - n: 18
+    en: "d112a801e865"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Alat dan perhitungan manual sesuai hingga batas pembulatan bilangan 32-bit, dan
+      keduanya menetapkan piksel yang sama menjadi 0. Mulai dari sini, bab-bab berikutnya memakai alat tersebut.
+  - n: 19
+    en: "5ef639b03d56"
+    id: |-
+      ## 6. VV dan VH di atas laut
+
+      Masking daratan dilakukan dengan benar di Bab 3. Di sini pilihan yang lebih sederhana sudah cukup: sebuah jalur selebar 2.000
+      baris yang melintang seluruh lebar kotak tanpa daratan di dalamnya. Sel di bawah mengambil sampel kotak setiap 40
+      piksel, menempatkan setiap sampel dengan titik kontrol tanah, mengujinya terhadap poligon daratan OpenStreetMap di
+      `inputs/land_osm.geojson`, dan mengambil rangkaian 2.000 baris pertama yang tidak memiliki satu pun sampel di
+      daratan.
+  - n: 22
+    en: "7eaf026dc5e6"
+    id: |-
+      Rata-rata di sini adalah rata-rata σ⁰ dalam satuan linear, yang kemudian diubah ke dB. Median akan menyesatkan di
+      sini: dengan derau dihapus, hampir separuh laut VH bernilai tepat 0, dan median laut seperti itu lebih banyak
+      bercerita tentang nol-nolnya daripada tentang lautnya. Gambar menunjukkan, melintang lebar kotak, rata-rata σ⁰ jalur
+      laut dalam langkah 100 kolom, untuk setiap polarisasi, sebelum dan sesudah derau dihapus, beserta lantai derau dari
+      baris tengah.
+  - n: 24
+    en: "7a7bf935e548"
+    id: |-
+      **Lihat dulu sebelum lanjut.** VV di atas laut ini berada sekitar 10 dB atau lebih di atas lantai deraunya, dan
+      menghapus derau menurunkan rata-ratanya kurang dari setengah desibel (dicetak di atas). VH lain ceritanya: dengan
+      derau dipertahankan, VH berada tepat di atas lantai deraunya sendiri dan mengikuti lengkungnya di sepanjang swath,
+      sehingga sebagian besar yang direkam VH di atas laut ini adalah derau radar itu sendiri. Menghapus derau menurunkan
+      rata-rata VH sekitar 5 dB dan menyisakan hampir separuh piksel lautnya bernilai tepat 0, yaitu di tempat gemanya
+      lebih lemah daripada derau rata-rata. Lonjakan-lonjakan sempit itu kemungkinan besar berasal dari beberapa piksel
+      yang sangat terang, seperti kapal, yang berbobot besar dalam rata-rata 100 kolom. Laut itu sendiri juga tidak
+      merata: VV naik dan turun beberapa desibel di sepanjang kotak. SAR peka terhadap pola kekasaran permukaan laut
+      akibat angin: SAR "is sensitive to spatially varying surface roughness patterns caused by winds on the ocean
+      surface" (ledger L68); bercak-bercak yang lebih gelap dan lebih
+      terang di Bab 1 adalah pola semacam itu.
+  - n: 25
+    en: "5f9be35a71f1"
+    id: |-
+      ## 7. Gambar dalam sigma nought
+
+      Kotak VH yang sama, dengan derau dipertahankan dan dihapus, dirata-ratakan ke piksel 160 m seperti di Bab 1:
+  - n: 27
+    en: "872c31d9f74b"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Dengan derau dipertahankan, laut menampilkan pola derau itu sendiri: loncatan di
+      batas sub-swath, dan pita-pita horizontal yang samar kira-kira setiap 42 baris gambar ini, yaitu 672 baris citra,
+      jarak antarvektor range derau yang dicetak di bagian 4. Dengan derau dihapus, loncatan dan pita-pita itu hilang, dan
+      laut turun di bawah nilai terendah skala. Titik-titik terang dan daratan tidak berubah: gemanya jauh di atas derau,
+      sehingga menghapus derau hampir tidak mengubahnya.
+
+      ## 8. Citra mana yang dipakai detektor
+
+      Menghapus derau tepat untuk mengukur laut, dan membuat peta di Bab 8 merata. Untuk menemukan kapal, ada konsekuensinya:
+      nilai-nilai nol. Detektor di Bab 4 membandingkan setiap piksel dengan rata-rata dan sebaran laut di sekitarnya, dan
+      laut yang banyak pikselnya bernilai tepat 0 memiliki sebaran yang tidak lagi menggambarkan laut. Pada citra yang
+      dipakai untuk uji pertama Bab 4, menghapus derau dan menetapkan nilai negatif menjadi 0 membuat 46% laut VH bernilai
+      tepat 0; mengurangkan derau tanpa menetapkan apa pun menjadi 0 menghasilkan skor yang sama dengan mempertahankannya
+      (ledger L23). Jadi detektor bekerja pada citra dengan derau dipertahankan, sedangkan citra dengan derau dihapus
+      dipakai untuk dilihat dan untuk peta.
+  - n: 28
+    en: "0280347707ec"
+    id: |-
+      ## Checkpoint {#checkpoint}
+  - n: 30
+    en: "162ff9bfb1c6"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | `FileNotFoundError` untuk zip | Bab 1 belum dijalankan, atau `config.yml` menunjuk ke tempat lain | jalankan Bab 1, atau atur `data` / `S1_DATA` |
+      | `the product says thermal noise is already removed` | produk yang diproses dengan derau sudah dikurangkan | tidak ada yang perlu diperbaiki: alat itu lalu hanya mengkalibrasi (ledger L67) |
+      | sudut-sudut di bagian 2 berbeda beberapa derajat | yang terbaca adalah berkas kalibrasi dari polarisasi lain atau citra lain | baca berkas kalibrasi dari citra dan polarisasi yang sama |
+      | `MemoryError` di bagian 6 | jalur laut dalam bilangan 64-bit membutuhkan sekitar 1 GB | perpendek jalurnya (`sy1`) |
+      | bagian 5 lambat | zip dibaca melalui `/vsizip/`, blok demi blok | simpan folder data di disk lokal, bukan di folder jaringan atau folder yang disinkronkan |
+
+      ## Selanjutnya
+
+      [Bab 3](03-on-the-map.ipynb) menempatkan citra-citra ini di peta: mengubahnya ke UTM (*warp*) dengan titik kontrol
+      tanahnya, membuat mask daratan, dan mengukur seberapa jauh setiap piksel dari pantai.
+
+      ## Referensi
+
+      - ESA, Radiometric Calibration of S-1 Level-1 Products Generated by the S-1 IPF, ESA-EOPG-CSCOP-TN-0002, Issue 1,
+        2015, bagian 3 dan 4: tabel kalibrasi dan rumus-rumus di bagian 2 dan 3,
+        <https://sentinels.copernicus.eu/documents/247904/685163/S1-Radiometric-Calibration-V1.0.pdf> (ledger L66)
+      - ESA S-1 Mission Performance Centre, Thermal Denoising of Products Generated by the S-1 IPF, MPC-0392, Issue 1.1,
+        2017, bagian 3 dan 6: NESZ, tabel derau, dan penghapusan derau di bagian 4,
+        <https://sentinels.copernicus.eu/documents/247904/2142675/Thermal-Denoising-of-Products-Generated-by-Sentinel-1-IPF>
+        (ledger L67)
+      - ESA SentiWiki, S1 Applications: permukaan laut dan angin, <https://sentiwiki.copernicus.eu/web/s1-applications>
+        (ledger L68)
+      - Mengapa detektor mempertahankan derau: ledger L23
+      - Poligon daratan: kontributor OpenStreetMap, ODbL, `inputs/README.md` di repositori
+
+      Contains modified Copernicus Sentinel data 2026 (ledger L64).

@@ -1,7 +1,8 @@
-# Publishes the site on GitHub Pages (decisions.md D9, ledger L57): the map at en/map/ and id/map/ with its data at data/,
-# built by tools/site.py from the history on main. It runs after every run of the workflow `ships` (the run may have
-# committed a new scene; a push by the bot itself starts no workflow, decisions.md source G13), when the author pushes a change to
-# the map or to what builds it, and by hand. It never runs the pipeline and holds no S3 key, and it is a workflow of
+# Publishes the site on GitHub Pages (decisions.md D9): the tutorial in en/ and id/, rendered by Quarto from executed
+# notebooks (no chapter is run here), and the map at en/map/ and id/map/ with its data at data/, built by
+# tools/webmap.py from the history on main. `python tools/site.py render` does all of it and checks the result. It runs
+# after every run of the workflow `ships` (the run may have committed a new scene; a push by the bot itself starts no
+# workflow, decisions.md source G13), when the author pushes a change to the site or to what builds it, and by hand. It never runs the pipeline and holds no S3 key, and it is a workflow of
 # its own so that a failure here cannot stop a run or touch the history.
 
 name: pages
@@ -13,8 +14,21 @@ on:
   push:
     branches: [main]
     paths:
+      - "en/**"
+      - "id/**"
+      - "assets/**"
+      - "index.qmd"
+      - "_quarto.yml"
+      - "tutorial.yml"
+      - "ledger.md"
       - "map/**"
       - "tools/site.py"
+      - "tools/prepare.py"
+      - "tools/common.py"
+      - "tools/check_site.py"
+      - "tools/check_size.py"
+      - "tools/translations.py"
+      - "tools/webmap.py"
       - "tools/history.py"
       - "inputs/history/**"
       - ".github/workflows/pages.yml"
@@ -43,11 +57,16 @@ jobs:
         with:
           environment-name: site
           create-args: >-
-            -c conda-forge python=3.14 gdal=3.12.3 numpy=2.5.4
+            -c conda-forge python=3.14 gdal=3.12.3 numpy=2.5.4 pyyaml nbformat jupyter
           cache-environment: false
-      - name: Build the site
+      - uses: quarto-dev/quarto-actions/setup@v2.2.0
+        with:
+          version: 1.11.9
+      - name: Translation status (report only)
+        run: python tools/translations.py
+      - name: Render the tutorial, add the map, check the site
         run: |
-          python tools/site.py --site _site
+          python tools/site.py render
           git log -1 --format='history at %h %cI' -- inputs/history
       - uses: actions/upload-pages-artifact@v5.0.0
         with:

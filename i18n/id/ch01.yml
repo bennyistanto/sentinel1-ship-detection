@@ -1,0 +1,246 @@
+# Bab 1, edisi Bahasa Indonesia. Build: python tools/i18n.py build 1
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch01.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 1
+source: en/01-one-radar-image.ipynb
+comments:
+  "# the repository": "# repositori"
+  "# noqa: E402  reading a product: tools/calibrate.py": "# noqa: E402  membaca produk: tools/calibrate.py"
+  "# noqa: E402  the catalogue and the sea box: tools/search_scenes.py": "# noqa: E402  katalog dan kotak laut: tools/search_scenes.py"
+  "# Western Indonesia Time, UTC+7": "# Waktu Indonesia Barat, UTC+7"
+  "\"\"\"The documentation of a field in the product schema; the first one that holds `contains`.\"\"\"": "\"\"\"Dokumentasi sebuah field dalam skema produk; field pertama yang memuat `contains`.\"\"\""
+  "# Hz": "# Hz"
+  "# degrees from north": "# derajat dari utara"
+  "# m/s, exact (ledger L63)": "# m/s, eksak (ledger L63)"
+  "#| fig-alt: \"Two line charts across the width of the scene. Left: the incidence angle rises from about 30 degrees at the near edge to about 46 degrees at the far edge. Right: the slant range rises from about 800 to about 950 kilometres.\"": "#| fig-alt: \"Dua grafik garis sepanjang lebar citra. Kiri: sudut datang naik dari sekitar 30 derajat di tepi dekat hingga sekitar 46 derajat di tepi jauh. Kanan: jarak miring naik dari sekitar 800 hingga sekitar 950 kilometer.\""
+  "#| fig-alt: \"Map in longitude and latitude of the scene outline, a tilted rectangle from about 98.8 to 101.3 degrees east and 1.5 to 3.5 degrees north, filled with the dots of the geolocation grid, with an arrow pointing south-south-west for the flight direction and the sea box as a dashed rectangle against the eastern edge of the scene.\"": "#| fig-alt: \"Peta dalam bujur dan lintang dari garis batas citra, sebuah persegi panjang miring dari sekitar 98,8 hingga 101,3 derajat bujur timur dan 1,5 hingga 3,5 derajat lintang utara, berisi titik-titik grid geolokasi, dengan panah yang menunjuk ke selatan-barat daya sebagai arah terbang, dan kotak laut sebagai persegi panjang putus-putus yang menempel pada tepi timur citra.\""
+  "# The image is made of three sub-swaths, side by side in range; the noise table says where each one starts.": "# Citra ini terdiri dari tiga sub-swath, berdampingan dalam arah range; tabel derau menyebutkan di mana masing-masing dimulai."
+  "#| fig-alt: \"Two grey images side by side of the sea box in the image's own rows and columns, VV on the left and VH on the right, with a dashed orange vertical line at the border between two sub-swaths. Land is bright in the two lower corners. The sea in VV has large darker and brighter patches; in VH the sea is darker, small bright dots stand out, and the sea is a little brighter on one side of the dashed line than on the other.\"": "#| fig-alt: \"Dua citra abu-abu kotak laut berdampingan, dalam baris dan kolom citra itu sendiri, VV di kiri dan VH di kanan, dengan garis vertikal oranye putus-putus di batas antara dua sub-swath. Daratan tampak terang di dua sudut bawah. Laut pada VV memiliki bercak besar yang lebih gelap dan lebih terang; pada VH laut lebih gelap, titik-titik terang kecil menonjol, dan laut sedikit lebih terang di satu sisi garis putus-putus dibanding sisi lainnya.\""
+cells:
+  - n: 0
+    en: "096128ac9a20"
+    id: |-
+      ---
+      title: "Bab 1: Mencari dan membuka citra Sentinel-1"
+      glance:
+        build: "daftar citra Sentinel-1 di atas Selat Malaka, geometri salah satunya, dan tampilan pertama kotak lautnya"
+        needs: "environment Python repositori ini; akun gratis Copernicus Data Space hanya untuk mengunduh citra (bagian 3)"
+        time: "kurang dari 15 detik setelah citra ada di disk (8 sampai 11 detik pada eksekusi penulis), ditambah unduhan sekitar 1,1 GB pada kali pertama"
+        level: "sedikit Python; baru mengenal radar"
+      ---
+
+      # Bab 1: Mencari dan membuka citra Sentinel-1
+
+      Setiap bab dalam tutorial ini bekerja pada potongan laut yang sama: sebuah kotak sekitar 100 kali 72 km di Selat
+      Malaka, di lepas pantai Riau, Sumatra (ledger L10). Bab ini mencari citra radar yang mencakupnya, mengambil salah
+      satunya, lalu membaca dari berkas-berkas produk itu sendiri bagaimana satelit memandang laut: dari jarak berapa, pada
+      sudut berapa, dan dengan panjang gelombang berapa. Belum ada piksel yang dikalibrasi; itu bagian Bab 2.
+
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - mencari citra Sentinel-1 di atas suatu wilayah dalam katalog Copernicus, tanpa akun;
+      - menjelaskan apa isi produk Sentinel-1 Ground Range Detected (GRD), dan berkas mana menyimpan apa;
+      - membaca panjang gelombang radar, jarak miring, dan sudut datang dari anotasi produk, serta mengubah waktu menjadi
+        jarak;
+      - menggambar garis batas sebuah citra dan gambar pertama kotak laut yang belum dikalibrasi.
+  - n: 1
+    en: "7245e6791e02"
+    id: |-
+      ## 1. Persiapan
+
+      **Sebelum menjalankan** bab ini, buat environment repositori ini satu kali
+      (`conda env create -f environment.yml`, lalu `conda activate s1-ships`) dan jalankan Jupyter dari folder repositori.
+      Dua pengaturan dalam `config.yml` di root repositori dibaca di sini:
+
+      - `data`: folder untuk citra dan untuk semua yang ditulis oleh bab-bab ini. Satu citra berukuran sekitar 1,1 GB
+        (ledger L3), jadi pilih disk dengan ruang kosong beberapa GB dan letakkan di luar OneDrive, Dropbox, atau Google
+        Drive. Variabel lingkungan `S1_DATA`, bila diatur, menggantikannya.
+      - `scene`: id katalog dari citra yang dipakai bab-bab ini.
+
+      Sel di bawah membaca keduanya beserta alat-alat repositori ini di `tools/`, lalu mencetak versi yang dipakai.
+  - n: 3
+    en: "0d952d55ac1b"
+    id: |-
+      ## 2. Citra mana yang mencakup kotak?
+
+      Sentinel-1 membawa radar apertur sintetis pita C, dengan frekuensi tengah 5,405 GHz (ledger L59). Radar ini
+      memancarkan pulsa gelombang mikronya sendiri dan merekam gemanya, sehingga dapat melihat laut pada malam hari dan
+      menembus awan, hal yang tidak bisa dilakukan satelit optis. Di atas daratan dan pesisir, sebagian besar perekamannya
+      memakai mode Interferometric Wide swath (IW), sebuah jalur selebar 250 km, dalam dua polarisasi, VV dan VH
+      (ledger L59). Satu satelit kembali ke jejak lintasan yang sama setiap 12 hari (ledger L59).
+
+      Copernicus Data Space Ecosystem mendaftar setiap citra dalam katalog STAC (ledger L62). Mencari di dalamnya tidak
+      memerlukan akun (ledger L1). `search_scenes.search` meminta citra IW GRD yang garis batasnya mencakup satu titik; di
+      sini titik pusat kotak, untuk Oktober dan November 2026.
+  - n: 5
+    en: "9b625c88d9fc"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Setiap citra berasal dari satu lintasan satelit, pada salah satu dari dua waktu dalam
+      sehari: satu untuk lintasan yang bergerak ke utara (naik, pada malam hari Waktu Indonesia Barat) dan satu untuk
+      lintasan yang bergerak ke selatan (turun, pagi-pagi sekali), masing-masing pada orbit relatifnya sendiri. Dalam satu
+      arah, citra berjarak 12 hari, yaitu siklus ulang satu satelit (ledger L59), dan kedua arah berselisih 6 hari, sehingga
+      kotak terlihat kira-kira setiap 6 hari. Dalam daftar ini lintasan naik 26 Oktober tidak ada, sehingga ada satu celah
+      selama 24 hari; katalog tidak menyebutkan sebabnya. Semua citra berasal dari satu satelit, Sentinel-1D. Kolom ukuran
+      adalah angka dari katalog, yang mendekati, tetapi tidak persis sama dengan, ukuran unduhan (ledger L4).
+  - n: 6
+    en: "bf3dfee2e979"
+    id: |-
+      ## 3. Mengunduh satu citra
+
+      Katalognya terbuka, tetapi mengunduh memerlukan akun gratis Copernicus Data Space Ecosystem (ledger L4). Tulis nama
+      pengguna dan kata sandinya dalam berkas `.env` di root repositori, seperti contoh di `.env.example`; git mengabaikan
+      `.env`, sehingga kata sandi tidak pernah masuk ke repositori. `tools/download_scene.py` lalu mengambil zip produk,
+      melanjutkan unduhan yang terputus, dan menguji zip setelah selesai. Citra yang sudah ada di folder data tidak diunduh
+      lagi.
+
+      **Sel lambat:** pada kali pertama, sel ini mengunduh sekitar 1,1 GB; di koneksi penulis waktunya sekitar 105 detik
+      (ledger L4). Pada eksekusi yang ditampilkan di sini, citra sudah ada di folder.
+  - n: 8
+    en: "9ac79730695e"
+    id: |-
+      ## 4. Isi produk
+
+      Produk Sentinel-1 adalah sebuah folder dalam format SAFE, di sini dikemas dalam satu zip. Hitung berkasnya per folder:
+  - n: 10
+    en: "337f654b2308"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Hampir seluruh ukurannya ada di `measurement/`: satu citra per polarisasi, VV dan VH,
+      sebagai Cloud Optimized GeoTIFF (`-cog` pada namanya). Produk GRD menyimpan satu citra terdeteksi per polarisasi
+      (ledger L60). Selebihnya berukuran kecil dan berisi berkas yang mendeskripsikan produk itu sendiri:
+
+      - `annotation/`: satu berkas XML per polarisasi berisi geometri akuisisi, dipakai di bagian 6;
+      - `annotation/calibration/`: tabel kalibrasi dan tabel derau, dipakai di Bab 2;
+      - `support/`: skema XML yang mendefinisikan setiap field anotasi, beserta satuannya;
+      - `manifest.safe`: daftar semua berkas, dan `preview/` berisi gambar kecil.
+  - n: 11
+    en: "a9b6200762e1"
+    id: |-
+      ## 5. Apa yang dilihat GDAL
+
+      GDAL membaca berkas di dalam zip melalui jalur `/vsizip/`, tanpa mengekstraknya. `calibrate.Product` (di
+      `tools/calibrate.py`) mencari berkas-berkas produk berdasarkan nama dan memberikan jalur GDAL-nya. Buka citra VV:
+  - n: 13
+    en: "8283cd542ff7"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Citra ini tidak memiliki geotransform: baris dan kolomnya tidak mengikuti grid peta.
+      Barisnya mengikuti arah terbang satelit (azimut) dan kolomnya jarak menjauh dari satelit (range). Yang mengikatnya ke
+      permukaan bumi adalah grid titik kontrol tanah (GCP), masing-masing memberikan bujur dan lintang untuk satu baris dan
+      kolom; GDAL membacanya dari anotasi (ledger L61). Bab 3 memakainya untuk menempatkan citra di peta. Nilainya bilangan
+      bulat (UInt16): belum merupakan besaran fisis.
+  - n: 14
+    en: "a0bc7b51819a"
+    id: |-
+      ## 6. Bagaimana radar memandang laut
+
+      Berkas anotasi mencatat akuisisi, dan skema di `support/` menjelaskan arti setiap field. Cetak definisi field yang
+      dipakai di bawah, langsung dari skema produk ini:
+  - n: 16
+    en: "d6800fb34309"
+    id: |-
+      Sekarang baca nilainya. `product.xml` mengurai anotasi satu polarisasi; grid titik geolokasi menyimpan, untuk setiap
+      titik, baris dan kolomnya, bujur dan lintangnya, waktu jarak miring (slant range time), dan sudut datang.
+  - n: 18
+    en: "5de5e5f7b4ba"
+    id: |-
+      Tiga hubungan mengubah field-field ini menjadi jarak. Panjang gelombang diperoleh dari frekuensi dan kecepatan cahaya
+      $c$ = 299.792.458 m/s (eksak, ledger L63):
+
+      $$\lambda = \frac{c}{f_0}$$
+
+      Waktu jarak miring $\tau$ adalah waktu bolak-balik, seperti disebutkan skema: pulsa menempuh perjalanan ke permukaan
+      dan kembali. Jarak dari radar ke titik di permukaan, yaitu jarak miring $R$, karenanya setengah dari jarak yang
+      ditempuh cahaya dalam waktu tersebut:
+
+      $$R = \frac{c\,\tau}{2}$$
+
+      Penalaran yang sama memberikan jarak antarsampel yang direkam radar sepanjang jarak miring, satu sampel setiap $1/f_s$
+      detik, dan, pada permukaan datar yang dilihat dengan sudut datang $\theta$, jarak antarsampel di permukaan:
+
+      $$\Delta r = \frac{c}{2 f_s}, \qquad \Delta x_g = \frac{\Delta r}{\sin\theta}$$
+
+      Hubungan kedua berlaku untuk permukaan datar dan mengabaikan kelengkungan Bumi, jadi bacalah sebagai perkiraan.
+  - n: 20
+    en: "d53359433620"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Panjang gelombangnya sekitar 5,5 cm, dan itulah yang dimaksud dengan pita C
+      (ledger L59). Radar ini memandang ke samping: tepi dekat citra dilihat dengan sudut curam dan tepi jauh dengan sudut
+      lebih landai, dari jarak beberapa puluh kilometer lebih jauh. Sampel direkam setiap beberapa meter di permukaan,
+      tetapi produk menyimpan satu piksel setiap 10 m dengan resolusi sekitar 20 kali 22 m (ledger L60): GRD berarti gema
+      telah dideteksi (hanya kekuatannya yang dipertahankan) dan disampel ulang ke jarak tanah (ground range). Lebar citra sesuai
+      dengan jalur 250 km pada mode IW (ledger L59).
+
+      Dua gambar di bawah menampilkan grid yang sama: bagaimana sudut dan jarak bertambah sepanjang lebar jalur, dan di mana
+      letak citra, beserta kotak laut dan garis pantai.
+  - n: 23
+    en: "97168233042e"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Citra ini berupa jalur selebar sekitar 250 km, miring mengikuti orbit, dan kotak
+      terletak di dalamnya, dekat tepi timurnya, yaitu tepi dekat untuk lintasan ini. Setiap citra dari kedua lintasan memuat
+      seluruh kotak (ledger L10), sehingga satu citra per lintasan sudah cukup. Koordinat sudut yang dicetak di bawah peta
+      menunjukkan orientasi citra ini. Baris pertamanya adalah tepi utara, dan kolom pertamanya tepi timur: dalam
+      baris dan kolom citra itu sendiri, utara ada di atas tetapi timur ada di kiri, bayangan cermin dari sebuah peta. Ingat
+      hal ini untuk gambar berikutnya.
+  - n: 24
+    en: "2e464ec0f2c7"
+    id: |-
+      ## 7. Tampilan pertama kotak laut
+
+      `calibrate.box_window` mencari baris dan kolom citra yang memuat kotak, dengan bantuan titik kontrol tanah. Baca kedua
+      polarisasi di sana, melalui overview, dengan piksel sekitar 160 m alih-alih 10 m, yang sudah cukup untuk melihat laut
+      dan kapal-kapal yang lebih besar. Angkanya belum dikalibrasi, tetapi kuadratnya sebanding dengan kekuatan gema,
+      sehingga skala desibel sudah menampilkan kontras:
+
+      $$x_\mathrm{dB} = 10 \log_{10} x, \qquad x = \mathrm{DN}^2$$
+
+      dengan DN adalah angka yang tersimpan. Bab 2 mengganti DN² dengan besaran yang terkalibrasi; skalanya tetap sama.
+  - n: 27
+    en: "918657875279"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Laut adalah area luas yang lebih gelap; daratan, di dua sudut bawah, lebih terang dan
+      lebih kasar. Lautnya tidak seragam: VV menampilkan bercak besar yang lebih gelap dan lebih terang. Titik-titik terang
+      kecil di laut adalah gema yang kuat: sebagian besar kapal, tetapi juga bangunan tetap dan benda lain, yang dipilah di
+      Bab 4 dan 5. Titik-titik ini lebih menonjol pada VH, tempat laut lebih gelap. Pada VH, kecerahan laut juga berubah di
+      garis putus-putus, yaitu batas antara sub-swath pertama dan kedua yang dicetak di atas: sebagian dari yang direkam VH
+      di atas laut yang gelap adalah derau radar itu sendiri, yang berbeda dari satu sub-swath ke sub-swath berikutnya. Bab 2
+      menghapusnya. Gambar ini masih dalam baris dan kolom citra itu sendiri, terbalik seperti cermin sebagaimana ditemukan di bagian 6,
+      sehingga Bab 3 menempatkannya di peta.
+  - n: 28
+    en: "a5f794c8393b"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan galat bila temuan bab ini tidak sesuai dengan yang diharapkan bab-bab berikutnya.
+  - n: 30
+    en: "91f4bd1ba960"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `ModuleNotFoundError: No module named 'osgeo'` | notebook tidak berjalan di environment repositori ini | `conda activate s1-ships`, lalu jalankan Jupyter lagi, atau pilih kernel tersebut |
+      | `ModuleNotFoundError: No module named 'calibrate'` | Jupyter dijalankan di luar repositori, sehingga `ROOT` salah | jalankan Jupyter dari folder repositori |
+      | `search failed after 4 tries` | tidak ada jaringan, atau katalog sedang tidak aktif | coba lagi nanti; pencarian tidak memerlukan akun |
+      | unduhan berhenti dengan HTTP 401 | tidak ada akun di `.env`, atau kata sandi salah | isi `.env` seperti contoh di `.env.example` |
+      | daftar citra berbeda dari yang ditampilkan | katalog berubah: citra ditambahkan, dan terkadang diproses ulang dengan id baru | tidak ada yang perlu diperbaiki; bab ini memakai citra yang disebut di `config.yml` |
+      | `no manifest.safe in ...` | zip tidak lengkap atau bukan produk Sentinel-1 | hapus zip tersebut dan jalankan bagian 3 lagi |
+
+      ## Selanjutnya
+
+      [Bab 2](02-backscatter.ipynb) mengubah angka yang tersimpan menjadi sigma nought (σ⁰), yaitu kekuatan gema per satuan luas,
+      dengan tabel kalibrasi dan tabel derau yang ditemukan di bagian 4, lalu membandingkan VV dengan VH di atas laut.
+
+      ## Referensi
+
+      - ESA SentiWiki, S1 Mission: frekuensi, mode IW, siklus ulang, satelit,
+        <https://sentiwiki.copernicus.eu/web/s1-mission> (ledger L59)
+      - ESA SentiWiki, S1 Products: produk GRD, jarak piksel dan resolusi IW GRD High Resolution,
+        <https://sentiwiki.copernicus.eu/web/s1-products> (ledger L60)
+      - Skema produk itu sendiri, `support/s1-level-1-product.xsd` di dalam zip: definisi yang dicetak di bagian 6
+      - Copernicus Data Space Ecosystem, katalog produk STAC,
+        <https://documentation.dataspace.copernicus.eu/APIs/STAC.html> (ledger L62)
+      - GDAL, driver SAFE, <https://gdal.org/en/stable/drivers/raster/safe.html> (ledger L61)
+      - NIST, nilai kecepatan cahaya CODATA 2022, <https://physics.nist.gov/cgi-bin/cuu/Value?c> (ledger L63)
+      - Pemberitahuan hukum data Sentinel: cara mencantumkan sumber data,
+        <https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice> (ledger L64)
+
+      Contains modified Copernicus Sentinel data 2026 (ledger L64).

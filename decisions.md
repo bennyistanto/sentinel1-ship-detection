@@ -98,11 +98,28 @@ milestones, decisions and sources it held are here under the same numbers.
 - **D9 How the site is published** (decided 2026-12-09, L57). GitHub Pages, which on GitHub Free needs a public
   repository (source G12); the repository is public since 2026-12-09 (L55). The site is laid out for the tutorial:
   `en/` and `id/` hold the chapters, the map is `en/map/` and `id/map/` (one page in two languages), and its data is
-  `data/` at the root, shared by both. It is built by `tools/site.py --site` and deployed by the workflow `pages`
-  (`.github/workflows/pages.yml`) after every run of `ships`, on a push to the map or to what builds it, or by hand. A
+  `data/` at the root, shared by both. The chapters are a Quarto website made from the OSGeo Indonesia tutorial
+  template (`tutorial-template`: `_quarto.yml`, `tutorial.yml`, `assets/`, `tools/site.py` and the tools it calls);
+  `python tools/site.py render` renders them, adds the map with `tools/webmap.py --site` (called `tools/site.py`
+  before 2026-12-09, L65) and checks the result. The workflow `pages` (`.github/workflows/pages.yml`) runs it and
+  deploys after every run of `ships`, on a push to the site or to what builds it, or by hand. A
   push by the bot starts no workflow (G13), which is why `pages` follows `ships` instead of the bot's commit. It is a
   workflow of its own so that a failure there cannot stop a run. All links are relative, so the site keeps working
   when the repository moves to another owner (M8).
+
+- **D10 A second detector with machine learning** (decided by the author 2026-12-09). The tutorial and the map offer two
+  methods: **Classic**, the CFAR-type detector of D7 and pipeline step 8, and **Machine learning**: the same detector run
+  with a lower threshold as a prescreener, then a classifier (random forest or logistic regression, scikit-learn) that
+  keeps or drops each candidate from a few measurements of it (brightness in VV and VH, their ratio, size, elongation,
+  contrast with the sea around it, whether something was at the same place in an earlier scene), trained on objects
+  labelled by eye (M1, M2, and more labelled for it). This prescreener-and-discriminator design is the usual one in the
+  SAR ship-detection literature (to be read and cited in the chapter). Evaluated on scenes it was not trained on, with
+  intervals. Later, as a comparison only: the pretrained Sentinel-1 vessel model of Ai2 (`allenai/rslearn_projects`),
+  whose code and weights are said to be Apache-2.0 and its labels CC BY 4.0 (to be checked in its licence files before
+  any download); it needs PyTorch, a 1.26 GB checkpoint and an earlier scene of the same track, and its time on a CPU
+  runner is unknown. Rejected for training: xView3-SAR (no licence found, no scenes in Southeast Asia), LS-SSDD-v1.0
+  (non-commercial, 8-bit JPEG). The learned detector joins the scheduled run only after the M4 gate, so the two weeks of
+  M4 run unchanged code. Notes: `temp/ml-research.md` (local).
 
 ## Decisions open
 
@@ -110,6 +127,14 @@ milestones, decisions and sources it held are here under the same numbers.
   detections, but needs an account and allows only non-commercial use (S16). Its caveats: industrial vessels, most under 15 m
   missed, nothing within 1 km of shore; whether single positions can be downloaded is not yet checked (M1 audit B8).
   Possible use: the author compares once and reports the numbers, without publishing their data. Otherwise the checks are visual and by consistency between scenes.
+  **Done 2026-12-09 (L82):** the author downloaded the monthly SAR vessel detection CSVs (June to November 2026). Chapter 6,
+  section 9 reads the reader's own download (`gfw` in `config.yml` or `GFW_DATA`) and prints only counts; no GFW rows
+  are in the repository. A December file would add the scenes of 2026-12-01 onward.
+
+- **D11 Ring sums in 64-bit** (open, found 2026-12-09, L72). `detect.ring_stats` loses the ring variance to float32
+  cancellation when a very bright pixel lies in the guard square. On the five M2 scenes it changed no object count and
+  made some objects a few pixels larger. Fix after the M4 gate (cast to float64 in `ring_stats`), then re-freeze with
+  new fingerprints, rerun `tools/check_precision.py` and compare the history of points before and after.
 
 ## Sources
 
@@ -158,3 +183,45 @@ read. A row marked b corrects or widens the row with the same number. "ledger Ln
 | S22 | For M1: in the box, 42 % of VH pixels are 0 after noise removal (calm sea below the noise floor); VV 0.5 %. CFAR on VH must handle many zeros, or detection uses VV, or a sum. Decide in M1 | ledger L11 |
 | G12 | GitHub Free for personal accounts includes "GitHub Pages in public repositories"; creating a site: if the account uses GitHub Free, "the repository must be public". Where a plan allows a private repository, the site is still "publicly available on the internet"; private publishing needs GitHub Enterprise Cloud (organization). Whether GitHub Pro may publish from a private repository is not stated plainly on the pages read | https://docs.github.com/en/get-started/learning-about-github/githubs-plans ; https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site ; https://docs.github.com/en/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site |
 | G13 | Events caused by the repository's GITHUB_TOKEN "do not create workflow runs", except `workflow_dispatch` and `repository_dispatch`; so the bot's history commit does not start a push-triggered workflow. `workflow_run` chains at most three levels; whether it fires for a run started by GITHUB_TOKEN was not read verbatim | https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows |
+
+## D12: what the machine learning detector keeps before it joins the daily run
+
+Chapter 6 (ledger L78): the forest finds 34 of 36 labelled targets against 25 for the classic detector, but only 0.58
+of its points are called a target by both blind labellers, against 0.78; its new points 0.45, and as low as 0.28 on
+scenes with large bright patches of sea, which the random tiles hardly sampled (46 of 500 tiles with more than 10 %
+bright sea). Options: keep p >= 0.5 and show both methods on the map as they are; raise the threshold; add training
+examples from bright sea. Whatever is chosen must be fixed before it is tested, on scenes not used so far (the M4
+runs), not on the crops of L78.
+
+**Decided 2026-12-09 (author): show both as they are.** The forest stays as in L75 (p >= 0.5, trained on the whole
+table); no threshold or training change. The map shows the two methods with a switch, and says what each costs: the
+machine learning points find more of the labelled targets but fewer of them are targets (L78); each point shows its
+`p_target`. Both methods are measured again on the M4 scenes, with nothing tuned on them. Rejected: raising the
+threshold now (it would be chosen on the crops of L78), adding bright-sea examples now (a new training table and a
+new blind test before the map can show anything).
+
+**2026-12-09, map layer now (author, L86):** the machine learning points are shown before the end of the two weeks, as
+a map layer only: `inputs/history/ml_points.csv`, made offline, the points with no classic point within 100 m in pink,
+with the forest score in the popup. The daily run is unchanged; new scenes get machine learning points once the run
+includes them.
+
+## D13: the lower threshold replaces the random forest
+
+**Decided 2026-12-10 (author): "Lower threshold instead".** The final audit (ledger L89) compared the forest with the
+simplest alternative, the score alone. On the held-out tiles of Chapter 5, keeping per scene as many candidates as
+the forest kept, the score found 35 of 36 targets (8 kept labelled nothing) against the forest's 34 (9); the score
+ranks the tile candidates at least as well (AUC 0.985 against 0.968), and among the 525 new points judged blind it
+ranks the answers better (0.763 against 0.689). Gradient boosting and logistic regression on the same 13
+measurements did no better. Detections of Global Fishing Watch cannot supply the missing examples: on 20 scenes,
+93 of some 72,000 candidates beyond 1 km from land with a score under 80 have a detection within 200 m, and no
+detection cannot mean nothing, since its detector misses most vessels under 15 m.
+
+What changes: the second layer of the map is the score of step 8 above 25 (`tools/low_detect.py`; objects grown down
+to 10 and joined within 100 m, at most 600 m long), the points with no classic point within 100 m, in
+`inputs/history/low_points.csv` (made offline by `temp/low_history.py`; it replaces `ml_points.csv`). The threshold
+25 is the lowest of the score's curve in Chapter 5 whose kept candidates labelled nothing are no more than the
+forest's 9: chosen on the labels of the five test scenes, so the M4 scenes are its first untouched test. Chapter 5
+keeps the forest as the lesson (a model is compared with a baseline, and dropped when it does not beat it); Chapter 6
+measures the lower threshold where its points were judged. The daily run is unchanged during M4; whether it adds the
+lower threshold afterwards is open. Rejected: another algorithm (none beat the score); training from Global Fishing
+Watch (above); a new labelling round with bright-sea examples (possible later, and a new blind test with it).

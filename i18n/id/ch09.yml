@@ -1,0 +1,270 @@
+# Bab 9, edisi Bahasa Indonesia. Build: python tools/i18n.py build 9
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch09.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 9
+source: en/09-keeping-it-running.ipynb
+comments:
+  "# noqa: E402  tools/history.py, the history of the scheduled run": "# noqa: E402  tools/history.py, riwayat eksekusi terjadwal"
+  "\"\"\"A record of the repository from GitHub's API, without an account; None if GitHub cannot be reached.\"\"\"": "\"\"\"Satu catatan repositori dari API GitHub, tanpa akun; None bila GitHub tidak dapat dijangkau.\"\"\""
+  "# noqa: E402  tools/search_scenes.py, step 1": "# noqa: E402  tools/search_scenes.py, langkah 1"
+  "\"\"\"What to look at, as a list of lines; an empty list means nothing to do.\"\"\"": "\"\"\"Apa yang perlu dilihat, sebagai daftar baris; daftar kosong berarti tidak ada yang perlu dikerjakan.\"\"\""
+  "# GitHub gives KiB": "# GitHub memberikan KiB"
+cells:
+  - n: 0
+    en: "8203a955404b"
+    id: |-
+      ---
+      title: "Bab 9: Pemantauan dan pemeliharaan"
+      glance:
+        build: "rutinitas untuk pipeline yang berjalan sendiri: di mana catatannya berada, pemeriksaan yang menyatakan apakah peta sudah mutakhir, berapa biaya setiap eksekusi terhadap batas layanan gratis, cara memperbarui kunci S3, dan apa yang harus dilakukan ketika sebuah eksekusi gagal"
+        needs: "tidak ada dari bab-bab sebelumnya; koneksi internet untuk catatan GitHub; tanpa kunci"
+        time: "sekitar 10 detik"
+        level: "sedikit Python; situs web GitHub"
+      ---
+
+      # Bab 9: Pemantauan dan pemeliharaan
+
+      Eksekusi terjadwal di Bab 7 tidak memerlukan siapa pun untuk menekan tombol, tetapi tetap memerlukan seseorang yang
+      melihatnya. Sebuah eksekusi bisa gagal, jadwal bisa berhenti, kunci bisa kedaluwarsa, dan layanan gratis memiliki
+      batas. Tidak satu pun dari hal ini tampak di peta, yang tetap menampilkan citra terakhir yang dimilikinya. Bab ini
+      mengumpulkan apa yang perlu diawasi dan cara bertindak, dari catatan yang sudah disimpan oleh eksekusi itu.
+
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - menemukan catatan sebuah eksekusi, dan mengetahui mana di antaranya yang dapat dibaca siapa saja;
+      - memeriksa apakah peta sudah mutakhir, dari riwayat dan daftar eksekusi;
+      - membandingkan biaya satu eksekusi dengan batas GitHub dan batas Copernicus Data Space Ecosystem;
+      - memperbarui kunci S3 sebelum kedaluwarsa, dan menguji kunci yang baru;
+      - membaca eksekusi yang gagal, memutuskan apa yang harus dilakukan, dan menyusul setelah berhenti lama.
+  - n: 1
+    en: "cf4d2ed7c8b4"
+    id: |-
+      ## 1. Persiapan
+  - n: 3
+    en: "99ebdb6b1253"
+    id: |-
+      ## 2. Apa yang perlu diawasi
+
+      Empat hal dapat membuat peta berhenti bertambah, dan masing-masing meninggalkan jejaknya di tempat yang berbeda:
+
+      | Apa | Di mana terlihat | Seberapa sering dilihat |
+      |---|---|---|
+      | sebuah eksekusi gagal | daftar eksekusi `ships` di GitHub, dan email bila notifikasi aktif (bagian 3) | setelah setiap kegagalan |
+      | jadwal berhenti atau tidak ada citra yang datang | umur citra terbaru di riwayat (bagian 4) | sekali seminggu |
+      | batas sebuah layanan gratis tercapai | hasil pengukuran bagian 5 dibandingkan dengan batas-batasnya | sekali sebulan |
+      | kunci S3 kedaluwarsa | tanggal yang dipilih saat kunci dibuat (bagian 6) | sebelum tanggal itu |
+
+      ## 3. Catatan sebuah eksekusi
+
+      Setiap eksekusi meninggalkan tiga catatan: daftar eksekusi di GitHub beserta log masing-masing, sebuah berkas `run.json`
+      berisi waktu dan hasil setiap langkah (disimpan sebagai artifact selama 30 hari, diatur di `ships.yml`), dan, ketika
+      sebuah citra ditambahkan, sebuah commit ke `inputs/history`. Di repositori publik, daftar eksekusi dapat dibaca tanpa
+      akun:
+  - n: 5
+    en: "6c05a6fbab13"
+    id: |-
+      Buka eksekusi `ships` yang terbaru dan tampilkan langkah-langkahnya, dengan hasil dan waktunya:
+  - n: 7
+    en: "537b41a189a0"
+    id: |-
+      Log lengkap sebuah eksekusi ada satu langkah lebih jauh. Mintalah tanpa masuk ke akun:
+  - n: 9
+    en: "cc6c11ac55e2"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Pada saat penulisan (2026-12-09, sebelum pukul 18.23 UTC) semua 5 eksekusi `ships` dimulai
+      secara manual, selama workflow diuji; jadwal dimulai pukul 18.23 UTC hari itu. Eksekusi terbaru tidak menemukan hal
+      baru: langkahnya "Run steps 1 to 9" memakan 3 detik dan seluruh eksekusi 30 detik, sebagian besar untuk persiapan. Siapa pun
+      dapat membaca daftar eksekusi dan langkah-langkah masing-masing. Log lengkap ditolak tanpa masuk ke akun ("Must have
+      admin rights to Repository"), walaupun referensi GitHub menyatakan bahwa siapa pun yang memiliki akses baca ke
+      repositori dapat memakai endpoint ini ("Anyone with read access to the repository can use this endpoint"): untuk
+      membaca log, buka eksekusi itu di GitHub sambil masuk ke akun.
+
+      GitHub juga dapat memberi tahu Anda. Notifikasi untuk workflow terjadwal dikirim ke pengguna yang pertama kali
+      membuat workflow itu ("Notifications for scheduled workflows are sent to the user who initially created the
+      workflow"), dan Anda dapat memilih untuk menerima notifikasi hanya ketika sebuah eksekusi workflow gagal ("You can also
+      choose to receive a notification only when a workflow run has failed") (GitHub Docs, Notifications for workflow
+      runs). Untuk pipeline yang berjalan dua kali sehari, pengaturan yang perlu dipilih adalah hanya kegagalan: di
+      pengaturan GitHub Anda, Notifications, GitHub Actions.
+
+      ## 4. Apakah peta sudah mutakhir?
+
+      Eksekusi yang gagal memberi tahu hal itu. Eksekusi yang tidak pernah dimulai tidak memberi tahu apa pun: GitHub dapat
+      menunda atau membuang eksekusi terjadwal pada saat sibuk (sumber keputusan G4), dan mematikan jadwal setelah 60 hari
+      tanpa aktivitas di repositori publik (G5). Umur citra terbaru menangkap keduanya. Seberapa tua citra itu boleh?
+      Ukur selang antara citra-citra di riwayat:
+  - n: 11
+    en: "daa55acf8c5d"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Sebagian besar selang adalah 5,5 atau 6,5 hari: satu citra setiap 6 hari, bergantian
+      antara lintasan pukul 11.33 UTC dan lintasan pukul 23.03 UTC, itulah sebabnya selangnya tidak tepat 6. Selang
+      7,0 hari ada di bulan Juni, tempat citra Sentinel-1A berakhir dan citra Sentinel-1D dimulai. Dua selang berukuran
+      12 hari, di bulan Juni dan Oktober.
+
+      Apakah selang yang panjang itu terlewat oleh eksekusi, atau memang tidak pernah ada di katalog? Cari di katalog pada
+      setiap selang, seperti yang dilakukan Bab 1 (tidak perlu akun):
+  - n: 13
+    en: "f4f7b0369c8a"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Tidak satu pun dari kedua selang 12 hari itu memuat citra di katalog: tidak ada
+      lintasan yang meliput kotak pada hari-hari itu, dan eksekusi itu tidak kehilangan apa pun. Pemeriksaan umur citra
+      terbaru tetap akan memberi peringatan pada keduanya. Peringatan berarti "lihat", dan pencarian ini menunjukkan
+      apakah ada yang perlu disusul.
+
+      Jadi pemeriksaan bisa sederhana. Selang reguler terpanjang adalah 6,5 hari; tambahkan waktu yang diperlukan sebuah
+      citra untuk sampai di katalog (hingga 5,6 jam, ledger L49) dan waktu tunggu sampai eksekusi berikutnya (hingga 12 jam),
+      maka citra terbaru semestinya berumur paling lama sekitar 7,2 hari. Lebih tua dari 7,5 hari berarti sebuah citra
+      terlewat, atau tidak pernah datang. Tambahkan eksekusinya: kapan eksekusi terakhir dimulai, dan apakah eksekusi
+      terbaru berakhir dengan baik?
+  - n: 15
+    en: "45b31cb1560a"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Hari ini tidak ada yang perlu dikerjakan. Sepuluh hari kemudian, tanpa citra baru dan
+      tanpa eksekusi, pemeriksaan itu memberikan dua baris, umur citra terbaru dan eksekusi yang tidak ada. Kegagalan lama yang
+      diikuti eksekusi yang berhasil tidak dilaporkan: eksekusi 2026-11-01 gagal di langkah terakhirnya (Bab 7, bagian 9),
+      dan eksekusi berikutnya memperbaikinya.
+
+      ## 5. Batas dan apa yang dipakai satu eksekusi
+
+      Semua di sini gratis, dalam batas tertentu. Letakkan apa yang dipakai eksekusi itu di samping batas-batas tersebut.
+      Eksekusi 2026-11-01 di runner GitHub (ledger L52) menyimpan catatannya:
+  - n: 17
+    en: "61898b67413c"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Satu citra memakan 141,9 detik untuk langkah 2 sampai 9 dan folder kerja sebesar 2,43 GB
+      di runner. Di repositori, satu titik memakan 142 byte, dan satu citra, dengan sekitar 69 titik, gambarnya yang
+      berukuran 183 KB dan titik-titik ambang lebih rendah, sekitar 214 KB. Dengan satu citra setiap 6 hari, itu berarti
+      61 citra dan 13,0 MB setahun. Repositori berukuran 10,3 MB menurut hitungan GitHub, yang mencakup riwayat setiap
+      berkas, jadi lihatlah angka itu sekali sebulan, bukan menghitungnya sendiri.
+
+      | Batas | Sumber | Apa yang dipakai pipeline ini |
+      |---|---|---|
+      | runner standar gratis di repositori publik | G3 | dua kali sehari; eksekusi sejauh ini memakan 30 sampai 438 detik (bagian 3) |
+      | sebuah job boleh berjalan 6 jam | G2 | `timeout-minutes: 90` di `ships.yml`; satu citra 142 detik untuk langkah-langkahnya, paling banyak tiga per eksekusi |
+      | disk 14 GB di runner | G1 | folder kerja 2,43 GB per citra, dan eksekusi itu menyimpan folder setiap citra: tiga citra memerlukan sekitar 7,3 GB; 9,6 GB masih kosong dengan satu citra |
+      | log disimpan 90 hari secara bawaan; `run.json` disimpan 30 hari (`ships.yml`) | G8 | commit ke `inputs/history` tetap ada |
+      | menjalankan ulang eksekusi yang gagal dalam 30 hari | GitHub Docs | bagian 7 |
+      | repositori idealnya di bawah 1 GB | G11 | 10,3 MB sekarang; riwayat bertambah sekitar 13,0 MB setahun |
+      | situs yang diterbitkan paling besar 1 GB | G6 | data peta 5,7 MB di Bab 8 |
+      | CDSE: 12 TB sebulan, 2.000 permintaan S3 per menit | S8 | satu citra: 552 MB dalam 276 permintaan (ledger L52); sekitar 5 citra, 2,8 GB, sebulan |
+      | jadwal berhenti setelah 60 hari tanpa aktivitas | G5 | apa yang dihitung sebagai aktivitas tidak didefinisikan di halaman GitHub; lihat bagian 7 |
+
+      ## 6. Kunci S3
+
+      Eksekusi itu membaca kotak laut melalui S3 dengan dua kunci yang disimpan di secret repositori, `CDSE_S3_ACCESS_KEY`
+      dan `CDSE_S3_SECRET_KEY`. Keduanya kedaluwarsa pada tanggal yang dipilih saat dibuat: di pengelola kunci S3
+      Copernicus Data Space Ecosystem, Anda menentukan tanggal kedaluwarsanya ("indicate the expiration date of the
+      secrets"), dan kunci rahasia hanya ditampilkan sekali ("the Secret Key will be displayed only once") (dokumentasi
+      CDSE, S3, Generate secrets). Kapan sebuah eksekusi memakainya? Temukan di `tools/run.py`:
+  - n: 19
+    en: "b0fcdf678e8b"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Eksekusi tanpa hal baru berhenti di baris 236, dan dry run di baris 242, sebelum baris
+      261, tempat kunci pertama kali dipakai. Jadi kunci hanya dipakai ketika sebuah citra baru diproses, sekitar setiap
+      6 hari. Kunci yang kedaluwarsa tidak ketahuan pada hari kedaluwarsanya. Hal itu baru tampak pada citra baru pertama
+      sesudahnya, sebagai eksekusi yang gagal di langkah 2 sampai 9: sesuai yang diharapkan dari kodenya, karena kunci yang
+      kedaluwarsa belum pernah dicoba. Itulah sebabnya langkah 4 di bawah langsung menguji
+      kunci baru.
+
+      Untuk memperbarui kunci, sebelum kunci lama kedaluwarsa:
+
+      1. Masuk ke pengelola kunci S3, <https://eodata-s3keysmanager.dataspace.copernicus.eu/>, dengan akun Copernicus Data
+         Space Ecosystem, pilih "Add Credentials", tetapkan tanggal kedaluwarsa, dan salin kedua kunci: kunci rahasia
+         hanya ditampilkan sekali. Catat tanggal kedaluwarsa itu di kalender Anda, dua minggu sebelumnya.
+      2. Masukkan keduanya ke repositori: Settings, lalu "Secrets and variables", lalu "Actions" (GitHub Docs, Using
+         secrets in GitHub Actions), dan perbarui `CDSE_S3_ACCESS_KEY` dan `CDSE_S3_SECRET_KEY`. Atau dari terminal
+         dengan alat baris perintah GitHub, yang menanyakan nilainya sehingga nilai itu tidak diketik ke dalam perintah:
+
+         ```
+         gh secret set CDSE_S3_ACCESS_KEY
+         gh secret set CDSE_S3_SECRET_KEY
+         ```
+      3. Perbarui `.env` di komputer Anda sendiri dengan cara yang sama, bila Anda menjalankan langkah-langkahnya di sana.
+      4. Uji segera, bukan pada citra baru berikutnya: di Actions, `ships`, "Run workflow", berikan id sebuah citra yang
+         sudah ada di riwayat dan hapus centang "Add the processed scenes to the history". Eksekusi itu membaca kotak melalui
+         S3 dan tidak menambahkan apa pun.
+      5. Hapus kunci lama di pengelola kunci.
+
+      ## 7. Ketika sebuah eksekusi gagal
+
+      Eksekusi yang gagal berhenti di langkah pertama yang gagal, dan mempertahankan apa yang sudah dikerjakan: "Commit the
+      history" tetap berjalan meskipun terjadi kegagalan, dan riwayat hanya bertambah dengan citra yang diproses
+      sepenuhnya (Bab 7). Eksekusi berikutnya mulai lagi dari citra yang gagal. Jadi sebagian besar kegagalan hanya perlu
+      dilihat, dan eksekusi berikutnya memperbaikinya. Baca langkah mana yang gagal (bagian 3), lalu:
+
+      | Langkah yang gagal | Kemungkinan penyebab | Apa yang dilakukan |
+      |---|---|---|
+      | `Run steps 1 to 9`, di awal: "not the one frozen" | sebuah berkas detektor diubah | sudah semestinya bila Anda sengaja mengubahnya: lihat di bawah |
+      | `Run steps 1 to 9`, langkah 1 | katalog tidak dapat dijangkau setelah empat kali mencoba | tidak ada; eksekusi berikutnya mencoba lagi |
+      | `Run steps 1 to 9`, langkah 2 sampai 9 | kunci S3 kedaluwarsa atau salah; S3 sibuk; citra yang tidak dapat dibaca oleh langkah-langkah itu | bila gagal dua kali pada citra yang sama, uji kunci (bagian 6) dan baca log-nya |
+      | `Check that no record holds the S3 keys` | sebuah kunci tertulis ke dalam catatan | tidak ada yang diunggah atau di-commit; sebelum hal lain, cari apa yang mencetaknya |
+      | `Commit the history` | push ditolak tiga kali | jalankan ulang job yang gagal (GitHub memungkinkannya selama 30 hari) |
+      | tidak ada eksekusi sama sekali | jadwal ditunda atau dibuang (G4), atau dimatikan setelah 60 hari (G5) | Actions, `ships`, "Enable workflow"; lalu susul |
+
+      Baris pertama adalah pengaman, bukan kesalahan. Sebelum hal lain, eksekusi itu memeriksa bahwa berkas-berkas detektor
+      adalah berkas yang telah diuji (Bab 7, bagian 2). Lihat apa yang dicetaknya bila ada satu yang tidak, pada salinan
+      catatan dengan satu sidik jari (fingerprint) diubah:
+  - n: 21
+    en: "f01a4b9c8ea1"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Pemeriksaan itu menyebutkan berkas yang berbeda, di sini `tools/calibrate.py`, dan
+      berakhir dengan kode keluar 1. Eksekusi itu kemudian berhenti sebelum pencarian. Hanya salinan catatan yang diubah,
+      bukan berkasnya. Bila Anda sengaja mengubah detektor, tulis ulang sidik jarinya
+      (`python tools/check_frozen.py checks/M2_frozen.json --write`), dan ketahuilah bahwa pengukuran di Bab 6 berlaku
+      untuk versi lama sampai Anda mengulanginya.
+
+      **Menyusul setelah berhenti lama.** Eksekusi itu mengambil citra yang lebih baru daripada citra terbaru di riwayat,
+      paling banyak tiga per eksekusi, dengan mencari 40 hari terakhir. Setelah berhenti beberapa minggu, eksekusi-eksekusi
+      berikutnya menyusul dengan sendirinya, tiga citra sekaligus. Setelah berhenti lebih dari 40 hari, mulai `ships`
+      secara manual dengan "How far back to search" yang lebih panjang, misalnya 90. Citra yang lebih tua daripada citra
+      terbaru di riwayat tidak pernah diambil lagi dengan sendirinya: tambahkan masing-masing dengan id-nya, sebagaimana
+      citra Juni sampai Oktober 2026 ditambahkan (Bab 7):
+
+      ```
+      python tools/run.py --work <folder> --id <scene> --days 200 --add-to-history
+      ```
+
+      ## 8. Sebuah rutinitas
+
+      | Kapan | Apa |
+      |---|---|
+      | setelah email kegagalan | baca langkah yang gagal (bagian 7); bertindak hanya bila langkah yang sama gagal dua kali |
+      | sekali seminggu | jalankan pemeriksaan di bagian 4; buka peta |
+      | sekali sebulan | bandingkan ukuran repositori dan situs dengan bagian 5 |
+      | dua minggu sebelum kunci kedaluwarsa | perbarui kunci (bagian 6) |
+      | ketika GitHub atau CDSE mengubah ketentuannya | baca lagi sumber-sumber di `decisions.md` |
+
+      ## Checkpoint
+  - n: 23
+    en: "b82b285736b3"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | "could not read ... from GitHub" | tidak ada koneksi, atau batas per jam untuk permintaan tanpa akun | coba lagi nanti |
+      | bagian 3 menampilkan 0 eksekusi | repositori disalin dan workflow-nya tidak pernah berjalan | lihat Bab 7, bagian 10 |
+      | `FileNotFoundError` untuk `run_48268044136_20261101.json` | salinan repositori yang lama | perbarui dari GitHub |
+      | pemeriksaan di bagian 4 mengatakan sebuah citra terlewat, tetapi setiap eksekusi berhasil | tidak ada citra dari satelit yang meliput kotak, atau publikasinya terlambat | cari di katalog (Bab 1) citra-citra pada hari-hari itu |
+
+      ## Selanjutnya
+
+      Ini adalah bab terakhir dari seri ini. Pipeline kini mencari target terang di satu kotak laut pada setiap lintasan
+      satelit, sekitar setiap enam hari, dan menampilkannya di peta; bab ini menjaganya tetap berjalan. Langkah-langkah yang sama dapat dipakai untuk kotak laut
+      lain: ubah kotak dan daratannya, lalu ukur lagi seperti yang dilakukan Bab 6, karena ambang-ambangnya dipilih pada
+      kotak ini.
+
+      ## Referensi
+
+      - GitHub Docs, Notifications for workflow runs,
+        <https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs> (ledger L88)
+      - GitHub Docs, Using secrets in GitHub Actions, "Creating secrets for a repository",
+        <https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets>; GitHub CLI,
+        `gh secret set`, <https://cli.github.com/manual/gh_secret_set> (ledger L88)
+      - GitHub Docs, Re-running workflows and jobs,
+        <https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs> (ledger L88)
+      - GitHub REST API, Download workflow run logs,
+        <https://docs.github.com/en/rest/actions/workflow-runs#download-workflow-run-logs> (ledger L88)
+      - Dokumentasi Copernicus Data Space Ecosystem, S3, "Generate secrets",
+        <https://documentation.dataspace.copernicus.eu/APIs/S3.html> (S21, ledger L88)
+      - Batas GitHub (G1 sampai G11) dan batas CDSE (S8): `decisions.md`, "Sources"; eksekusi di runner: ledger L49 sampai
+        L53; bab ini: ledger L88
