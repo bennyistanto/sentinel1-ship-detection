@@ -6,6 +6,8 @@ toc: false
 
 # Ship detection with Sentinel-1
 
+![Sentinel-1, VV, 22 July 2026 at 11:33 UTC: the northern part of the box, about 100 by 29 km. Green: points of the classic method. Pink: points only the lower threshold found, filled by their shape score (Chapter 5).](../assets/hero/hero.webp){.hero fig-alt="A dark radar image of open sea with lighter patches of wind, scattered with green dots and pink dots and rings that mark bright objects; most of them lie in the west and the east of the strip."}
+
 A radar satellite passes over the Strait of Malacca about every six days, by day or by night, through cloud. On its
 images, ships are bright points on a dark sea. This tutorial follows one box of sea, about 100 by 72 km off the coast of
 Riau, from a single radar image to a map that updates itself: you calibrate the image, put it on the map, find the
@@ -16,13 +18,15 @@ The bright points are found in two ways, side by side. The **classic** method is
 when it stands out far enough from the sea around it. The second method is the same test with a **lower threshold**:
 it finds weaker targets, at the cost of more points that are not targets. Chapter 5 first tries to do better with
 **machine learning**, a classifier trained on objects labelled visually that decides which weak candidates to keep,
-and shows that on these labels it does no better than the lower threshold alone. Chapter 6 measures the methods on
+and shows that on these labels it does no better than the lower threshold alone. What it keeps is a **shape score**,
+a small forest on the score and the outline of each object: in a test written down before any label was made, it
+ranked the points of the lower threshold better than the score alone. Chapter 6 measures the methods on
 the same scenes, against objects labelled visually and against the ship detections published by Global Fishing
 Watch.
 
-The result is live: [the map](map/index.html) shows every scene since June 2026, with the points of the classic
-method and, in a colour of their own, the points that only the lower threshold found (for the scenes up to 2026-12-07;
-the daily run does not include it yet).
+The result is live: [the map](map/index.html) shows every scene since January 2026, 43 so far, with the points of
+the classic method and, in a colour of their own and shaded by their shape score, the points that only the lower
+threshold found (for the scenes up to 2026-12-07; the daily run does not include it yet).
 
 **Who it is for.** Readers who know some Python and have used a GIS. No experience with radar is needed; each step
 is explained from the numbers in the product's own files.
@@ -71,7 +75,7 @@ flowchart TB
     D -->|Ch 4| T["Points, classic<br/>fixed threshold"]
     T -->|Ch 7| H["History<br/>scenes, points, images"]
   end
-  D -->|Ch 5| U["Points, lower threshold<br/>run apart from the daily run, for now"]
+  D -->|Ch 5| U["Points, lower threshold, with a shape score<br/>run apart from the daily run, for now"]
   D -->|Ch 5| F["Classifier, random forest<br/>tested: no better than the threshold"]
   E["Objects labelled visually"] -->|Ch 5| F
   U -->|Ch 8| H

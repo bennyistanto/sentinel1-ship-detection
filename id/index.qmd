@@ -6,6 +6,8 @@ toc: false
 
 # Deteksi kapal dengan Sentinel-1
 
+![Sentinel-1, VV, 22 Juli 2026 pukul 11.33 UTC: bagian utara kotak, sekitar 100 kali 29 km. Hijau: titik metode klasik. Merah muda: titik yang hanya ditemukan oleh ambang lebih rendah, diisi menurut skor bentuknya (Bab 5).](../assets/hero/hero.webp){.hero fig-alt="Citra radar laut terbuka yang gelap dengan bercak angin yang lebih terang, ditaburi titik hijau serta titik dan cincin merah muda yang menandai objek terang; sebagian besar berada di bagian barat dan timur jalur ini."}
+
 Sebuah satelit radar melintas di atas Selat Malaka kira-kira setiap enam hari, siang atau malam, menembus awan. Pada
 citranya, kapal tampak sebagai titik terang di atas laut yang gelap. Tutorial ini mengikuti satu kotak laut, sekitar
 100 kali 72 km di lepas pantai Riau, dari satu citra radar sampai peta yang memperbarui dirinya sendiri: Anda
@@ -17,12 +19,14 @@ dihitung bila cukup menonjol dibanding laut di sekitarnya. Metode kedua adalah u
 rendah**: ia menemukan target yang lebih lemah, dengan konsekuensi lebih banyak titik yang bukan target. Bab 5 lebih
 dulu mencoba berbuat lebih baik dengan **pembelajaran mesin**, sebuah pengklasifikasi yang dilatih dengan objek yang
 ditandai secara visual untuk memutuskan kandidat lemah mana yang dipertahankan, dan menunjukkan bahwa pada label ini
-hasilnya tidak lebih baik daripada ambang yang lebih rendah saja. Bab 6 mengukur metode-metode itu pada citra yang
+hasilnya tidak lebih baik daripada ambang yang lebih rendah saja. Yang dipertahankan adalah **skor bentuk**, sebuah
+forest kecil pada skor deteksi dan garis luar setiap objek: dalam uji yang dituliskan sebelum satu label pun dibuat,
+skor ini mengurutkan titik-titik ambang lebih rendah lebih baik daripada skor deteksi saja. Bab 6 mengukur metode-metode itu pada citra yang
 sama, terhadap objek yang ditandai secara visual dan terhadap deteksi kapal yang diterbitkan Global Fishing Watch.
 
-Hasilnya sudah berjalan: [peta](map/index.html) menampilkan setiap citra sejak Juni 2026, dengan titik-titik metode
-klasik dan, dengan warna tersendiri, titik-titik yang hanya ditemukan oleh ambang yang lebih rendah (untuk citra sampai
-2026-12-07; eksekusi harian belum menyertakannya).
+Hasilnya sudah berjalan: [peta](map/index.html) menampilkan setiap citra sejak Januari 2026, sejauh ini 43 citra,
+dengan titik-titik metode klasik dan, dengan warna tersendiri serta diarsir menurut skor bentuknya, titik-titik yang
+hanya ditemukan oleh ambang yang lebih rendah (untuk citra sampai 2026-12-07; eksekusi harian belum menyertakannya).
 
 **Untuk siapa.** Pembaca yang sedikit mengenal Python dan pernah memakai SIG. Pengalaman dengan radar tidak
 diperlukan; setiap langkah dijelaskan dari angka-angka di dalam berkas produk itu sendiri.
@@ -72,7 +76,7 @@ flowchart TB
     D -->|Bab 4| T["Titik, klasik<br/>ambang tetap"]
     T -->|Bab 7| H["Riwayat<br/>citra, titik, gambar"]
   end
-  D -->|Bab 5| U["Titik, ambang lebih rendah<br/>untuk sementara dijalankan terpisah dari eksekusi harian"]
+  D -->|Bab 5| U["Titik, ambang lebih rendah, dengan skor bentuk<br/>untuk sementara dijalankan terpisah dari eksekusi harian"]
   D -->|Bab 5| F["Pengklasifikasi, random forest<br/>diuji: tidak lebih baik daripada ambang"]
   E["Objek yang ditandai secara visual"] -->|Bab 5| F
   U -->|Bab 8| H

@@ -6,8 +6,8 @@ E, 2.35 to 3.00 N). A tutorial by OSGeo Indonesia.
 
 - **Read it:** https://bennyistanto.github.io/sentinel1-ship-detection/
 - **The map:** [`en/map/`](https://bennyistanto.github.io/sentinel1-ship-detection/en/map/),
-  [`id/map/`](https://bennyistanto.github.io/sentinel1-ship-detection/id/map/): every scene in the history, its points,
-  the places that come back, and a link back to the tutorial.
+  [`id/map/`](https://bennyistanto.github.io/sentinel1-ship-detection/id/map/): every scene since January 2026 (43
+  on 2026-12-10), its points, the places that come back, and a link back to the tutorial.
 
 ## The chapters
 

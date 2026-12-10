@@ -67,3 +67,15 @@ $callout-color-important: #B5473A;  // brick: Before running, Windows steps
   font-size: 0.85em;
   opacity: 0.7;
 }
+
+// Hero image of the home pages (en/index.qmd, id/index.qmd; made by temp/hero.py).
+.hero, .quarto-figure:has(img.hero) img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+.quarto-figure:has(img.hero) figcaption {
+  font-size: 0.85em;
+  opacity: 0.8;
+}

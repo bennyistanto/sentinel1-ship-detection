@@ -14,6 +14,7 @@ project:
   resources:
     - assets/fonts/
     - assets/brand/
+    - assets/hero/
 
 # Written by tools/prepare.py from tutorial.yml: the chapter menus in the navbar and one sidebar per
 # language. Do not edit _nav.yml; edit tutorial.yml.
