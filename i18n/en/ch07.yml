@@ -185,14 +185,16 @@ cells:
 
       GitHub keeps a record of every run of the workflow. In a public repository the list can be read without an account:
   - n: 23
-    en: "2ee3e3008911"
+    en: "ae5886a71242"
     text: |-
-      **Look before moving on.** The first five runs were started by hand, while the workflow was being tested. The
-      schedule began with the slot of 18:23 UTC on 2026-12-09, which never ran; the first scheduled run started at 07:43
-      UTC on 2026-12-10, 80 minutes after its slot of 06:23, found no new scene and committed nothing (Chapter 9 covers
-      delayed and dropped runs). The one failure is the run of 2026-11-01: the scene was
-      processed and committed, but the commit step ended with exit code 1 in a login shell; the fix is in ledger L52 and
-      was checked in the next run (L53). Run it again later and the list will hold more scheduled runs.
+      **Look before moving on.** The tutorial moved to this repository, `osgeoid/sentinel1-ship-detection`, on 2026-12-10,
+      and the list is its own. At the time of writing it held one run, started by hand after the move: it found no scene
+      newer than the newest in the history and committed nothing. The runs before the move are in the author's earlier
+      repository (ledger L98): 5 started by hand while the workflow was being tested, and the first scheduled run, which
+      started at 07:43 UTC on 2026-12-10, 80 minutes after its slot of 06:23, and found no new scene (ledger L96; Chapter 9
+      covers delayed and dropped runs). The one failure there was the run of 2026-11-01: the scene was processed and
+      committed, but the commit step ended with exit code 1 in a login shell; the fix is in ledger L52 and was checked in
+      the next run (L53). Run it again later and the list will hold the scheduled runs.
 
       ## 10. Running it in your own copy
 

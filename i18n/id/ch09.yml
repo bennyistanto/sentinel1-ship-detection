@@ -69,12 +69,14 @@ cells:
     id: |-
       Log lengkap sebuah eksekusi ada satu langkah lebih jauh. Mintalah tanpa masuk ke akun:
   - n: 9
-    en: "f337f4d28139"
+    en: "b977ab2e9fa3"
     id: |-
-      **Lihat dulu sebelum lanjut.** Pada saat penulisan (2026-12-10) `ships` sudah berjalan 6 kali: 5 dimulai secara
-      manual selama workflow diuji, dan eksekusi terjadwal pertama, 48498051415, 80 menit setelah slotnya pukul 06.23 UTC
-      (ledger L96); slot pukul 18.23 UTC pada 2026-12-09 tidak pernah berjalan. Eksekusi terbaru tidak menemukan hal baru:
-      langkahnya "Run steps 1 to 9" memakan 1 detik dan seluruh eksekusi 30 detik, sebagian besar untuk persiapan. Siapa pun
+      **Lihat dulu sebelum lanjut.** Pada saat penulisan (2026-12-10) `ships` baru berjalan sekali di repositori ini:
+      eksekusi 48599746108, dimulai secara manual setelah tutorial pindah ke sini (ledger L98). Eksekusi itu tidak menemukan
+      hal baru: langkahnya "Run steps 1 to 9" memakan 1 detik dan seluruh eksekusi 40 detik, sebagian besar untuk persiapan.
+      6 eksekusi sebelum pindah ada di repositori penulis yang lama: 5 dimulai secara manual selama workflow diuji, dan
+      eksekusi terjadwal pertama, 48498051415, 80 menit setelah slotnya pukul 06.23 UTC (ledger L96); slot pukul 18.23 UTC
+      pada 2026-12-09 tidak pernah berjalan. Siapa pun
       dapat membaca daftar eksekusi dan langkah-langkah masing-masing. Log lengkap ditolak tanpa masuk ke akun ("Must have
       admin rights to Repository"), walaupun referensi GitHub menyatakan bahwa siapa pun yang memiliki akses baca ke
       repositori dapat memakai endpoint ini ("Anyone with read access to the repository can use this endpoint"): untuk
@@ -131,22 +133,22 @@ cells:
       Semua di sini gratis, dalam batas tertentu. Letakkan apa yang dipakai eksekusi itu di samping batas-batas tersebut.
       Eksekusi 2026-11-01 di runner GitHub (ledger L52) menyimpan catatannya:
   - n: 17
-    en: "f9ccb2f72bd8"
+    en: "ee4b520785c8"
     id: |-
       **Lihat dulu sebelum lanjut.** Satu citra memakan 141,9 detik untuk langkah 2 sampai 9 dan folder kerja sebesar 2,43 GB
       di runner. Di repositori, satu titik memakan 142 byte, dan satu citra, dengan sekitar 65 titik, gambarnya yang
       berukuran 195 KB dan titik-titik ambang lebih rendah, sekitar 223 KB. Dengan satu citra setiap 6 hari, itu berarti
-      61 citra dan 13,6 MB setahun. Repositori berukuran 25,3 MB menurut hitungan GitHub, yang mencakup riwayat setiap
+      61 citra dan 13,6 MB setahun. Repositori berukuran 22,6 MB menurut hitungan GitHub, yang mencakup riwayat setiap
       berkas, jadi lihatlah angka itu sekali sebulan, bukan menghitungnya sendiri.
 
       | Batas | Sumber | Apa yang dipakai pipeline ini |
       |---|---|---|
-      | runner standar gratis di repositori publik | G3 | dua kali sehari; eksekusi sejauh ini memakan 30 sampai 438 detik (bagian 3) |
+      | runner standar gratis di repositori publik | G3 | dua kali sehari; eksekusi di sini memakan 40 detik (bagian 3), 6 eksekusi sebelum pindah 30 sampai 438 detik (ledger L98) |
       | sebuah job boleh berjalan 6 jam | G2 | `timeout-minutes: 90` di `ships.yml`; satu citra 142 detik untuk langkah-langkahnya, paling banyak tiga per eksekusi |
       | disk 14 GB di runner | G1 | folder kerja 2,43 GB per citra, dan eksekusi itu menyimpan folder setiap citra: tiga citra memerlukan sekitar 7,3 GB; 9,6 GB masih kosong dengan satu citra |
       | log disimpan 90 hari secara bawaan; `run.json` disimpan 30 hari (`ships.yml`) | G8 | commit ke `inputs/history` tetap ada |
       | menjalankan ulang eksekusi yang gagal dalam 30 hari | GitHub Docs | bagian 7 |
-      | repositori idealnya di bawah 1 GB | G11 | 25,3 MB sekarang; riwayat bertambah sekitar 13,6 MB setahun |
+      | repositori idealnya di bawah 1 GB | G11 | 22,6 MB sekarang; riwayat bertambah sekitar 13,6 MB setahun |
       | situs yang diterbitkan paling besar 1 GB | G6 | data peta 16,2 MB di Bab 8 |
       | CDSE: 12 TB sebulan, 2.000 permintaan S3 per menit | S8 | satu citra: 552 MB dalam 276 permintaan (ledger L52); sekitar 5 citra, 2,8 GB, sebulan |
       | jadwal berhenti setelah 60 hari tanpa aktivitas | G5 | apa yang dihitung sebagai aktivitas tidak didefinisikan di halaman GitHub; lihat bagian 7 |

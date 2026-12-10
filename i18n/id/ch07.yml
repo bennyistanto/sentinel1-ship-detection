@@ -201,15 +201,18 @@ cells:
 
       GitHub menyimpan catatan setiap eksekusi workflow. Di repositori publik, daftarnya dapat dibaca tanpa akun:
   - n: 23
-    en: "2ee3e3008911"
+    en: "ae5886a71242"
     id: |-
-      **Lihat dulu sebelum lanjut.** Lima eksekusi pertama dimulai secara manual, selama workflow sedang diuji. Jadwal
-      dimulai dengan slot pukul 18.23 UTC pada 2026-12-09, yang tidak pernah berjalan; eksekusi terjadwal pertama dimulai
-      pukul 07.43 UTC pada 2026-12-10, 80 menit setelah slotnya pukul 06.23, tidak menemukan citra baru, dan tidak
-      meng-commit apa pun (Bab 9 membahas eksekusi yang tertunda dan yang terlewat). Satu-satunya kegagalan adalah eksekusi 2026-11-01: citranya
+      **Lihat dulu sebelum lanjut.** Tutorial ini pindah ke repositori ini, `osgeoid/sentinel1-ship-detection`, pada
+      2026-12-10, dan daftar itu adalah milik repositori ini sendiri. Pada saat penulisan daftar itu memuat satu eksekusi,
+      yang dimulai secara manual setelah pindah: eksekusi itu tidak menemukan citra yang lebih baru daripada yang terbaru di
+      riwayat dan tidak meng-commit apa pun. Eksekusi sebelum pindah ada di repositori penulis yang lama (ledger L98): 5
+      dimulai secara manual selama workflow sedang diuji, dan eksekusi terjadwal pertama, yang dimulai pukul 07.43 UTC pada
+      2026-12-10, 80 menit setelah slotnya pukul 06.23, dan tidak menemukan citra baru (ledger L96; Bab 9 membahas eksekusi
+      yang tertunda dan yang terlewat). Satu-satunya kegagalan di sana adalah eksekusi 2026-11-01: citranya
       diproses dan di-commit, tetapi langkah commit berakhir dengan kode keluar 1 di login shell; perbaikannya ada di
-      ledger L52 dan diperiksa pada eksekusi berikutnya (L53). Jalankan lagi nanti dan daftar itu akan memuat lebih banyak
-      eksekusi terjadwal.
+      ledger L52 dan diperiksa pada eksekusi berikutnya (L53). Jalankan lagi nanti dan daftar itu akan memuat eksekusi
+      terjadwal.
 
       ## 10. Menjalankannya di salinan Anda sendiri
 
