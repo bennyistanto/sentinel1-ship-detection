@@ -7,7 +7,7 @@ comments:
   - "# YAML 1.1 reads the key `on` as the value true"
   - "# h, the latest publication of the 11 scenes (ledger L49)"
   - "#| fig-alt: \"Two horizontal bar charts of the 13 steps of one scene on the runner. Left, seconds: the four calibration steps take 20 to 25 s each, the four georeferencing steps 6 to 8 s, detection 16 s, points 5 s, the land steps under 3 s. Right, the work folder after each step grows from 334 MB to 2,428 MB, mostly during calibration and georeferencing.\""
-  - "#| fig-alt: \"Bar chart of points per scene against date, January to December 2026: until June one ascending scene (blue) every 12 days, with one descending scene (orange) on 2026-04-04; from late June ascending and descending scenes alternating every 5.5 to 7 days, with a gap of 12 days in October; 36 to 134 points each, the fewest the descending scene of 2026-04-04, the most the ascending scene of 2026-11-07.\""
+  - "#| fig-alt: \"Bar chart of points per scene against date, January 2025 to December 2026: until June 2026 one ascending scene (blue) every 12 days, with five descending scenes (orange) in May, June and December 2025 and April 2026, and a gap of 24 days in November 2025; from late June 2026 ascending and descending scenes alternating every 5.5 to 7 days, with a gap of 12 days in October; 36 to 134 points each, the fewest the descending scenes of 2025-05-27 and 2026-04-04, the most the ascending scene of 2026-11-07.\""
 cells:
   - n: 0
     en: "42054f6245f5"
@@ -166,15 +166,15 @@ cells:
 
       The history is three CSV files and a folder of images, committed to `main` by the run (decisions D5, D8):
   - n: 21
-    en: "caa0f0fd3b42"
+    en: "c7b1ec720720"
     text: |-
-      **Look before moving on.** 43 scenes so far, 2,881 points, about 140 bytes a point: at about 60 scenes a year, the
-      tables grow by well under a megabyte a year; the images, about 190 KB each, are most of the size: about 11.5 MB a year
-      (Chapter 9 measures it with the points of the lower threshold). The schedule starts on 2026-12-09. Before that the scenes of November and December
-      were processed by hand (ledger L36, L46, L52), and the scenes of June to October, then those of January to May, were added
+      **Look before moving on.** 75 scenes so far, 4,864 points, about 140 bytes a point: at about 60 scenes a year, the
+      tables grow by well under a megabyte a year; the images, about 195 KB each, are most of the size: about 11.7 MB a year
+      (Chapter 9 measures it with the points of the lower threshold). The schedule starts on 2026-12-09. Before that the scene of 2026-07-04 and the scenes of
+      November and December were processed by hand (ledger L36, L46, L52), and the scenes of June to October, then those of January to May, then those of 2025, were added
       afterwards, one at a time with
-      `tools/run.py --id <scene> --days 200 --add-to-history` (`--days 365` for the older ones), the same frozen steps
-      (ledger L83, L93).
+      `tools/run.py --id <scene> --days 200 --add-to-history` (`--days 365` and `730` for the older ones), the same frozen
+      steps (ledger L83, L93, L95).
 
       Each point also gets a flag when it lies at a place that comes back: with $W$ the newest 10 earlier scenes of the
       same pass direction, a point is flagged when at least 3 of the scenes of $W$ and the new one, and at least half of
@@ -185,12 +185,14 @@ cells:
 
       GitHub keeps a record of every run of the workflow. In a public repository the list can be read without an account:
   - n: 23
-    en: "06bfb2c7e39e"
+    en: "2ee3e3008911"
     text: |-
-      **Look before moving on.** At the time of writing every run was started by hand, while the workflow was being
-      tested; the schedule begins at 18:23 UTC on 2026-12-09. The one failure is the run of 2026-11-01: the scene was
+      **Look before moving on.** The first five runs were started by hand, while the workflow was being tested. The
+      schedule began with the slot of 18:23 UTC on 2026-12-09, which never ran; the first scheduled run started at 07:43
+      UTC on 2026-12-10, 80 minutes after its slot of 06:23, found no new scene and committed nothing (Chapter 9 covers
+      delayed and dropped runs). The one failure is the run of 2026-11-01: the scene was
       processed and committed, but the commit step ended with exit code 1 in a login shell; the fix is in ledger L52 and
-      was checked in the next run (L53). Run it again later and the list will hold the scheduled runs.
+      was checked in the next run (L53). Run it again later and the list will hold more scheduled runs.
 
       ## 10. Running it in your own copy
 

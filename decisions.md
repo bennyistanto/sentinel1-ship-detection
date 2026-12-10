@@ -240,3 +240,10 @@ the second detector, and the shape score is added as a confidence: column `p_sha
 (`temp/low_shape.py`; the five test scenes scored by a forest without their own labels), shown on the map as filled,
 half filled or hollow pink points (0.75 and above, 0.5 to 0.75, under 0.5; bands set after the test), and taught in
 Chapter 5, section 11. The daily run is unchanged during M4.
+
+**Added 2026-12-10, after the audit of the backfills (`checks/final_audit/E_after_backfill.md`, ledger L97).** The
+lower threshold now drops azimuth ghosts with the rule of step 9 (`tools/low_detect.py`); without it the ghost of a
+bright ship removed from the classic points came back as a new point (910 of 7,062). On the 350 points of the
+untouched test left, the bands give 0.87, 0.53 and 0.34. Against Global Fishing Watch detections the shape score ranks
+worse than the score (0.558 against 0.669), so it is described as ranking the points as visual labellers judge them.
+The decision stands.

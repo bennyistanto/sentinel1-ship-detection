@@ -245,16 +245,16 @@ cells:
       aturan yang sama, jawaban titik baru forest yang terdekat dalam jarak 100 m, yang potongan citranya dilihat pelabel.
       Sisanya tidak pernah ditunjukkan kepada siapa pun, dan dihitung terpisah:
   - n: 28
-    en: "967221d6e37f"
+    en: "c0d1caf41b21"
     id: |-
       **Lihat dulu sebelum lanjut.** Ambang lebih rendah menemukan target berlabel sebanyak forest, 34 dari 36 (29 dari
-      30 yang ditandai keduanya, dibanding 30), dengan titik yang lebih sedikit: sekitar 161 per citra dibanding 172. Di
+      30 yang ditandai keduanya, dibanding 30), dengan titik yang lebih sedikit: sekitar 153 per citra dibanding 172. Di
       tempat titik-titiknya dinilai, 0,70 dari titiknya adalah target bagi kedua pelabel, dibanding 0,58 untuk forest;
       titik barunya 0,61 dibanding 0,45. Menurut setiap ukuran di sini, hasilnya setidaknya sama baiknya dengan forest.
-      Dua peringatan. 121 titiknya yang tidak dilihat siapa pun lebih lemah (median skor 29), dan proporsinya bergantung
-      pada seberapa dekat sebuah potongan citra harus berada agar dihitung: 0,85 dalam 1 m, 0,61 dalam 100 m, karena
+      Dua peringatan. 115 titiknya yang tidak dilihat siapa pun lebih lemah (median skor 30), dan proporsinya bergantung
+      pada seberapa dekat sebuah potongan citra harus berada agar dihitung: 0,86 dalam 1 m, 0,61 dalam 100 m, karena
       pasangan yang paling dekat adalah objek yang terpisah dan kompak, yang lebih sering berupa target. Dan ambangnya
-      dipilih pada citra-citra ini. Sekitar 51 titiknya per citra tidak disebut target oleh kedua pelabel, dibanding 15
+      dipilih pada citra-citra ini. Sekitar 48 titiknya per citra tidak disebut target oleh kedua pelabel, dibanding 15
       untuk detektor klasik: konsekuensi dari menemukan target-target yang lemah.
   - n: 29
     en: "24e86b89bf4c"
@@ -341,26 +341,26 @@ cells:
       (224 dari 384) tidak ada dalam daftar Global Fishing Watch, jadi objeknya kecil atau sama sekali bukan kapal, atau
       tidak ada di sana.
   - n: 42
-    en: "33ebe90b911a"
+    en: "3d7b14b55bbd"
     id: |-
       ### Lebih banyak citra
 
-      Empat citra itu sedikit. Riwayat eksekusi harian (Bab 7) kini memuat setiap citra sejak Januari 2026, dan citra-citra
-      Januari sampai Oktober diproses setelah detektor dibekukan, sehingga tidak ada yang disesuaikan pada citra-citra itu
-      (ledger L83, L93). Titik-titik pembelajaran mesin untuk citra Juni sampai Oktober ada di
+      Empat citra itu sedikit. Riwayat eksekusi harian (Bab 7) kini memuat setiap citra sejak Januari 2025, dan citra-citra
+      Januari 2025 sampai Oktober 2026, kecuali citra uji 2026-07-04, diproses setelah detektor dibekukan, sehingga tidak ada yang disesuaikan pada citra-citra itu
+      (ledger L83, L93, L95). Titik-titik pembelajaran mesin untuk citra Juni sampai Oktober ada di
       `checks/ML_backfill/points.csv`, dibuat oleh `tools/ml_detect.py` dengan forest yang dilatih pada seluruh tabel
       Bab 5, dan titik-titik ambang lebih rendah setiap citra ada di `inputs/history/low_points.csv`. Bandingkan kedua
       metode dengan Global Fishing Watch pada setiap citra Juni sampai Oktober yang dicakup oleh unduhan. Satu akuisisi, 2026-08-27, muncul dalam unduhan sebagai dua produk dari gambar yang sama,
       dengan deteksi yang hampir sama; pertahankan yang pertama:
   - n: 44
-    en: "4b573747717f"
+    en: "cf0c7f4df5e6"
     id: |-
       **Lihat dulu sebelum lanjut.** Pada 19 citra, dengan 564 kapal yang melaporkan posisinya, metode klasik menemukan
       552 (0,979), pembelajaran mesin 562 (0,996), dan ambang lebih rendah seluruh 564. Angka ini dekat dengan angka
       keempat citra uji, kini pada citra yang tidak dipakai untuk memilih atau menyesuaikan apa pun. Selisihnya tidak
       banyak mengatakan tentang kedua metode baru itu: keduanya mempertahankan sekitar dua kali lebih banyak titik, dan
       kapal yang melaporkan posisinya biasanya besar dan terang, dan objek semacam itu ditemukan oleh skor. Proporsi titik
-      yang berjarak lebih dari 1 km dari daratan yang terletak pada sebuah deteksi GFW, 0,57, 0,31, dan 0,27, dekat
+      yang berjarak lebih dari 1 km dari daratan yang terletak pada sebuah deteksi GFW, 0,57, 0,31, dan 0,29, dekat
       dengan proporsi pada citra uji untuk dua yang pertama (0,62 dan 0,24): hampir setiap kapal yang melapor ditemukan,
       dan sebagian yang cukup besar dari titik-titik itu, untuk kedua metode baru sebagian besarnya, adalah sesuatu yang
       lain.

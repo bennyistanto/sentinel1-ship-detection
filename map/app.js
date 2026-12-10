@@ -20,6 +20,7 @@ let meta = null, scenes = [], cur = -1, calMonth = null;
 const dt = (s) => new Date(s.datetime);
 const key = (s) => s.datetime.slice(0, 10);   // the URL names a scene by its date (UTC)
 const fmtDate = (d) => d.toLocaleDateString(T.locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const fmtDay = (d, tz) => d.toLocaleDateString(T.locale, { day: "numeric", month: "short", timeZone: tz });
 const fmtTime = (d, tz) => d.toLocaleTimeString(T.locale, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: tz })
   .replace(".", ":");
 // lower-threshold points by shape score (Chapter 5, section 11): hollow under 0.5, half filled 0.5 to 0.75, filled
@@ -153,7 +154,9 @@ function select(i, { push = true } = {}) {
   cur = i;
   const s = scenes[i], d = dt(s);
   $("date").textContent = fmtDate(d);
-  $("time").textContent = `${fmtTime(d, "UTC")} UTC, ${fmtTime(d, "Asia/Jakarta")} WIB`;
+  // the date shown is the UTC date; a descending pass (about 23:03 UTC) is already the next day in WIB, so say which
+  const wibDay = fmtDay(d, "Asia/Jakarta") !== fmtDay(d, "UTC") ? ` (${fmtDay(d, "Asia/Jakarta")})` : "";
+  $("time").textContent = `${fmtTime(d, "UTC")} UTC, ${fmtTime(d, "Asia/Jakarta")} WIB${wibDay}`;
   $("facts").innerHTML = `
     <div><b>${s.points}</b><span>${T.f_points}</span></div>
     <div><b>${s.recurring}</b><span>${T.f_recurring}</span></div>

@@ -21,10 +21,11 @@ dulu mencoba berbuat lebih baik dengan **pembelajaran mesin**, sebuah pengklasif
 ditandai secara visual untuk memutuskan kandidat lemah mana yang dipertahankan, dan menunjukkan bahwa pada label ini
 hasilnya tidak lebih baik daripada ambang yang lebih rendah saja. Yang dipertahankan adalah **skor bentuk**, sebuah
 forest kecil pada skor deteksi dan garis luar setiap objek: dalam uji yang dituliskan sebelum satu label pun dibuat,
-skor ini mengurutkan titik-titik ambang lebih rendah lebih baik daripada skor deteksi saja. Bab 6 mengukur metode-metode itu pada citra yang
+skor ini mengurutkan titik-titik ambang lebih rendah lebih baik daripada skor deteksi saja, menurut penilaian
+visual para pelabel (terhadap deteksi Global Fishing Watch tidak). Bab 6 mengukur metode-metode itu pada citra yang
 sama, terhadap objek yang ditandai secara visual dan terhadap deteksi kapal yang diterbitkan Global Fishing Watch.
 
-Hasilnya sudah berjalan: [peta](map/index.html) menampilkan setiap citra sejak Januari 2026, sejauh ini 43 citra,
+Hasilnya sudah berjalan: [peta](map/index.html) menampilkan setiap citra sejak Januari 2025, sejauh ini 75 citra,
 dengan titik-titik metode klasik dan, dengan warna tersendiri serta diarsir menurut skor bentuknya, titik-titik yang
 hanya ditemukan oleh ambang yang lebih rendah (untuk citra sampai 2026-12-07; eksekusi harian belum menyertakannya).
 
@@ -109,7 +110,7 @@ waktu menjalankannya saat diuji.
   Bab-bab ini belum dijalankan di macOS.
 - **Data:** citra radar berasal dari misi Copernicus Sentinel-1, bebas dan terbuka, melalui
   [Copernicus Data Space Ecosystem](https://dataspace.copernicus.eu/). Mencari di katalognya tidak memerlukan akun;
-  mengunduh satu citra, sekitar 1,1 GB, memerlukan akun gratis (Bab 1). Mask daratan berasal dari
+  mengunduh satu citra, sekitar 1,2 GB, memerlukan akun gratis (Bab 1). Mask daratan berasal dari
   [OpenStreetMap](https://www.openstreetmap.org/copyright) dan sudah ada di repositori. Satu bagian Bab 6 juga
   memakai deteksi kapal dari [Global Fishing Watch](https://globalfishingwatch.org/data-download/): gratis untuk
   penggunaan nonkomersial (CC BY-NC 4.0), dengan akun, dan bukan bagian dari repositori.
@@ -134,4 +135,4 @@ Kode sumber, isu, dan riwayat: [github.com/bennyistanto/sentinel1-ship-detection
 Koreksi, bab baru, dan terjemahan sangat diterima: lihat [cara berkontribusi](https://github.com/bennyistanto/sentinel1-ship-detection/blob/main/CONTRIBUTING.id.md).
 Pengelola: Benny Istanto. Bagian dari tutorial [OSGeo Indonesia](https://osgeo.id/).
 
-Contains modified Copernicus Sentinel data 2026. Data daratan © kontributor OpenStreetMap.
+Contains modified Copernicus Sentinel data 2025, 2026. Data daratan © kontributor OpenStreetMap.

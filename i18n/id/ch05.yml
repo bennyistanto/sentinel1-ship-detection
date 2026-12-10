@@ -19,7 +19,6 @@ comments:
   "#| fig-alt: \"Line chart of the share of targets found, from 0.6 to 1, against the number of kept candidates labelled nothing, for the forest with thresholds 0.95 to 0.05 (blue) and for the score alone with thresholds 80 down to 12 (grey, dashed). Both rise steeply and lie on each other up to about 0.92; the forest reaches 1.0 at 29 candidates labelled nothing, the score at 83, and the score's last point lies at 353. The forest's threshold 0.5 is circled at 9 and 0.94; a red square for the classic detector sits at 0 and 0.67.\"": "#| fig-alt: \"Grafik garis proporsi target yang ditemukan, dari 0,6 hingga 1, terhadap jumlah kandidat yang dipertahankan dan berlabel nothing, untuk random forest dengan ambang 0,95 hingga 0,05 (biru) dan untuk skor saja dengan ambang 80 turun hingga 12 (abu-abu, putus-putus). Keduanya naik tajam dan saling berimpit hingga sekitar 0,92; random forest mencapai 1,0 pada 29 kandidat berlabel nothing, skor pada 83, dan titik terakhir skor terletak pada 353. Ambang 0,5 random forest dilingkari pada 9 dan 0,94; sebuah persegi merah untuk detektor klasik berada pada 0 dan 0,67.\""
   "# the score alone, with lower thresholds": "# skor saja, dengan ambang lebih rendah"
   "# noqa: E402  tools/low_detect.py, the lower threshold on a scene folder": "# noqa: E402  tools/low_detect.py, ambang lebih rendah pada folder citra"
-  "#| fig-alt: \"The sea box in VV with two sets of points. 48 red circles, the candidates above a score of 80, each with a cyan dot inside. 114 cyan dots, the points of the lower threshold, spread thinly over the whole box, with a cluster at the edge of the bright patch by the coast in the north-west and a short row in the east.\"": "#| fig-alt: \"Kotak laut dalam VV dengan dua kelompok titik. 48 lingkaran merah, kandidat dengan skor di atas 80, masing-masing dengan titik sian di dalamnya. 114 titik sian, titik ambang lebih rendah, tersebar tipis di seluruh kotak, dengan sekelompok titik di tepi bercak terang di dekat pantai di barat laut dan sebuah deret pendek di timur.\""
   "# noqa: E402  tools/image_model.py, the GFW tiles, the model and our crops": "# noqa: E402  tools/image_model.py, petak GFW, model, dan potongan citra kita"
   "# their open sea, VV, away from the clip at 0 and 255": "# laut terbuka mereka, VV, jauh dari pemotongan di 0 dan 255"
   "# our open sea, VV in dB, random places of this scene": "# laut terbuka kita, VV dalam dB, tempat acak di citra ini"
@@ -30,6 +29,8 @@ comments:
   "# each crop above its background, dB": "# setiap potongan citra di atas latar belakangnya, dB"
   "# the score (log10) and the 11 numbers": "# skor (log10) dan 11 angka"
   "# in crop order, as the plan's script": "# dalam urutan potongan citra, seperti skrip rencana"
+  "#| fig-alt: \"The sea box in VV with two sets of points. 48 red circles, the candidates above a score of 80, each with a cyan dot inside. 112 cyan dots, the points of the lower threshold, spread thinly over the whole box, with a cluster at the edge of the bright patch by the coast in the north-west and a short row in the east.\"": "#| fig-alt: \"Kotak laut dalam VV dengan dua kelompok titik. 48 lingkaran merah, kandidat dengan skor di atas 80, masing-masing dengan titik sian di dalamnya. 112 titik sian, titik ambang lebih rendah, tersebar tipis di seluruh kotak, dengan sekelompok titik di tepi bercak terang di dekat pantai di barat laut dan sebuah deret pendek di timur.\""
+  "# noqa: E402  tools/ambiguity.py, step 9 of Chapter 4": "# noqa: E402  tools/ambiguity.py, langkah 9 Bab 4"
 cells:
   - n: 0
     en: "4dabd3b5ce18"
@@ -297,17 +298,21 @@ cells:
       sehingga ambangnya dipilih berdasarkan label itu; citra eksekusi harian, yang belum tersentuh, adalah yang pertama
       mengujinya.
   - n: 32
-    en: "418502fc5e99"
+    en: "6b8ef0cb3f63"
     id: |-
       Sekarang jalankan pada setiap kandidat citra bab ini, seperti yang dilakukan `tools/low_detect.py` pada folder
       citra dari eksekusi harian: objek yang ditumbuhkan dari piksel di atas 25 turun hingga 10, digabungkan dalam jarak
-      100 m, dan dengan panjang paling banyak 600 m, seperti pada Bab 4.
+      100 m, dan dengan panjang paling banyak 600 m, seperti pada Bab 4. Buang ambiguitas azimut dengan aturan Bab 4, langkah 9,
+      pada kedua himpunan: sebuah titik yang setidaknya 20 dB lebih lemah daripada titik lain dalam VV dan VH, di tempat
+      titik lain itu akan menaruh bayangan palsunya sepanjang arah terbang. Tanpa aturan itu, bayangan palsu sebuah kapal
+      terang yang dibuang oleh detektor klasik akan muncul kembali di sini sebagai titik baru (ledger L97).
   - n: 35
-    en: "16b32e624502"
+    en: "c898d187965b"
     id: |-
-      **Lihat dulu sebelum lanjut.** Ambang lebih rendah mempertahankan setiap kandidat di atas 80, sesuai cara
-      penyusunannya, ditambah 66 lainnya pada citra ini (random forest bagian 8, yang dilatih pada empat citra lainnya,
-      mempertahankan 101 lainnya). Titik-titik baru tersebar tipis di seluruh kotak; sekelompok titik berada di tepi
+      **Lihat dulu sebelum lanjut.** Dua titiknya adalah bayangan palsu dan dibuang. Ambang lebih rendah mempertahankan
+      setiap kandidat di atas 80 pada citra ini (tidak satu pun tertinggal tanpa salah satu titiknya dalam jarak 100 m),
+      ditambah 64 lainnya (random forest bagian 7, yang dilatih pada empat citra lainnya, mempertahankan 101 lainnya: Bab 6,
+      bagian 6). Titik-titik baru tersebar tipis di seluruh kotak; sekelompok titik berada di tepi
       bercak terang di dekat pantai di barat laut.
   - n: 36
     en: "00599a99b2aa"
@@ -316,12 +321,12 @@ cells:
       lebih dari dua kali blok median adalah **laut terang**. Hitung titik di dalamnya, dan hitung berapa banyak laut
       terang yang dimuat petak acak (porsi laut terang setiap petak tercatat di `tiles.csv`, ledger L34):
   - n: 38
-    en: "8cb1d1c08eba"
+    en: "dd6655f0032e"
     id: |-
-      Sel di atas menghitungnya: 17 dari 66 titik baru terletak di laut terang, yang merupakan sekitar seperenam laut
+      Sel di atas menghitungnya: 16 dari 64 titik baru terletak di laut terang, yang merupakan sekitar seperenam laut
       (15,6%), demikian pula 25 dari 48 titik klasik. Petak acak hanya memuat sedikit contoh laut terang (46 dari 500
-      petak dengan lebih dari 10%), itulah sebabnya pengklasifikasi yang dilatih dengan petak itu tidak dapat
-      mempelajarinya.
+      petak dengan lebih dari 10%), sebuah kemungkinan alasan, yang belum diuji, mengapa pengklasifikasi yang dilatih dengan
+      petak itu tidak dapat mempelajarinya.
 
       ## 10. Label yang lebih baik? Model yang dilatih pada data Global Fishing Watch
 
@@ -354,10 +359,9 @@ cells:
       atas 25 dan milik mereka yang berlabel kapal. Untuk piksel, bandingkan berapa piksel yang dibentangi sebuah objek
       panjang dengan panjangnya:
   - n: 42
-    en: "e13e5fe268c3"
+    en: "51c192d8e68e"
     id: |-
-      **Amati sebelum melanjutkan.** Sebaran laut terbuka kita, sekitar 2,3 dB, adalah yang semestinya dihasilkan speckle
-      produk ini, dan kedua sebaran itu memberikan satuan per dB yang dicetak pertama; nilai bawaan alat, 7,9, diukur
+      **Amati sebelum melanjutkan.** Sebaran laut terbuka kita sekitar 2,3 dB, dan kedua sebaran itu memberikan satuan per dB yang dicetak pertama; nilai bawaan alat, 7,9, diukur
       dengan cara yang sama pada tiga citra uji. Desil memberikan kemiringan yang berbeda: petak di sekitar objek berbeda
       isinya, sehingga cara itu kasar, dan skalanya hanya diketahui secara kasar. Model bekerja pada setiap petak dikurangi
       latar belakangnya sendiri, sehingga hanya kemiringan ini yang berpengaruh, bukan offset-nya; sel-sel berikutnya
@@ -379,7 +383,7 @@ cells:
       `inputs/ml/image_crops.npz` (dibuat oleh `tools/image_model.py --build` dari lima folder citra), sehingga langkah ini
       tidak memerlukan citra lain:
   - n: 46
-    en: "5b1a6bf27607"
+    en: "02edad981e44"
     id: |-
       **Amati sebelum melanjutkan.** Aturan itu gagal, dan tidak tipis: model citra menyebut sebagian besar bintik samar di
       laut tenang sebagai kapal, dan mempertahankan 648 kandidat petak, 614 di antaranya berlabel nothing. Model itu
@@ -387,8 +391,9 @@ cells:
       tidak menyelamatkannya: bila dibagi dua, aturan itu tidak menemukan lebih banyak target daripada detektor klasik dan
       tetap mempertahankan 23 kandidat berlabel nothing; bila dikali dua, ia mempertahankan lebih banyak. Bila dipakai hanya
       di atas ambang lebih rendah, model itu membuang 2 dari 7 kandidat berlabel nothing dan 4 dari 31 target, tidak lebih
-      baik daripada menaikkan ambang. Mengapa? Petak Global Fishing Watch yang berlabel "no vessel" adalah alarm palsu
-      dari detektor mereka sendiri, yang hanya mempertahankan objek yang lebih terang; bintik samar di laut tenang, kandidat
+      baik daripada menaikkan ambang. Mengapa? Kemungkinan karena petak Global Fishing Watch yang berlabel "no vessel" adalah alarm
+      palsu dari detektor mereka sendiri, yang hanya mempertahankan objek yang lebih terang (tidak dinyatakan dalam
+      dokumentasi mereka); bintik samar di laut tenang, kandidat
       yang paling umum di sini, tidak ada dalam contoh mereka.
 
       Dua perbaikan layak dicoba, masing-masing diuji dengan setiap citra disisihkan bergiliran, seperti di bagian 7:
@@ -462,7 +467,7 @@ cells:
       Titik-titik yang dinilai di bagian 10 lebih sulit: para pelabel melihat masing-masing titik itu, dan kebanyakan
       memiliki skor lemah. Random forest yang sama, yang dilatih pada tabel dengan setiap citra disisihkan, mengurutkannya:
   - n: 54
-    en: "944b918c70c8"
+    en: "794b5b151da4"
     id: |-
       Pada titik-titik ini random forest lebih baik: 0,663 dibandingkan 0,586. Tetapi kerangka ini dilihat setelah petak
       tidak menunjukkan apa-apa, tiga versi random forest dicoba padanya, dan titik-titiknya dipilih oleh random forest
@@ -471,12 +476,13 @@ cells:
       ### Uji yang belum tersentuh
 
       Maka uji itu dijalankan sekali lagi, pada titik yang belum pernah dilabeli siapa pun, dengan semuanya ditetapkan
-      sebelumnya dan ditulis di `checks/ML_untouched/PLAN.md`, yang sidik jarinya dicatat sebelum satu pun potongan citra
-      dibuat:
+      sebelumnya dan ditulis di `checks/ML_untouched/PLAN.md`, yang sidik jarinya dicatat bersama potongan citra, sebelum satu pun potongan citra
+      dilabeli:
 
       - **Titik:** 400 diambil secara acak dari 1.958 titik yang ditambahkan ambang lebih rendah ke peta (tanpa titik klasik
         dalam jarak 100 m) di 21 citra Juni hingga Oktober 2026. Tidak satu pun citra ini memiliki label apa pun, dan tidak
-        satu pun ada di tabel. 11 titik terlalu dekat tepi citra untuk dipotong, sehingga tersisa 389. Posisi laut acak
+        satu pun ada di tabel. 11 titik terlalu dekat tepi kotak untuk dipotong, sehingga tersisa 389. (Sebagian titik ini kemudian
+        ternyata bayangan palsu azimut dan tidak lagi ada dalam riwayat: lihat di bawah.) Posisi laut acak
         sebanyak itu dicampurkan.
       - **Skor dibekukan:** random forest atas skor dan 11 angka, dilatih sekali pada seluruh tabel
         (`image_model.shape_forest`), memberi skor pada setiap titik, dan skor-skor itu ditulis ke `scores.csv` dan diberi
@@ -490,7 +496,7 @@ cells:
       Folder citra tidak diperlukan untuk memeriksanya: masukan random forest untuk 389 titik itu disimpan, dan sel di bawah
       membangun ulang skor yang dibekukan dari masukan itu sebelum menilai.
   - n: 56
-    en: "441953b358ff"
+    en: "26153036b91b"
     id: |-
       **Amati sebelum melanjutkan.** Sidik jarinya bertahan, skor yang dibekukan kembali, dan para pelabel menyebut 2 dari
       389 posisi laut acak sebagai target, jadi mereka tidak sekadar menandai apa pun yang terang. Skor bentuk lulus: 0,802
@@ -500,12 +506,20 @@ cells:
       menurut skor bentuk memuat 171 target (0,881), separuh terbaik menurut skor 164 (0,845), dan interval selisih itu
       mencakup 0.
 
-      Jadi ambang lebih rendah tetap menjadi detektor kedua, dan skor bentuk menyatakan titik mana yang dapat dipercaya.
+      Jadi ambang lebih rendah tetap menjadi detektor kedua, dan skor bentuk menyatakan titik mana yang akan dipercaya oleh
+      pelabel yang menilainya secara visual. Skor ini bukan kebenaran dari luar: terhadap deteksi Global Fishing Watch
+      pada citra-citra riwayat, skor ini mengurutkan titik-titik baru lebih buruk daripada skor saja (luas di bawah kurva
+      0,558 dibanding 0,669, ledger L97), walaupun detektor mereka melewatkan sebagian besar kapal di bawah 15 m (Paolo dkk.
+      2024; Bab 6, bagian 9). Dan per citra keunggulannya tidak merata: dari 20 citra yang memiliki target dan bukan target,
+      skor bentuk mengurutkan lebih baik di 12, lebih buruk di 6, dan sama baiknya di 2 (ledger L97).
       Tiga rentang di baris-baris terakhir adalah apa yang ditampilkan peta (Bab 8): sebuah titik merah muda diisi penuh
       pada 0,75 ke atas, tempat 154 dari 175 titik adalah target (0,88), diisi separuh dari 0,5 hingga 0,75 (0,53), dan
-      kosong di bawah 0,5 (0,34). Rentang itu ditetapkan sebagai angka bulat setelah uji: rentang itu menggambarkan sampel
-      ini, bukan diuji. Setiap titik ambang lebih rendah dalam riwayat membawa skor bentuknya di kolom `p_shape` pada
-      `inputs/history/low_points.csv`; titik-titik dari lima citra uji diberi skor oleh random forest yang tidak pernah
+      kosong di bawah 0,5 (0,34). Rentang itu ditetapkan sebagai angka bulat setelah uji: rentang itu menggambarkan sampel ini, bukan diuji. 39 dari 389 titik itu kemudian ternyata
+      bayangan palsu azimut (ledger L97) dan tidak lagi ada dalam riwayat; pada 350 titik yang tersisa rentang itu memberi
+      0,87, 0,53, dan 0,34, dan angka inilah yang ditampilkan peta. Sampelnya berasal dari Juni sampai Oktober 2026, sebagian
+      besar Sentinel-1D: citra 2025 dan awal 2026 (Sentinel-1A) juga diberi skor tetapi belum diuji. Setiap titik ambang
+      lebih rendah dalam riwayat membawa skor bentuknya di kolom `p_shape` pada `inputs/history/low_points.csv`, kecuali 316
+      titik dalam 400 m dari tepi kotak, terlalu dekat untuk dipotong; titik-titik dari lima citra uji diberi skor oleh random forest yang tidak pernah
       melihat label citra itu.
 
       ## 12. Apa yang diketahui, dan apa yang tidak
@@ -525,7 +539,8 @@ cells:
         kita sendiri atau menimbangnya bersama skor tidak mengungguli skor. Model itu sedikit lebih baik pada titik
         tersulit yang dinilai, sebuah petunjuk yang bertumpu pada interval yang bertumpang tindih. Contoh mereka tidak memuat
         bintik samar di laut tenang, dan jumlah berbobot atas piksel tidak membawa apa yang dipelajarinya ke citra kita.
-      - **Ditunjukkan pada titik yang belum tersentuh: angka bentuk mengurutkan titik-titik sulit.** Sebuah random forest
+      - **Ditunjukkan pada titik yang belum tersentuh: angka bentuk mengurutkan titik-titik sulit
+        menurut penilaian para pelabel.** Sebuah random forest
         atas skor dan 11 angka untuk bentuk setiap objek mengurutkan titik-titik ambang lebih rendah lebih baik daripada skor
         saja, pada 389 titik dari 21 citra yang belum pernah dilabeli siapa pun, dengan aturan yang ditetapkan sebelumnya
         (bagian 11). Ia mengurutkan; ia tidak membersihkan: separuh terbaik menurut skor bentuk tidak jelas lebih bersih

@@ -7,8 +7,8 @@ comments:
   "# noqa: E402  tools/history.py, the history of the scheduled run": "# noqa: E402  tools/history.py, riwayat eksekusi terjadwal"
   "# everything this chapter writes goes here": "# semua yang ditulis bab ini masuk ke sini"
   "#| fig-alt: \"Grey radar picture of the sea box, longitude 100.25 to 101.15 east and latitude 2.35 to 3.00 north: bright land in the lower left corner, a band of medium grey sea along the coast, dark calm sea in the middle and the lower right, and large bright cloud-like patches at the upper left and the upper right.\"": "#| fig-alt: \"Gambar radar abu-abu dari kotak laut, bujur 100,25 sampai 101,15 timur dan lintang 2,35 sampai 3,00 utara: daratan terang di sudut kiri bawah, pita laut abu-abu sedang di sepanjang pantai, laut tenang yang gelap di tengah dan di kanan bawah, dan bercak terang besar menyerupai awan di kiri atas dan di kanan atas.\""
-  "#| fig-alt: \"The same radar picture with the points drawn on it: about 40 green classic points spread over the strait, 7 white circles with a purple ring for recurring places, and 65 small pink points of the lower threshold, spread thinly over the whole strait, with small groups near the coast at the upper left and at the edge of the bright patch at the upper right.\"": "#| fig-alt: \"Gambar radar yang sama dengan titik-titik digambar di atasnya: sekitar 40 titik klasik hijau yang tersebar di selat, 7 lingkaran putih bercincin ungu untuk tempat yang berulang, dan 65 titik ambang lebih rendah kecil berwarna merah muda, tersebar tipis di seluruh selat, dengan kelompok-kelompok kecil dekat pantai di kiri atas dan di tepi bercak terang di kanan atas.\""
   "# YAML 1.1 reads the key `on` as true": "# YAML 1.1 membaca kunci `on` sebagai true"
+  "#| fig-alt: \"The same radar picture with the points drawn on it: about 40 green classic points spread over the strait, 7 white circles with a purple ring for recurring places, and 63 small pink points of the lower threshold, spread thinly over the whole strait, with small groups near the coast at the upper left and at the edge of the bright patch at the upper right.\"": "#| fig-alt: \"Gambar radar yang sama dengan titik-titik digambar di atasnya: sekitar 40 titik klasik hijau yang tersebar di selat, 7 lingkaran putih bercincin ungu untuk tempat yang berulang, dan 63 titik ambang lebih rendah kecil berwarna merah muda, tersebar tipis di seluruh selat, dengan kelompok-kelompok kecil dekat pantai di kiri atas dan di tepi bercak terang di kanan atas.\""
 cells:
   - n: 0
     en: "4c3e9019c059"
@@ -120,13 +120,13 @@ cells:
 
       Bangun data peta dari riwayat, ke dalam folder sementara:
   - n: 16
-    en: "ff6cf242fa38"
+    en: "19c0e5557ac5"
     id: |-
       **Lihat dulu sebelum lanjut.** `scenes.json` memuat satu baris per citra: waktunya, lintasannya, jumlah titik (di
       sini 50), berapa di antaranya yang merupakan tempat yang berulang (7), dan berapa titik yang hanya ditemukan oleh
       ambang lebih rendah (65). Setiap titik adalah fitur GeoJSON dengan posisinya, bujur dulu, dan beberapa angka yang
-      ditampilkan popup; sekitar 190 byte per titik. Seluruh data peta, termasuk gambar-gambarnya, berukuran 8,9 MB untuk
-      43 citra.
+      ditampilkan popup; sekitar 190 byte per titik. Seluruh data peta, termasuk gambar-gambarnya, berukuran 16,1 MB untuk
+      75 citra.
 
       ## 6. Tempat yang berulang
 
@@ -142,7 +142,7 @@ cells:
 
       Terapkan aturan itu pada citra contoh dengan `history.flag`, fungsi yang dipakai peta:
   - n: 18
-    en: "1da99ddc4368"
+    en: "1b8a5f1a4321"
     id: |-
       **Lihat dulu sebelum lanjut.** Jendela itu memuat 10 citra lintasan turun sebelumnya, sehingga sebuah tempat
       memerlukan titik di 6 dari 11 citra. Dari 50 titik, 39 tidak memiliki titik di dekatnya pada 10 citra lintasan turun
@@ -153,22 +153,26 @@ cells:
 
       ## 7. Dua metode di satu peta
 
-      Ambang lebih rendah dari Bab 5 (skor di atas 25, bukan 80) menemukan kembali titik-titik klasik dan masih banyak lagi.
+      Ambang lebih rendah dari Bab 5 (skor di atas 25, bukan 80, bayangan palsu azimut dibuang seperti pada langkah 9)
+      menemukan kembali hampir semua titik klasik (4.833 dari 4.864 titik riwayat dalam jarak 100 m, ledger L97) dan masih
+      banyak lagi.
       Menggambar semua titiknya akan menyembunyikan metode mana yang menemukan apa, sehingga peta menggambar titik klasik
       seperti sebelumnya dan menambahkan, dengan warnanya sendiri, hanya titik-titik ambang lebih rendah yang tidak memiliki
       titik klasik dalam jarak 100 m (keputusan D12, D13). Hitung titik-titik itu untuk citra contoh:
   - n: 21
-    en: "6420d6d60429"
+    en: "78b46596ac9a"
     id: |-
-      **Lihat dulu sebelum lanjut.** Ambang lebih rendah mempertahankan 114 titik pada citra ini; 49 terletak pada titik
-      klasik, 65 baru, dan peta hanya menampilkan 65 titik itu, berwarna merah muda. Skornya berkisar dari 25 hingga 76,
-      separuhnya di bawah 41: semuanya lebih lemah daripada titik klasik mana pun, sesuai cara penyusunannya. Di tempat
+      **Lihat dulu sebelum lanjut.** Ambang lebih rendah mempertahankan 112 titik pada citra ini; 49 terletak pada titik
+      klasik, 63 baru, dan peta hanya menampilkan 63 titik itu, berwarna merah muda. Skornya berkisar dari 25 hingga 76,
+      separuhnya di bawah 41: semuanya lebih lemah daripada titik klasik mana pun pada citra ini. Di tempat
       pelabel melihat titik-titik semacam itu, Bab 6 mendapati sekitar 0,61 disebut target oleh kedua pelabel, dibanding
       0,78 untuk titik klasik. Itulah sebabnya titik-titik itu memiliki warna sendiri dan catatan di peta: pembaca dapat
       mematikannya, dan sebaiknya membacanya sebagai "mungkin", bukan sebagai kapal. Di dalam warna merah muda, peta menunjukkan seberapa jauh setiap titik dapat dipercaya: kolom `p_shape` pada
       `low_points.csv` memuat skor bentuk dari Bab 5, bagian 11, dan sebuah titik diisi penuh pada 0,75 ke atas,
-      diisi separuh dari 0,5 hingga 0,75, dan kosong di bawahnya; dalam uji buta bagian itu sekitar 9 dari 10,
-      5 dari 10, dan 3 dari 10 titik seperti itu adalah target.
+      diisi separuh dari 0,5 hingga 0,75, dan kosong di bawahnya; dalam uji buta bagian itu, pada 350 titik seperti itu dari Juni sampai Oktober 2026 yang masih ada dalam
+      riwayat, sekitar 9 dari 10, 5 dari 10, dan 3 dari 10 adalah target. Skor itu adalah keluaran model pembelajaran
+      mesin, sebuah random forest yang dilatih dengan titik yang dinilai secara visual pada lima citra; batas kelasnya
+      ditetapkan setelah uji itu, dan skor ini belum diuji pada bulan lain. Peta menyatakannya dalam legendanya.
 
       ## 8. Halaman
 
@@ -186,14 +190,14 @@ cells:
       Situs, yaitu tutorial ini dan peta, diterbitkan di GitHub Pages oleh workflow-nya sendiri, `pages`. Baca kapan
       workflow itu berjalan dan apa yang dilakukannya:
   - n: 25
-    en: "b7946161e78d"
+    en: "ee0c2625f4c9"
     id: |-
       **Lihat dulu sebelum lanjut.** `pages` berjalan setelah setiap eksekusi `ships`, apa pun hasilnya, dan setelah push
       yang mengubah tutorial, peta, atau riwayat. Push oleh token milik eksekusi terjadwal itu sendiri tidak memulai workflow
       apa pun (sumber keputusan G13), itulah sebabnya `pages` justru mengikuti `ships`. Job build hanya dapat membaca
       repositori; hanya job deploy yang boleh menulis ke Pages, melalui dua action yang disediakan GitHub untuk workflow
       kustom ("The `deploy-pages` action handles the necessary setup for deploying artifacts", GitHub Docs). Data peta
-      berukuran 8,9 MB, jauh di bawah 1 GB yang boleh ditampung sebuah situs Pages (G6).
+      berukuran 16,1 MB, jauh di bawah 1 GB yang boleh ditampung sebuah situs Pages (G6).
 
       ## 10. Melihat peta di komputer Anda sendiri
 

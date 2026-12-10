@@ -20,11 +20,12 @@ it finds weaker targets, at the cost of more points that are not targets. Chapte
 **machine learning**, a classifier trained on objects labelled visually that decides which weak candidates to keep,
 and shows that on these labels it does no better than the lower threshold alone. What it keeps is a **shape score**,
 a small forest on the score and the outline of each object: in a test written down before any label was made, it
-ranked the points of the lower threshold better than the score alone. Chapter 6 measures the methods on
+ranked the points of the lower threshold better than the score alone, as visual labellers judge them (against the
+detections of Global Fishing Watch it does not). Chapter 6 measures the methods on
 the same scenes, against objects labelled visually and against the ship detections published by Global Fishing
 Watch.
 
-The result is live: [the map](map/index.html) shows every scene since January 2026, 43 so far, with the points of
+The result is live: [the map](map/index.html) shows every scene since January 2025, 75 so far, with the points of
 the classic method and, in a colour of their own and shaded by their shape score, the points that only the lower
 threshold found (for the scenes up to 2026-12-07; the daily run does not include it yet).
 
@@ -108,7 +109,7 @@ to run when it was tested.
   chapters have not been run on macOS yet.
 - **Data:** the radar images come from the Copernicus Sentinel-1 mission, free and open, through the
   [Copernicus Data Space Ecosystem](https://dataspace.copernicus.eu/). Searching its catalogue needs no account;
-  downloading one scene, about 1.1 GB, needs a free one (Chapter 1). The land mask comes from
+  downloading one scene, about 1.2 GB, needs a free one (Chapter 1). The land mask comes from
   [OpenStreetMap](https://www.openstreetmap.org/copyright) and is in the repository. One section of Chapter 6 also
   uses the ship detections of [Global Fishing Watch](https://globalfishingwatch.org/data-download/): free for
   non-commercial use (CC BY-NC 4.0), with an account, and not part of the repository.
@@ -133,4 +134,4 @@ Source, issues and history: [github.com/bennyistanto/sentinel1-ship-detection](h
 Corrections, new chapters and translations are welcome: see [how to contribute](https://github.com/bennyistanto/sentinel1-ship-detection/blob/main/CONTRIBUTING.md).
 Maintainer: Benny Istanto. Part of the tutorials of [OSGeo Indonesia](https://osgeo.id/).
 
-Contains modified Copernicus Sentinel data 2026. Land data © OpenStreetMap contributors.
+Contains modified Copernicus Sentinel data 2025, 2026. Land data © OpenStreetMap contributors.

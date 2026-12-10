@@ -6,7 +6,7 @@ E, 2.35 to 3.00 N). A tutorial by OSGeo Indonesia.
 
 - **Read it:** https://bennyistanto.github.io/sentinel1-ship-detection/
 - **The map:** [`en/map/`](https://bennyistanto.github.io/sentinel1-ship-detection/en/map/),
-  [`id/map/`](https://bennyistanto.github.io/sentinel1-ship-detection/id/map/): every scene since January 2026 (43
+  [`id/map/`](https://bennyistanto.github.io/sentinel1-ship-detection/id/map/): every scene since January 2025 (75
   on 2026-12-10), its points, the places that come back, and a link back to the tutorial.
 
 ## The chapters
@@ -33,12 +33,14 @@ judgements of each method's points (Chapters 5 and 6; the numbers and the script
 
 - **The classic detector** (a CFAR score above 80) finds 25 of the 36 labelled targets; 0.78 of its points are a target
   for both labellers.
-- **The lower threshold** (the same score above 25) finds 34 of the 36; 0.70 of its points are a target, 0.61 of those
-  with no classic point near. On the map these are the pink points.
+- **The lower threshold** (the same score above 25, with the ghosts of bright ships dropped as for the classic)
+  finds 34 of the 36; of its points that were judged, 0.70 are a target, 0.61 of those with no classic point near. On
+  the map these are the pink points.
 - **The shape score** ranks the points of the lower threshold: a forest on the score and 11 numbers for the shape of
   each object. In a test written down before any label was made, on 389 points nobody had labelled, it ranked targets
-  better than the score alone (area under the curve 0.802 against 0.749). On the map it sets how full each pink point
-  is drawn.
+  better than the score alone (area under the curve 0.802 against 0.749), as the labellers judged them; against the
+  detections of Global Fishing Watch it ranks worse than the score (ledger L97). On the map it sets how full each pink
+  point is drawn.
 - **Machine learning as a detector did not beat the score.** A random forest on 13 measurements, and an image model
   trained on the expert-labelled tiles of Global Fishing Watch, kept no better candidates than the score with a lower
   threshold. Chapter 5 shows the tests.
@@ -49,7 +51,7 @@ bright object at sea, which may be a ship, a buoy, a platform or a fish trap.
 ## Run it yourself
 
 - **The chapters:** create the environment of `environment.yml`, set the data folder in `config.yml`, and run the
-  notebooks in order. Chapter 1 downloads one scene (about 1.1 GB) from the Copernicus Data Space Ecosystem, with a
+  notebooks in order. Chapter 1 downloads one scene (about 1.2 GB) from the Copernicus Data Space Ecosystem, with a
   free account, and the later chapters work on it. Two sections need one more free download, named at the start of
   their chapter: the training tiles of Global Fishing Watch (143 MB, Chapter 5) and its vessel detections (Chapter 6).
 - **The pipeline:** `python tools/run.py --work <folder>` searches for new scenes and writes their points. It reads the
@@ -79,7 +81,7 @@ bright object at sea, which may be a ship, a buoy, a platform or a fish trap.
 ## Data and credits
 
 Text and figures under [CC BY 4.0](LICENSE-CONTENT.md), code under the [Mozilla Public License 2.0](LICENSE).
-Contains modified Copernicus Sentinel data 2026. Land data and basemap © OpenStreetMap contributors. Chapter 6 compares
+Contains modified Copernicus Sentinel data 2025, 2026. Land data and basemap © OpenStreetMap contributors. Chapter 6 compares
 the points with vessel detections of Global Fishing Watch (CC BY-NC 4.0), which are not part of this repository:
 Powered by Global Fishing Watch. Chapter 5 uses the training tiles published with Paolo et al. (2024),
 <https://doi.org/10.6084/m9.figshare.24309469>, which are not part of this repository either.

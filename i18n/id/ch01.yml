@@ -18,14 +18,14 @@ comments:
   "#| fig-alt: \"Two grey images side by side of the sea box in the image's own rows and columns, VV on the left and VH on the right, with a dashed orange vertical line at the border between two sub-swaths. Land is bright in the two lower corners. The sea in VV has large darker and brighter patches; in VH the sea is darker, small bright dots stand out, and the sea is a little brighter on one side of the dashed line than on the other.\"": "#| fig-alt: \"Dua citra abu-abu kotak laut berdampingan, dalam baris dan kolom citra itu sendiri, VV di kiri dan VH di kanan, dengan garis vertikal oranye putus-putus di batas antara dua sub-swath. Daratan tampak terang di dua sudut bawah. Laut pada VV memiliki bercak besar yang lebih gelap dan lebih terang; pada VH laut lebih gelap, titik-titik terang kecil menonjol, dan laut sedikit lebih terang di satu sisi garis putus-putus dibanding sisi lainnya.\""
 cells:
   - n: 0
-    en: "096128ac9a20"
+    en: "39f354402378"
     id: |-
       ---
       title: "Bab 1: Mencari dan membuka citra Sentinel-1"
       glance:
         build: "daftar citra Sentinel-1 di atas Selat Malaka, geometri salah satunya, dan tampilan pertama kotak lautnya"
         needs: "environment Python repositori ini; akun gratis Copernicus Data Space hanya untuk mengunduh citra (bagian 3)"
-        time: "kurang dari 15 detik setelah citra ada di disk (8 sampai 11 detik pada eksekusi penulis), ditambah unduhan sekitar 1,1 GB pada kali pertama"
+        time: "kurang dari 15 detik setelah citra ada di disk (8 sampai 11 detik pada eksekusi penulis), ditambah unduhan sekitar 1,2 GB pada kali pertama"
         level: "sedikit Python; baru mengenal radar"
       ---
 
@@ -44,7 +44,7 @@ cells:
         jarak;
       - menggambar garis batas sebuah citra dan gambar pertama kotak laut yang belum dikalibrasi.
   - n: 1
-    en: "7245e6791e02"
+    en: "8429a53d0863"
     id: |-
       ## 1. Persiapan
 
@@ -52,7 +52,7 @@ cells:
       (`conda env create -f environment.yml`, lalu `conda activate s1-ships`) dan jalankan Jupyter dari folder repositori.
       Dua pengaturan dalam `config.yml` di root repositori dibaca di sini:
 
-      - `data`: folder untuk citra dan untuk semua yang ditulis oleh bab-bab ini. Satu citra berukuran sekitar 1,1 GB
+      - `data`: folder untuk citra dan untuk semua yang ditulis oleh bab-bab ini. Satu citra berukuran 1,1 sampai 1,2 GB
         (ledger L3), jadi pilih disk dengan ruang kosong beberapa GB dan letakkan di luar OneDrive, Dropbox, atau Google
         Drive. Variabel lingkungan `S1_DATA`, bila diatur, menggantikannya.
       - `scene`: id katalog dari citra yang dipakai bab-bab ini.
@@ -83,7 +83,7 @@ cells:
       selama 24 hari; katalog tidak menyebutkan sebabnya. Semua citra berasal dari satu satelit, Sentinel-1D. Kolom ukuran
       adalah angka dari katalog, yang mendekati, tetapi tidak persis sama dengan, ukuran unduhan (ledger L4).
   - n: 6
-    en: "bf3dfee2e979"
+    en: "babb59d3728e"
     id: |-
       ## 3. Mengunduh satu citra
 
@@ -93,7 +93,7 @@ cells:
       melanjutkan unduhan yang terputus, dan menguji zip setelah selesai. Citra yang sudah ada di folder data tidak diunduh
       lagi.
 
-      **Sel lambat:** pada kali pertama, sel ini mengunduh sekitar 1,1 GB; di koneksi penulis waktunya sekitar 105 detik
+      **Sel lambat:** pada kali pertama, sel ini mengunduh sekitar 1,2 GB; di koneksi penulis waktunya sekitar 105 detik
       (ledger L4). Pada eksekusi yang ditampilkan di sini, citra sudah ada di folder.
   - n: 8
     en: "9ac79730695e"

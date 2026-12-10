@@ -230,15 +230,14 @@ cells:
       of the nearest new point of the forest within 100 m, whose crop the labellers saw. The others were never shown to
       anyone, and are counted apart:
   - n: 28
-    en: "967221d6e37f"
+    en: "c0d1caf41b21"
     text: |-
       **Look before moving on.** The lower threshold finds as many of the labelled targets as the forest, 34 of 36 (29
-      of the 30 both marked, against 30), with fewer points: about 161 a scene against 172. Where they were judged, 0.70 of
+      of the 30 both marked, against 30), with fewer points: about 153 a scene against 172. Where they were judged, 0.70 of
       its points are a target for both labellers, against 0.58 for the forest; its new points 0.61 against 0.45. By every
-      measure here it does at least as well as the forest. Two cautions. Its 121 points that no one saw are weaker (median
-      score 29), and the share depends on how near a crop must be to count: 0.85 within 1 m, 0.61 within 100 m, because the
+      measure here it does at least as well as the forest. Two cautions. Its 115 points that no one saw are weaker (median score 30), and the share depends on how near a crop must be to count: 0.86 within 1 m, 0.61 within 100 m, because the
       closest matches are isolated, compact objects, which are more often targets. And its threshold was chosen on these
-      scenes. About 51 of its points a scene are not called a target by both, against 15 for the classic: the price of
+      scenes. About 48 of its points a scene are not called a target by both, against 15 for the classic: the price of
       finding the weak targets.
   - n: 29
     en: "24e86b89bf4c"
@@ -321,25 +320,26 @@ cells:
       of machine learning are: most of those the labellers accepted (224 of 384) are not in the list of Global Fishing
       Watch, so they are small or not vessels at all, or they are not there.
   - n: 42
-    en: "33ebe90b911a"
+    en: "3d7b14b55bbd"
     text: |-
       ### More scenes
 
-      Four scenes are few. The history of the daily run (Chapter 7) now holds every scene from January 2026, and the scenes
-      of January to October were processed after the detector was frozen, so nothing was tuned on them (ledger L83, L93).
+      Four scenes are few. The history of the daily run (Chapter 7) now holds every scene from January 2025, and the scenes
+      of January 2025 to October 2026, except the test scene of 2026-07-04, were processed after the detector was frozen, so
+      nothing was tuned on them (ledger L83, L93, L95).
       The machine learning points of the scenes of June to October are in `checks/ML_backfill/points.csv`, made by
       `tools/ml_detect.py` with the forest trained on the whole table of Chapter 5, and the points of the lower threshold
       of every scene in `inputs/history/low_points.csv`. Compare both methods with Global Fishing Watch on every scene of
       June to October that the download covers. One acquisition, 2026-08-27, comes in the download as two products of the same picture, with
       almost the same detections; keep the first:
   - n: 44
-    en: "4b573747717f"
+    en: "cf0c7f4df5e6"
     text: |-
       **Look before moving on.** On 19 scenes, with 564 vessels that reported their position, the classic method found 552
       (0.979), machine learning 562 (0.996) and the lower threshold all 564. These are close to the numbers of the four
       test scenes, now on scenes on which nothing was chosen or tuned. The differences say little about either new method:
       both keep about twice as many points, and a vessel that reports its position is usually large and bright, which the
-      score finds. The shares of points beyond 1 km from land that lie on a GFW detection, 0.57, 0.31 and 0.27, are close
+      score finds. The shares of points beyond 1 km from land that lie on a GFW detection, 0.57, 0.31 and 0.29, are close
       to those of the test scenes for the first two (0.62 and 0.24): almost every reporting vessel is found, and a large
       part of the points, most of them for the two new methods, are something else.
 

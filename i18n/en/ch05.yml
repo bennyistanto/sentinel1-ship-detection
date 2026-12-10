@@ -17,7 +17,6 @@ comments:
   - "#| fig-alt: \"Line chart of the share of targets found, from 0.6 to 1, against the number of kept candidates labelled nothing, for the forest with thresholds 0.95 to 0.05 (blue) and for the score alone with thresholds 80 down to 12 (grey, dashed). Both rise steeply and lie on each other up to about 0.92; the forest reaches 1.0 at 29 candidates labelled nothing, the score at 83, and the score's last point lies at 353. The forest's threshold 0.5 is circled at 9 and 0.94; a red square for the classic detector sits at 0 and 0.67.\""
   - "# the score alone, with lower thresholds"
   - "# noqa: E402  tools/low_detect.py, the lower threshold on a scene folder"
-  - "#| fig-alt: \"The sea box in VV with two sets of points. 48 red circles, the candidates above a score of 80, each with a cyan dot inside. 114 cyan dots, the points of the lower threshold, spread thinly over the whole box, with a cluster at the edge of the bright patch by the coast in the north-west and a short row in the east.\""
   - "# noqa: E402  tools/image_model.py, the GFW tiles, the model and our crops"
   - "# their open sea, VV, away from the clip at 0 and 255"
   - "# our open sea, VV in dB, random places of this scene"
@@ -28,6 +27,8 @@ comments:
   - "# each crop above its background, dB"
   - "# the score (log10) and the 11 numbers"
   - "# in crop order, as the plan's script"
+  - "#| fig-alt: \"The sea box in VV with two sets of points. 48 red circles, the candidates above a score of 80, each with a cyan dot inside. 112 cyan dots, the points of the lower threshold, spread thinly over the whole box, with a cluster at the edge of the bright patch by the coast in the north-west and a short row in the east.\""
+  - "# noqa: E402  tools/ambiguity.py, step 9 of Chapter 4"
 cells:
   - n: 0
     en: "4dabd3b5ce18"
@@ -267,15 +268,19 @@ cells:
       the forest's at $p \geq 0.5$. The rule uses the same labels as the test, so the threshold is chosen on them; the
       scenes of the daily run are the first to test it untouched.
   - n: 32
-    en: "418502fc5e99"
+    en: "6b8ef0cb3f63"
     text: |-
       Now run it on every candidate of this chapter's scene, as `tools/low_detect.py` does on a scene folder of the daily
-      run: objects grown from pixels above 25 down to 10, joined within 100 m, and at most 600 m long, as in Chapter 4.
+      run: objects grown from pixels above 25 down to 10, joined within 100 m, and at most 600 m long, as in Chapter 4. Drop
+      the azimuth ambiguities with the rule of Chapter 4, step 9, on both sets: a point at least 20 dB weaker than another
+      in VV and VH, where that one would put its ghost along the flight direction. Without it, the ghost of a bright ship
+      that the classic detector dropped would come back here as a new point (ledger L97).
   - n: 35
-    en: "16b32e624502"
+    en: "c898d187965b"
     text: |-
-      **Look before moving on.** The lower threshold keeps every candidate above 80, by construction, and 66 more on this
-      scene (the forest of section 8, trained on the other four scenes, kept 101 more). The new points are spread thinly
+      **Look before moving on.** Two of its points were ghosts and are dropped. The lower threshold keeps every candidate
+      above 80 of this scene (none is left without one of its points within 100 m) and 64 more (the forest of section 7,
+      trained on the other four scenes, kept 101 more: Chapter 6, section 6). The new points are spread thinly
       over the box; a group sits at the edge of the bright patch by the coast in the north-west.
   - n: 36
     en: "00599a99b2aa"
@@ -284,11 +289,11 @@ cells:
       than twice the median block are **bright sea**. Count the points in them, and count how much bright sea the random
       tiles held (each tile has its share of bright sea recorded in `tiles.csv`, ledger L34):
   - n: 38
-    en: "8cb1d1c08eba"
+    en: "dd6655f0032e"
     text: |-
-      The cell above counts them: 17 of the 66 new points lie on bright sea, which is about a sixth of the sea (15.6 %),
+      The cell above counts them: 16 of the 64 new points lie on bright sea, which is about a sixth of the sea (15.6 %),
       and so do 25 of the 48 classic points. The random tiles held few examples of bright sea (46 of 500 tiles with more
-      than 10 %), which is why a classifier trained on them could not learn it.
+      than 10 %), a likely reason, not tested, why a classifier trained on them could not learn it.
 
       ## 10. Better labels? A model trained on Global Fishing Watch
 
@@ -318,10 +323,9 @@ cells:
       the deciles of tiles around objects, ours around the candidates above 25 and theirs labelled vessel. For the pixels,
       compare how many pixels a long object spans with its length:
   - n: 42
-    en: "e13e5fe268c3"
+    en: "51c192d8e68e"
     text: |-
-      **Look before moving on.** The spread of our open sea, about 2.3 dB, is what speckle of this product should give, and
-      the two spreads give the units per dB printed first; the tool's default, 7.9, was measured the same way on three test
+      **Look before moving on.** The spread of our open sea is about 2.3 dB, and the two spreads give the units per dB printed first; the tool's default, 7.9, was measured the same way on three test
       scenes. The deciles give a different slope: tiles around objects differ in what they hold, so that way is rough, and
       the scale is known only roughly. The model works on each tile minus its own background, so only this slope matters,
       not the offset; the next cells show how much it matters. The pixels: a long object spans about as many of their
@@ -339,15 +343,15 @@ cells:
       candidates are stored in `inputs/ml/image_crops.npz` (built by `tools/image_model.py --build` from the five scene
       folders), so this needs no other scene:
   - n: 46
-    en: "5b1a6bf27607"
+    en: "02edad981e44"
     text: |-
       **Look before moving on.** The rule fails, and not narrowly: the image model calls most faint specks on calm sea a
       vessel, and keeps 648 tile candidates, 614 of them labelled nothing. It ranks the tile candidates far worse than the
       score (area under the curve 0.600 against 0.985). The scale does not save it: halved, the rule finds no more targets
       than the classic detector and still keeps 23 candidates labelled nothing; doubled, it keeps more. Used only on top
       of the lower threshold, it drops 2 of the 7 candidates labelled nothing and 4 of the 31 targets, no better than
-      raising the threshold. Why? The tiles of Global Fishing Watch labelled "no vessel" are false alarms of
-      their own detector, which keeps only brighter objects; a faint speck on calm sea, the commonest candidate here, is in
+      raising the threshold. Why? Probably because the tiles of Global Fishing Watch labelled "no vessel" are
+      false alarms of their own detector, which keeps only brighter objects (not stated in their documentation); a faint speck on calm sea, the commonest candidate here, is in
       none of their examples.
 
       Two fixes are fair to try, each tested with every scene held out in turn, as in section 7: add our own labelled
@@ -413,7 +417,7 @@ cells:
       The judged points of section 10 are harder: the labellers looked at each of them, and most have a weak score. The same
       forest, trained on the table with each scene held out, ranks them:
   - n: 54
-    en: "944b918c70c8"
+    en: "794b5b151da4"
     text: |-
       On these points the forest does better: 0.663 against 0.586. But this frame was looked at after the tiles had shown
       nothing, three versions of the forest were tried on it, and its points had been chosen by the forest of section 8. A
@@ -422,11 +426,12 @@ cells:
       ### The untouched test
 
       So the test was run once more, on points nobody had labelled, with everything fixed beforehand and written down in
-      `checks/ML_untouched/PLAN.md`, whose fingerprint was recorded before any crop was made:
+      `checks/ML_untouched/PLAN.md`, whose fingerprint was recorded with the crops, before any crop was labelled:
 
       - **Points:** 400 drawn at random from the 1,958 points the lower threshold adds to the map (no classic point within
         100 m) in the 21 scenes of June to October 2026. None of these scenes has labels of any kind, and none is in the
-        table. 11 lay too near a scene edge for a crop, which left 389. As many random sea positions were mixed in.
+        table. 11 lay too near the edge of the box for a crop, which left 389. (Some of these points were later found to
+        be azimuth ghosts and are no longer in the history: see below.) As many random sea positions were mixed in.
       - **Score frozen:** the forest on the score and the 11 numbers, trained once on the whole table
         (`image_model.shape_forest`), scored every point, and the scores were written to `scores.csv` and fingerprinted
         before labelling.
@@ -438,7 +443,7 @@ cells:
       The scene folders are not needed to check it: the inputs of the forest for the 389 points are stored, and the cell
       below rebuilds the frozen scores from them before scoring.
   - n: 56
-    en: "441953b358ff"
+    en: "26153036b91b"
     text: |-
       **Look before moving on.** The fingerprints hold, the frozen scores come back, and the labellers called 2 of 389
       random sea positions a target, so they were not marking anything bright. The shape score passes: 0.802 against 0.749,
@@ -447,12 +452,19 @@ cells:
       better half by the shape score holds 171 targets (0.881), the better half by the score 164 (0.845), and the interval of
       that difference includes 0.
 
-      So the lower threshold stays the second detector, and the shape score says which of its points to trust. The three
+      So the lower threshold stays the second detector, and the shape score says which of its points labellers who judge
+      them visually would trust. It is not an outside truth: against the detections of Global Fishing Watch on the scenes
+      of the history it ranks the new points worse than the score alone (area under the curve 0.558 against 0.669, ledger
+      L97), though their detector misses most vessels under 15 m (Paolo et al. 2024; Chapter 6, section 9). And per scene the gain is uneven: of the 20 scenes with targets
+      and non-targets, the shape score ranks better in 12, worse in 6 and as well in 2 (ledger L97). The three
       bands of the last lines are what the map shows (Chapter 8): a pink point is filled at 0.75 and above, where 154 of 175
       points were targets (0.88), half filled from 0.5 to 0.75 (0.53), and hollow under 0.5 (0.34). The bands were set as
-      round numbers after the test: they describe this sample, they were not tested. Every point of the lower threshold in
-      the history carries its shape score in the column `p_shape` of `inputs/history/low_points.csv`; the points of the five
-      test scenes are scored by a forest that never saw their labels.
+      round numbers after the test: they describe this sample, they were not tested. 39 of the 389 points were found later
+      to be azimuth ghosts (ledger L97) and are no longer in the history; on the 350 left the bands give 0.87, 0.53 and 0.34,
+      and the map shows these. The sample is of June to October 2026, mostly Sentinel-1D: the scenes of 2025 and early 2026
+      (Sentinel-1A) are scored too but not tested. Every point of the lower threshold in the history carries its shape score
+      in the column `p_shape` of `inputs/history/low_points.csv`, except 316 within 400 m of the edge of the box, too near
+      for a crop; the points of the five test scenes are scored by a forest that never saw their labels.
 
       ## 12. What is known, and what is not
 
@@ -470,8 +482,8 @@ cells:
         beat the score. It does a little better on the hardest judged points, a hint resting on overlapping intervals. Their
         examples do not hold faint specks on calm sea, and a weighted sum over pixels does not carry what it learned to our
         images.
-      - **Shown on untouched points: shape numbers rank the hard points.** A forest on the score and 11 numbers for the
-        shape of each object ranks the points of the lower threshold better than the score alone, on 389 points of 21
+      - **Shown on untouched points: shape numbers rank the hard points as the labellers judge them.** A forest on the
+        score and 11 numbers for the shape of each object ranks the points of the lower threshold better than the score alone, on 389 points of 21
         scenes nobody had labelled, with the rule fixed beforehand (section 11). It ranks; it does not clean: the better
         half by the shape score is not clearly cleaner than the better half by the score. In the random tiles it adds
         nothing. Random filters with a linear model, and hard cases of our own on bright sea, are not tried here.

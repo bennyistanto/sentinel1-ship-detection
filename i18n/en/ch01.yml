@@ -16,14 +16,14 @@ comments:
   - "#| fig-alt: \"Two grey images side by side of the sea box in the image's own rows and columns, VV on the left and VH on the right, with a dashed orange vertical line at the border between two sub-swaths. Land is bright in the two lower corners. The sea in VV has large darker and brighter patches; in VH the sea is darker, small bright dots stand out, and the sea is a little brighter on one side of the dashed line than on the other.\""
 cells:
   - n: 0
-    en: "096128ac9a20"
+    en: "39f354402378"
     text: |-
       ---
       title: "Chapter 1: Finding and opening a Sentinel-1 scene"
       glance:
         build: "a list of the Sentinel-1 scenes over the Strait of Malacca, the geometry of one of them, and a first look at its sea box"
         needs: "the Python environment of this repository; a free Copernicus Data Space account only to download the scene (section 3)"
-        time: "under 15 seconds once the scene is on disk (8 to 11 s in the author's runs), plus the download of about 1.1 GB the first time"
+        time: "under 15 seconds once the scene is on disk (8 to 11 s in the author's runs), plus the download of about 1.2 GB the first time"
         level: "some Python; new to radar"
       ---
 
@@ -42,7 +42,7 @@ cells:
         distances;
       - draw the outline of a scene and a first, uncalibrated picture of the sea box.
   - n: 1
-    en: "7245e6791e02"
+    en: "8429a53d0863"
     text: |-
       ## 1. Setup
 
@@ -50,7 +50,7 @@ cells:
       (`conda env create -f environment.yml`, then `conda activate s1-ships`) and start Jupyter from the repository folder.
       Two settings in `config.yml` at the root of the repository are read here:
 
-      - `data`: a folder for the scene and for everything the chapters write. One scene is about 1.1 GB (ledger L3), so
+      - `data`: a folder for the scene and for everything the chapters write. One scene is 1.1 to 1.2 GB (ledger L3), so
         choose a disk with a few GB free and keep it out of OneDrive, Dropbox or Google Drive. The environment variable
         `S1_DATA`, when set, takes its place.
       - `scene`: the catalogue id of the scene the chapters use.
@@ -81,7 +81,7 @@ cells:
       catalogue does not say why. All scenes come from one satellite, Sentinel-1D. The size column is the catalogue's
       figure, which is close to, but not exactly, the size of the download (ledger L4).
   - n: 6
-    en: "bf3dfee2e979"
+    en: "babb59d3728e"
     text: |-
       ## 3. Download one scene
 
@@ -91,7 +91,7 @@ cells:
       interrupted download, and tests the zip when it is complete. A scene already in the data folder is not downloaded
       again.
 
-      **Slow cell:** the first time, this downloads about 1.1 GB; it took about 105 s on the author's connection
+      **Slow cell:** the first time, this downloads about 1.2 GB; it took about 105 s on the author's connection
       (ledger L4). In the run shown here the scene was already in the folder.
   - n: 8
     en: "9ac79730695e"
