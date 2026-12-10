@@ -18,16 +18,26 @@ comments:
   - "# the score alone, with lower thresholds"
   - "# noqa: E402  tools/low_detect.py, the lower threshold on a scene folder"
   - "#| fig-alt: \"The sea box in VV with two sets of points. 48 red circles, the candidates above a score of 80, each with a cyan dot inside. 114 cyan dots, the points of the lower threshold, spread thinly over the whole box, with a cluster at the edge of the bright patch by the coast in the north-west and a short row in the east.\""
+  - "# noqa: E402  tools/image_model.py, the GFW tiles, the model and our crops"
+  - "# their open sea, VV, away from the clip at 0 and 255"
+  - "# our open sea, VV in dB, random places of this scene"
+  - "# VV in dB around each candidate above 25, and its length"
+  - "\"\"\"Kept tile candidates, those labelled nothing, and the targets found, summed over the five scenes.\"\"\""
+  - "# our rows weigh half as much as GFW's, in total"
+  - "\"\"\"In each scene's tiles, the candidates with the highest values, as many as the lower threshold keeps.\"\"\""
+  - "# each crop above its background, dB"
+  - "# the score (log10) and the 11 numbers"
+  - "# in crop order, as the plan's script"
 cells:
   - n: 0
-    en: "7d523863174f"
+    en: "4dabd3b5ce18"
     text: |-
       ---
       title: "Chapter 5: Machine learning and the lower threshold"
       glance:
-        build: "a random forest that decides which weak candidates to keep, tested on scenes it was not trained on and against the score alone; it does no better, so the second detector of this series is the score with a lower threshold, z above 25"
-        needs: "Chapter 4 run once; scikit-learn"
-        time: "about two and a half minutes (most of it the score and the candidates of section 2)"
+        build: "a random forest that decides which weak candidates to keep, tested on scenes it was not trained on and against the score alone; then an image model trained on the expert labels of Global Fishing Watch; neither does better than the score, so the second detector of this series is the score with a lower threshold, z above 25; last, a forest on the score and a few numbers for the shape of each object, which ranks the points of the lower threshold better than the score in a test on points nobody had labelled"
+        needs: "Chapter 4 run once; scikit-learn; for section 10, a free download of 143 MB from figshare"
+        time: "about five minutes (most of it the score and the candidates of section 2)"
         level: "some Python; no machine learning needed beforehand"
       ---
 
@@ -39,7 +49,10 @@ cells:
       besides: specks of sea, pieces of bright patches. Can a classifier that looks at several measurements of each object
       keep the targets and drop the rest better than the score alone? Section 7 tests it: on these labels it does not do
       measurably better. So the second detector of this series, the one on the map, is the simplest: the score of Chapter
-      4 with a lower threshold (section 9).
+      4 with a lower threshold (section 9). Section 10 asks whether better labels would change that, with a model trained on
+      the expert-labelled tiles of Global Fishing Watch; they do not. Section 11 describes the shape of each object with a
+      few numbers: in a test fixed beforehand, on points nobody had labelled, a forest on the score and those numbers ranks
+      the points of the lower threshold better than the score alone. On the map it colours them.
 
       This chapter adds a second step. The score with a low threshold proposes **candidates**; a **classifier** looks at
       several measurements of each candidate and decides which to keep. A survey of SAR target detection describes this
@@ -55,6 +68,8 @@ cells:
       - test it honestly, on scenes it was not trained on, against the classic detector and against the simplest
         alternative, the score alone with a lower threshold;
       - compare a model with the simplest alternative, a baseline, and drop the model when it does not beat it;
+      - train a model on someone else's labels, measure what their data is before using it, and fix the rule before the test;
+      - test a model once on data nobody has looked at, with the points, the scores and the pass rule written down first;
       - say what the lower threshold gains, what it costs, and what is still not known.
   - n: 1
     en: "b23b182feeba"
@@ -269,14 +284,179 @@ cells:
       than twice the median block are **bright sea**. Count the points in them, and count how much bright sea the random
       tiles held (each tile has its share of bright sea recorded in `tiles.csv`, ledger L34):
   - n: 38
-    en: "dc1fe47d50d2"
+    en: "8cb1d1c08eba"
     text: |-
-      ## 10. What is known, and what is not
-
       The cell above counts them: 17 of the 66 new points lie on bright sea, which is about a sixth of the sea (15.6 %),
       and so do 25 of the 48 classic points. The random tiles held few examples of bright sea (46 of 500 tiles with more
-      than 10 %), which is why a classifier trained on them could not learn it. What this chapter has shown, and what it
-      has not:
+      than 10 %), which is why a classifier trained on them could not learn it.
+
+      ## 10. Better labels? A model trained on Global Fishing Watch
+
+      If the forest failed for want of examples, better examples might fix it. Global Fishing Watch, a non-profit that
+      maps activity at sea, published the tiles it trained its own vessel model on (Paolo et al. 2024). Their methods
+      describe them: "a variety of challenging scenarios such as icy locations, rocky locations, low-density and
+      high-density vessel areas", annotated by domain experts, "cross-checking annotations from three independent
+      labellers on the same samples", about 12,000 in all (Methods, Vessel presence and length estimation). Each tile is a
+      Sentinel-1 image of 80 by 80 pixels, VH and VV, labelled with whether a vessel is present.
+
+      **Before running** this section, download `detection_tiles.zip` (143 MB) from the figshare item of the article,
+      <https://doi.org/10.6084/m9.figshare.24309469>, unzip it, and give the folder `detection_tiles_v4.zarr` as
+      `gfw_tiles` in `config.yml`, or in the environment variable `GFW_TILES`. Figshare states no licence for these files,
+      so they are not part of this repository; cite the article when you use them.
+  - n: 40
+    en: "5b67bd3d4064"
+    text: |-
+      The tiles come from 2017 to 2021, from coastal waters around the world. Their values are integers from 0 to 255, and
+      nothing published says how they were scaled; the band order, VH then VV, is stated only in a comment of the model's
+      code (`nnets/vessels/model.py` in the repository of the article). Band 0 is 0 in about a quarter of its pixels, as VH
+      on calm sea is near the noise floor. Two things must be measured before our images can be compared with theirs: how
+      many of their units make one dB, and the size of their pixels.
+
+      For the units, use **speckle**, the grain of a radar image of open sea (Chapter 2). Its spread in dB depends on how
+      the image was made, not on the sea, and both images are the same product: Sentinel-1 IW GRDH at 10 m. So the spread of
+      the open sea around a tile, in their units and in our dB, gives the units per dB. As a second, rougher way, line up
+      the deciles of tiles around objects, ours around the candidates above 25 and theirs labelled vessel. For the pixels,
+      compare how many pixels a long object spans with its length:
+  - n: 42
+    en: "e13e5fe268c3"
+    text: |-
+      **Look before moving on.** The spread of our open sea, about 2.3 dB, is what speckle of this product should give, and
+      the two spreads give the units per dB printed first; the tool's default, 7.9, was measured the same way on three test
+      scenes. The deciles give a different slope: tiles around objects differ in what they hold, so that way is rough, and
+      the scale is known only roughly. The model works on each tile minus its own background, so only this slope matters,
+      not the offset; the next cells show how much it matters. The pixels: a long object spans about as many of their
+      pixels as of ours, so their pixels are about 10 m, as ours. All of this is measured, not documented.
+
+      Now the model. Logistic regression is the simplest classifier on all 2,048 numbers of a tile's centre (32 by 32 pixels,
+      two bands): a weighted sum turned into a score between 0 and 1. Train it on the training split of Global Fishing
+      Watch, each tile also turned and mirrored 8 ways, and test it on their test split.
+  - n: 44
+    en: "46615941aee6"
+    text: |-
+      It learns their task well. The question is whether it does ours. Before looking at our labels, fix the rule: keep a
+      candidate when its score is above 80, as the classic detector does, or when the image model gives $p \geq 0.5$.
+      Test it as the forest was tested, on the random tiles of the five test scenes. The image crops of the table's
+      candidates are stored in `inputs/ml/image_crops.npz` (built by `tools/image_model.py --build` from the five scene
+      folders), so this needs no other scene:
+  - n: 46
+    en: "5b1a6bf27607"
+    text: |-
+      **Look before moving on.** The rule fails, and not narrowly: the image model calls most faint specks on calm sea a
+      vessel, and keeps 648 tile candidates, 614 of them labelled nothing. It ranks the tile candidates far worse than the
+      score (area under the curve 0.600 against 0.985). The scale does not save it: halved, the rule finds no more targets
+      than the classic detector and still keeps 23 candidates labelled nothing; doubled, it keeps more. Used only on top
+      of the lower threshold, it drops 2 of the 7 candidates labelled nothing and 4 of the 31 targets, no better than
+      raising the threshold. Why? The tiles of Global Fishing Watch labelled "no vessel" are false alarms of
+      their own detector, which keeps only brighter objects; a faint speck on calm sea, the commonest candidate here, is in
+      none of their examples.
+
+      Two fixes are fair to try, each tested with every scene held out in turn, as in section 7: add our own labelled
+      candidates of the other four scenes to their tiles, and train the image model on both; or let a model of two numbers,
+      the score and the image model's $p$, learn how to weigh them from the other four scenes. Compare each with the score
+      alone at the same number kept, as many as the lower threshold keeps on each scene:
+
+      **Slow cell:** about a minute on the author's computer (ten models).
+  - n: 48
+    en: "d56a4c54006f"
+    text: |-
+      **Look before moving on.** Adding our own examples does not rescue the image model: at the same number kept it finds
+      18 of the 36 targets, the score 31. Letting a model weigh the score and $p$ gives back the score's own result, 31
+      targets and 7 labelled nothing: it learns to lean on the score. In the random tiles, the image model adds nothing the score does not already know.
+
+      One place is left where it might help: the harder candidates, those a person had to look at. Chapter 6 showed 513 of
+      the forest's points, with no classic point near, to two labellers blind. Their crops are stored too. Among those with
+      a score above 25, the points of the lower threshold, does $p \geq 0.5$ remove the ones the labellers did not call a
+      target?
+  - n: 50
+    en: "d67a223f29ec"
+    text: |-
+      **Look before moving on.** Here the image model does a little better than the score: of the 334 points, it keeps 195,
+      and 142 of them are targets (0.728); the 195 with the highest scores hold 130 (0.667). The intervals overlap, the points were chosen by the forest in the first
+      place, and the random tiles of the cell before show no such gain. It is a hint, not a result.
+
+      So better labels alone did not make the learning help. The labels of Global Fishing Watch are good for their task,
+      but their examples do not include the candidates this detector struggles with, and a model of one weighted sum over
+      the pixels cannot carry what it learned there to here. Global Fishing Watch itself uses a convolutional neural
+      network, which needs a deep learning library this tutorial does not use. Two ideas stay within NumPy, SciPy and
+      scikit-learn: describe the shape of each object in the image with a few numbers (how long and thin it is, how sharp
+      its peak, whether VH and VV agree on it) and give them to the forest of section 6; or let many small random filters
+      pass over each crop and train a linear model on what they find. The next section tries the first.
+
+      ## 11. Shape numbers: a forest that ranks the hard points
+
+      The image model of section 10 weighed every pixel of a crop. A person looking at a crop sees something simpler: a
+      compact peak or a smear, one object or many, VH and VV bright in the same place or not. Eleven numbers describe that,
+      each computed from the 32 by 32 pixel centre of the stored crops, as contrast in dB above the crop's background
+      (`image_model.shape_numbers`):
+
+      - `sharp_vv`, `sharp_vh`: how far the brightest pixel near the centre stands above its 8 neighbours, in each band;
+      - `area_px`, `length_px`, `elongation`, `fill`: the VV blob around that peak, the pixels above half its contrast:
+        how many, how long, how much longer than wide, and how much of its ellipse it fills;
+      - `peak_offset_px`: how far apart the VV and VH peaks are;
+      - `corr_vh_vv`: how well VH and VV agree over the inner 12 by 12 pixels;
+      - `sea_grain_vv`, `sea_grain_vh`: the spread of the sea around the centre;
+      - `clutter_px`: how many other bright pixels, not joined to the object, lie in the crop.
+
+      They were written once, before any test, and not changed after. First, how each one alone separates the targets
+      of the random tiles, and then the forest of section 6 on the score and these 11 numbers, each scene held out as in
+      section 7:
+  - n: 52
+    en: "dfcb81242462"
+    text: |-
+      **Look before moving on.** Alone, the clearest number is `clutter_px` (0.869): a target tends to stand alone in its
+      crop, while specks of rough sea come with other bright pixels around them. Next come VH and VV agreeing (0.807) and,
+      perhaps surprisingly, a less sharp VH peak (0.764): a single very sharp pixel is more often speckle than an object. Yet
+      in the random tiles the forest gains nothing: 0.977 against the score's 0.985, and at the same number kept both find
+      31 of the 36 targets, the forest with one more candidate labelled nothing (8 against 7). The tiles are mostly calm
+      sea, where the score is already close to perfect.
+
+      The judged points of section 10 are harder: the labellers looked at each of them, and most have a weak score. The same
+      forest, trained on the table with each scene held out, ranks them:
+  - n: 54
+    en: "944b918c70c8"
+    text: |-
+      On these points the forest does better: 0.663 against 0.586. But this frame was looked at after the tiles had shown
+      nothing, three versions of the forest were tried on it, and its points had been chosen by the forest of section 8. A
+      result found that way can be luck.
+
+      ### The untouched test
+
+      So the test was run once more, on points nobody had labelled, with everything fixed beforehand and written down in
+      `checks/ML_untouched/PLAN.md`, whose fingerprint was recorded before any crop was made:
+
+      - **Points:** 400 drawn at random from the 1,958 points the lower threshold adds to the map (no classic point within
+        100 m) in the 21 scenes of June to October 2026. None of these scenes has labels of any kind, and none is in the
+        table. 11 lay too near a scene edge for a crop, which left 389. As many random sea positions were mixed in.
+      - **Score frozen:** the forest on the score and the 11 numbers, trained once on the whole table
+        (`image_model.shape_forest`), scored every point, and the scores were written to `scores.csv` and fingerprinted
+        before labelling.
+      - **Labels:** two labellers, blind to the key, the scores and each other, judged the 778 crops as in Chapter 6. A
+        point is a target when both call it one.
+      - **Rule:** the shape score passes if the 95 % interval of its area under the curve minus the score's, from 2,000
+        resamples of the points with replacement, lies above 0. It is not tuned and tried again on this sample.
+
+      The scene folders are not needed to check it: the inputs of the forest for the 389 points are stored, and the cell
+      below rebuilds the frozen scores from them before scoring.
+  - n: 56
+    en: "441953b358ff"
+    text: |-
+      **Look before moving on.** The fingerprints hold, the frozen scores come back, and the labellers called 2 of 389
+      random sea positions a target, so they were not marking anything bright. The shape score passes: 0.802 against 0.749,
+      a difference of +0.053 whose interval, +0.023 to +0.083, lies above 0. The gain is smaller than on the judged points,
+      as one would expect once the choices made after looking are gone. It ranks better; as a filter it is less clear: the
+      better half by the shape score holds 171 targets (0.881), the better half by the score 164 (0.845), and the interval of
+      that difference includes 0.
+
+      So the lower threshold stays the second detector, and the shape score says which of its points to trust. The three
+      bands of the last lines are what the map shows (Chapter 8): a pink point is filled at 0.75 and above, where 154 of 175
+      points were targets (0.88), half filled from 0.5 to 0.75 (0.53), and hollow under 0.5 (0.34). The bands were set as
+      round numbers after the test: they describe this sample, they were not tested. Every point of the lower threshold in
+      the history carries its shape score in the column `p_shape` of `inputs/history/low_points.csv`; the points of the five
+      test scenes are scored by a forest that never saw their labels.
+
+      ## 12. What is known, and what is not
+
+      What this chapter has shown, and what it has not:
 
       - **Shown:** on five scenes, each held out in turn, a lower threshold finds more of the targets in the random tiles
         than the classic detector: the forest 34 of 36, the score alone with as many kept 35, the classic 24. Both cost
@@ -284,28 +464,41 @@ cells:
       - **Not shown: that the learning helps.** The forest found no more targets than the score alone at the same number
         kept, and the score ranks the tile candidates at least as well; the forest is ahead only on the last two or three
         targets. A test that could show more needs examples the score gets wrong, such as bright patches of sea, which the
-        tiles hardly hold. Training data of that kind is the work a learned detector needs, more than another algorithm.
+        tiles hardly hold.
+      - **Better labels did not help either.** A model trained on the expert-labelled tiles of Global Fishing Watch learns
+        their task, but fails the rule fixed before the test; adding our own labels or weighing it with the score does not
+        beat the score. It does a little better on the hardest judged points, a hint resting on overlapping intervals. Their
+        examples do not hold faint specks on calm sea, and a weighted sum over pixels does not carry what it learned to our
+        images.
+      - **Shown on untouched points: shape numbers rank the hard points.** A forest on the score and 11 numbers for the
+        shape of each object ranks the points of the lower threshold better than the score alone, on 389 points of 21
+        scenes nobody had labelled, with the rule fixed beforehand (section 11). It ranks; it does not clean: the better
+        half by the shape score is not clearly cleaner than the better half by the score. In the random tiles it adds
+        nothing. Random filters with a linear model, and hard cases of our own on bright sea, are not tried here.
       - **Small numbers.** The test rests on 36 targets in 500 tiles; a rate of false points rests on 8 or 9 cases. The
         intervals treat the targets as independent; they come from five scenes, and scenes differ more than the intervals
         show.
       - **Chosen with the labels in view.** The candidate threshold (10, just below the weakest labelled target), the 13
         measurements, the forest's settings and the threshold of 25 were chosen with the labels of all five scenes known.
-        Scenes never used in any choice are the next test.
+        Scenes never used in any choice are the next test; section 11 ran one for the shape score only.
       - **The labels are not truth.** They are marks made visually, following a written protocol, and not yet checked
         against ship positions (ledger L35, L36).
-      - **The precision of the new points is not measured here.** The blind crops of the test scenes judged only the
-        classic points. Chapter 6 shows new points to labellers blind.
+      - **The precision of the new points** is measured in Chapter 6 on the test scenes; on the untouched points of
+        section 11, both labellers called about two in three a target. The labellers of section 11 are two agents of the
+        same kind as before: their close agreement is not truth.
       - **Five scenes, three months.** July, November and December 2026. Other months and states of the sea are not in the
         table.
+      - **Measured, not documented.** The scaling of the tiles of Global Fishing Watch (units per dB) and their pixel size
+        are measured in section 10 from their tiles and ours; their band order is taken from a comment in their code.
       - **Not in the daily run.** The scheduled run must not change during its first two weeks. The points of the lower
-        threshold are on the map, in a colour of their own, for the scenes up to 2026-12-07 (Chapter 8); whether the daily
-        run adds them afterwards is decision D13.
-  - n: 39
+        threshold are on the map, in a colour of their own and filled by their shape score, for the scenes up to
+        2026-12-07 (Chapter 8); whether the daily run adds them afterwards is decision D13.
+  - n: 57
     en: "0280347707ec"
     text: |-
       ## Checkpoint
-  - n: 41
-    en: "f89a6eb4a2fc"
+  - n: 59
+    en: "346960ab293c"
     text: |-
       ## Troubleshooting
 
@@ -315,6 +508,9 @@ cells:
       | the check of section 4 fails | the scene of `config.yml` is not one of the five test scenes, or Chapters 2 to 4 were run with other settings | use the scene of `config.yml` in the repository |
       | slightly different numbers in section 7 | another version of scikit-learn builds the trees differently | compare with the version printed in section 1 |
       | `MemoryError` in section 2 | the score needs about 3 GB | as in Chapter 4 |
+      | `FileNotFoundError: ... detection_tiles_v4.zarr` in section 10 | the tiles of Global Fishing Watch are not downloaded | download and unzip `detection_tiles.zip`, then set `gfw_tiles` in `config.yml` or `GFW_TILES` |
+      | `ModuleNotFoundError: zarr` | zarr is not installed | install the environment of `environment.yml` again |
+      | the frozen shape scores do not come back in section 11 | another version of scikit-learn builds the trees differently, or `inputs/ml/training.csv` or `image_crops.npz` changed | compare with the version printed in section 1; the scores of `scores.csv` stay the ones tested |
 
       ## What comes next
 
@@ -334,8 +530,16 @@ cells:
         <https://doi.org/10.1023/A:1010933404324>, as cited there (the article itself was not read) (ledger L76)
       - C. J. Clopper and E. S. Pearson (1934), The use of confidence or fiducial limits illustrated in the case of the
         binomial, Biometrika 26(4), 404-413, <https://doi.org/10.1093/biomet/26.4.404>
+      - F. S. Paolo, D. Kroodsma, J. Raynor, T. Hochberg, P. Davis, J. Cleary, L. Marsaglia, S. Orofino, C. Thomas and
+        P. Halpin (2024), Satellite mapping reveals extensive industrial activity at sea, Nature 625, 85-91, <https://doi.org/10.1038/s41586-023-06825-8>: the training tiles, how they were chosen and
+        labelled (Methods, Vessel presence and length estimation); the tiles: <https://doi.org/10.6084/m9.figshare.24309469>
+        (file `detection_tiles.zip` and its `README.md`, read 2026-12-10; no licence stated); the band order: the comment
+        `# VH, VV` in `nnets/vessels/model.py` of <https://github.com/GlobalFishingWatch/paper-industrial-activity>
+        (read 2026-12-10) (ledger L90)
       - The labels: `checks/M2_labelling.md`, ledger L34, L35, L37; the classic result on them: ledger L36
       - The training table and its rules: `tools/ml_candidates.py`, ledger L75; decision D10; the baseline and the lower
-        threshold: `tools/low_detect.py`, ledger L89, decision D13
+        threshold: `tools/low_detect.py`, ledger L89, decision D13; the image model and its crops: `tools/image_model.py`,
+        `inputs/ml/image_crops.npz`, ledger L90; the shape score and its untouched test: `image_model.shape_forest`,
+        `checks/ML_untouched/PLAN.md` and the files beside it, ledger L91
 
       Contains modified Copernicus Sentinel data 2026 (ledger L64).

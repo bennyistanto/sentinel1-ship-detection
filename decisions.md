@@ -225,3 +225,18 @@ keeps the forest as the lesson (a model is compared with a baseline, and dropped
 measures the lower threshold where its points were judged. The daily run is unchanged during M4; whether it adds the
 lower threshold afterwards is open. Rejected: another algorithm (none beat the score); training from Global Fishing
 Watch (above); a new labelling round with bright-sea examples (possible later, and a new blind test with it).
+
+**Added 2026-12-10 (author: "Add the GFW test").** The expert-labelled training tiles of Global Fishing Watch were
+tested as training data in Chapter 5, section 10 (ledger L90): an image model trained on them learns their task
+but fails the rule fixed before the test, and neither adding our labels nor weighing it with the score beats the
+score. The decision stands. Further tests stay within NumPy, SciPy and scikit-learn (author: no PyTorch or
+TensorFlow).
+
+**Added 2026-12-10 (author: "Untouched test first", then "Yes, add both").** A forest on the score and 11 shape
+numbers of each object (`image_model.shape_forest`) passed an untouched test fixed beforehand (ledger L91): on 389
+new points of the lower threshold in 21 scenes never labelled, area under the curve 0.802 against 0.749 for the score,
+difference +0.053 (95 % +0.023 to +0.083). It ranks; as a filter it is not clearly better. So the lower threshold stays
+the second detector, and the shape score is added as a confidence: column `p_shape` of `inputs/history/low_points.csv`
+(`temp/low_shape.py`; the five test scenes scored by a forest without their own labels), shown on the map as filled,
+half filled or hollow pink points (0.75 and above, 0.5 to 0.75, under 0.5; bands set after the test), and taught in
+Chapter 5, section 11. The daily run is unchanged during M4.

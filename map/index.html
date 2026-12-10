@@ -7,6 +7,7 @@
        site; for a local preview of map/ alone the data is in map/data/ and there is no other language. -->
   <meta name="map-data" content="data/">
   <meta name="other-lang" content="">
+  <meta name="tutorial" content="">
   <title>Ships in the Strait of Malacca - Sentinel-1</title>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
@@ -15,6 +16,7 @@
   <aside id="panel" aria-label="Scene and navigation">
     <header>
       <a id="lang" class="lang" hidden></a>
+      <a id="back" class="back" hidden></a>
       <h1 data-i18n="title">Ships in the Strait of Malacca</h1>
       <p class="sub" data-i18n="sub"></p>
     </header>
@@ -74,6 +76,13 @@
       </div>
       <label><input id="show-low" type="checkbox" checked> <i class="lowdot"></i> <span id="low-label" data-i18n="low_layer"></span></label>
       <p class="small" data-i18n="low_note"></p>
+      <p class="small" data-i18n="low_conf"></p>
+      <div class="legend layer-legend low-legend">
+        <span><i class="lowsw l3"></i><span data-i18n="low_c3"></span></span>
+        <span><i class="lowsw l2"></i><span data-i18n="low_c2"></span></span>
+        <span><i class="lowsw l1"></i><span data-i18n="low_c1"></span></span>
+        <span><i class="lowsw l0"></i><span data-i18n="low_c0"></span></span>
+      </div>
       <p class="small rule" id="rule"></p>
     </section>
 

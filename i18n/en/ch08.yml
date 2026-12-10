@@ -148,13 +148,16 @@ cells:
       in a colour of their own, only the points of the lower threshold that have no classic point within 100 m (decisions
       D12, D13). Count them for the teaching scene:
   - n: 21
-    en: "33c3d93c1d97"
+    en: "6420d6d60429"
     text: |-
       **Look before moving on.** The lower threshold keeps 114 points on this scene; 49 lie on a classic point, 65 are new,
       and the map shows only those 65, in pink. Their scores run from 25 to 76, half of them below 41: all weaker than any
       classic point, by construction. Where the labellers saw such points, Chapter 6 found about 0.61 called a target by
       both, against 0.78 for the classic points. That is why they have their own colour and a note on the map: a reader can
-      turn them off, and should read them as "possible", not as ships.
+      turn them off, and should read them as "possible", not as ships. Within the pink, the map shows how far to trust each
+      point: the column `p_shape` of `low_points.csv` holds the shape score of Chapter 5, section 11, and a point is filled at
+      0.75 and above, half filled from 0.5 to 0.75 and hollow below; in the blind test of that section about 9 in 10, 5 in
+      10 and 3 in 10 of such points were targets.
 
       ## 8. The page
 

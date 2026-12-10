@@ -22,6 +22,9 @@ const key = (s) => s.datetime.slice(0, 10);   // the URL names a scene by its da
 const fmtDate = (d) => d.toLocaleDateString(T.locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const fmtTime = (d, tz) => d.toLocaleTimeString(T.locale, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: tz })
   .replace(".", ":");
+// lower-threshold points by shape score (Chapter 5, section 11): hollow under 0.5, half filled 0.5 to 0.75, filled
+// 0.75 and above; grey ring without a score. Filled, half and hollow read on the dark radar and on the light basemap.
+const HAS_SHAPE = ["==", ["typeof", ["get", "p_shape"]], "number"];
 const fmtNum = (v, k) => Number(v).toLocaleString(T.locale, { minimumFractionDigits: k, maximumFractionDigits: k });
 const dir = (s) => T.pass[s.orbit_state] || s.orbit_state;
 
@@ -32,6 +35,13 @@ function translatePage() {
     el.setAttribute("aria-label", T[el.dataset.i18nLabel]);
     el.title = T[el.dataset.i18nLabel];
   });
+  const home = metaTag("tutorial");
+  if (home) {
+    const b = $("back");
+    b.textContent = "← " + T.back;
+    b.href = home;
+    b.hidden = false;
+  }
   const other = metaTag("other-lang");
   if (other) {
     const a = $("lang");
@@ -73,8 +83,11 @@ function addLayers() {
     "circle-stroke-color": "#6a4ce2", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 8, 2.5, 12, 3.5] } });
   map.addSource("low", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
   map.addLayer({ id: "low", type: "circle", source: "low", layout: { visibility: $("show-low").checked ? "visible" : "none" },
-    paint: { "circle-color": "#e0218a", "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 2.5, 12, 4.5],
-      "circle-stroke-color": "#ffffff", "circle-stroke-width": 1 } }, "pts");
+    paint: { "circle-color": ["case", HAS_SHAPE, "#e0218a", "#9a9a9a"],
+      "circle-opacity": ["case", HAS_SHAPE, ["step", ["get", "p_shape"], 0, 0.5, 0.4, 0.75, 1], 0],
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 2.5, 12, 4.5],
+      "circle-stroke-color": ["case", HAS_SHAPE, ["step", ["get", "p_shape"], "#e0218a", 0.75, "#ffffff"], "#9a9a9a"],
+      "circle-stroke-width": ["case", HAS_SHAPE, ["step", ["get", "p_shape"], 1.5, 0.75, 1], 1.5] } }, "pts");
   map.on("click", "low", (e) => popupLow(e.features[0], e.lngLat));
   map.on("mouseenter", "low", () => (map.getCanvas().style.cursor = "pointer"));
   map.on("mouseleave", "low", () => (map.getCanvas().style.cursor = ""));
@@ -117,7 +130,8 @@ function popupLow(f, lngLat) {
     `<b>${T.pop_low_title(p.id)}</b><table>
      <tr><td>${T.pop_pos}</td><td>${fmtNum(lat, 4)} ${T.north}, ${fmtNum(lon, 4)} ${T.east}</td></tr>
      <tr><td>${T.pop_len}</td><td>${fmtNum(p.length_m, 0)} m</td></tr>
-     <tr><td>${T.pop_z}</td><td>${fmtNum(p.max_z, 1)}</td></tr></table><p class="small">${T.pop_low_note}</p>`
+     <tr><td>${T.pop_z}</td><td>${fmtNum(p.max_z, 1)}</td></tr>
+     <tr><td>${T.pop_shape}</td><td>${typeof p.p_shape === "number" ? fmtNum(p.p_shape, 2) : T.pop_shape_none}</td></tr></table><p class="small">${T.pop_low_note}</p>`
   ).addTo(map);
 }
 

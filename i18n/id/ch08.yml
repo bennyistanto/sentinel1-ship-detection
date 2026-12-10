@@ -158,14 +158,17 @@ cells:
       seperti sebelumnya dan menambahkan, dengan warnanya sendiri, hanya titik-titik ambang lebih rendah yang tidak memiliki
       titik klasik dalam jarak 100 m (keputusan D12, D13). Hitung titik-titik itu untuk citra contoh:
   - n: 21
-    en: "33c3d93c1d97"
+    en: "6420d6d60429"
     id: |-
       **Lihat dulu sebelum lanjut.** Ambang lebih rendah mempertahankan 114 titik pada citra ini; 49 terletak pada titik
       klasik, 65 baru, dan peta hanya menampilkan 65 titik itu, berwarna merah muda. Skornya berkisar dari 25 hingga 76,
       separuhnya di bawah 41: semuanya lebih lemah daripada titik klasik mana pun, sesuai cara penyusunannya. Di tempat
       pelabel melihat titik-titik semacam itu, Bab 6 mendapati sekitar 0,61 disebut target oleh kedua pelabel, dibanding
       0,78 untuk titik klasik. Itulah sebabnya titik-titik itu memiliki warna sendiri dan catatan di peta: pembaca dapat
-      mematikannya, dan sebaiknya membacanya sebagai "mungkin", bukan sebagai kapal.
+      mematikannya, dan sebaiknya membacanya sebagai "mungkin", bukan sebagai kapal. Di dalam warna merah muda, peta menunjukkan seberapa jauh setiap titik dapat dipercaya: kolom `p_shape` pada
+      `low_points.csv` memuat skor bentuk dari Bab 5, bagian 11, dan sebuah titik diisi penuh pada 0,75 ke atas,
+      diisi separuh dari 0,5 hingga 0,75, dan kosong di bawahnya; dalam uji buta bagian itu sekitar 9 dari 10,
+      5 dari 10, dan 3 dari 10 titik seperti itu adalah target.
 
       ## 8. Halaman
 

@@ -20,16 +20,26 @@ comments:
   "# the score alone, with lower thresholds": "# skor saja, dengan ambang lebih rendah"
   "# noqa: E402  tools/low_detect.py, the lower threshold on a scene folder": "# noqa: E402  tools/low_detect.py, ambang lebih rendah pada folder citra"
   "#| fig-alt: \"The sea box in VV with two sets of points. 48 red circles, the candidates above a score of 80, each with a cyan dot inside. 114 cyan dots, the points of the lower threshold, spread thinly over the whole box, with a cluster at the edge of the bright patch by the coast in the north-west and a short row in the east.\"": "#| fig-alt: \"Kotak laut dalam VV dengan dua kelompok titik. 48 lingkaran merah, kandidat dengan skor di atas 80, masing-masing dengan titik sian di dalamnya. 114 titik sian, titik ambang lebih rendah, tersebar tipis di seluruh kotak, dengan sekelompok titik di tepi bercak terang di dekat pantai di barat laut dan sebuah deret pendek di timur.\""
+  "# noqa: E402  tools/image_model.py, the GFW tiles, the model and our crops": "# noqa: E402  tools/image_model.py, petak GFW, model, dan potongan citra kita"
+  "# their open sea, VV, away from the clip at 0 and 255": "# laut terbuka mereka, VV, jauh dari pemotongan di 0 dan 255"
+  "# our open sea, VV in dB, random places of this scene": "# laut terbuka kita, VV dalam dB, tempat acak di citra ini"
+  "# VV in dB around each candidate above 25, and its length": "# VV dalam dB di sekitar setiap kandidat di atas 25, dan panjangnya"
+  "\"\"\"Kept tile candidates, those labelled nothing, and the targets found, summed over the five scenes.\"\"\"": "\"\"\"Kandidat petak yang dipertahankan, yang berlabel nothing, dan target yang ditemukan, dijumlahkan atas lima citra.\"\"\""
+  "# our rows weigh half as much as GFW's, in total": "# baris kita berbobot setengah dari baris GFW, secara total"
+  "\"\"\"In each scene's tiles, the candidates with the highest values, as many as the lower threshold keeps.\"\"\"": "\"\"\"Di petak setiap citra, kandidat dengan nilai tertinggi, sebanyak yang dipertahankan ambang lebih rendah.\"\"\""
+  "# each crop above its background, dB": "# setiap potongan citra di atas latar belakangnya, dB"
+  "# the score (log10) and the 11 numbers": "# skor (log10) dan 11 angka"
+  "# in crop order, as the plan's script": "# dalam urutan potongan citra, seperti skrip rencana"
 cells:
   - n: 0
-    en: "7d523863174f"
+    en: "4dabd3b5ce18"
     id: |-
       ---
       title: "Bab 5: Pembelajaran mesin dan ambang lebih rendah"
       glance:
-        build: "sebuah random forest yang memutuskan kandidat lemah mana yang dipertahankan, diuji pada citra yang tidak dipakai untuk melatihnya dan dibandingkan dengan skor saja; hasilnya tidak lebih baik, sehingga detektor kedua seri ini adalah skor dengan ambang lebih rendah, z di atas 25"
-        needs: "Bab 4 sudah dijalankan sekali; scikit-learn"
-        time: "sekitar dua setengah menit (sebagian besar untuk skor dan kandidat di bagian 2)"
+        build: "sebuah random forest yang memutuskan kandidat lemah mana yang dipertahankan, diuji pada citra yang tidak dipakai untuk melatihnya dan dibandingkan dengan skor saja; lalu sebuah model citra yang dilatih pada label pakar Global Fishing Watch; keduanya tidak lebih baik daripada skor, sehingga detektor kedua seri ini adalah skor dengan ambang lebih rendah, z di atas 25; terakhir, sebuah random forest atas skor dan beberapa angka untuk bentuk setiap objek, yang mengurutkan titik-titik ambang lebih rendah lebih baik daripada skor dalam uji pada titik yang belum pernah dilabeli siapa pun"
+        needs: "Bab 4 sudah dijalankan sekali; scikit-learn; untuk bagian 10, unduhan gratis 143 MB dari figshare"
+        time: "sekitar lima menit (sebagian besar untuk skor dan kandidat di bagian 2)"
         level: "sedikit Python; tidak perlu pengetahuan pembelajaran mesin sebelumnya"
       ---
 
@@ -41,7 +51,12 @@ cells:
       tetapi juga banyak hal lain: bintik-bintik laut, potongan bercak terang. Dapatkah sebuah pengklasifikasi yang melihat
       beberapa ukuran dari setiap objek mempertahankan target dan membuang sisanya dengan lebih baik daripada skor saja?
       Bagian 7 mengujinya: pada label-label ini, hasilnya tidak lebih baik secara terukur. Jadi detektor kedua seri ini,
-      yang ada di peta, adalah yang paling sederhana: skor Bab 4 dengan ambang lebih rendah (bagian 9).
+      yang ada di peta, adalah yang paling sederhana: skor Bab 4 dengan ambang lebih rendah (bagian 9). Bagian 10
+      menanyakan apakah label yang lebih baik akan mengubah hal itu, dengan sebuah model yang dilatih pada petak berlabel
+      pakar dari Global Fishing Watch; ternyata tidak. Bagian 11 menggambarkan bentuk setiap objek dengan beberapa angka:
+      dalam uji yang ditetapkan sebelumnya, pada titik yang belum pernah dilabeli siapa pun, sebuah random forest atas skor
+      dan angka-angka itu mengurutkan titik-titik ambang lebih rendah lebih baik daripada skor saja. Di peta, model itu
+      memberi warna pada titik-titik tersebut.
 
       Bab ini menambahkan langkah kedua. Skor dengan ambang rendah mengusulkan **kandidat**; sebuah **pengklasifikasi**
       melihat beberapa ukuran dari setiap kandidat dan memutuskan mana yang dipertahankan. Sebuah survei deteksi target SAR
@@ -58,6 +73,10 @@ cells:
         dengan alternatif paling sederhana, yaitu skor saja dengan ambang lebih rendah;
       - membandingkan sebuah model dengan alternatif paling sederhana, sebuah baseline, dan meninggalkan model itu bila
         tidak mengunggulinya;
+      - melatih model pada label milik pihak lain, mengukur seperti apa data mereka sebelum memakainya, dan menetapkan aturan
+        sebelum pengujian;
+      - menguji sebuah model satu kali pada data yang belum pernah dilihat siapa pun, dengan titik, skor, dan aturan lulusnya
+        ditulis lebih dulu;
       - menyatakan apa yang diperoleh ambang lebih rendah, apa konsekuensinya, dan apa yang masih belum diketahui.
   - n: 1
     en: "b23b182feeba"
@@ -297,14 +316,201 @@ cells:
       lebih dari dua kali blok median adalah **laut terang**. Hitung titik di dalamnya, dan hitung berapa banyak laut
       terang yang dimuat petak acak (porsi laut terang setiap petak tercatat di `tiles.csv`, ledger L34):
   - n: 38
-    en: "dc1fe47d50d2"
+    en: "8cb1d1c08eba"
     id: |-
-      ## 10. Apa yang diketahui, dan apa yang tidak
-
       Sel di atas menghitungnya: 17 dari 66 titik baru terletak di laut terang, yang merupakan sekitar seperenam laut
       (15,6%), demikian pula 25 dari 48 titik klasik. Petak acak hanya memuat sedikit contoh laut terang (46 dari 500
       petak dengan lebih dari 10%), itulah sebabnya pengklasifikasi yang dilatih dengan petak itu tidak dapat
-      mempelajarinya. Apa yang telah ditunjukkan bab ini, dan apa yang belum:
+      mempelajarinya.
+
+      ## 10. Label yang lebih baik? Model yang dilatih pada data Global Fishing Watch
+
+      Jika random forest gagal karena kekurangan contoh, contoh yang lebih baik mungkin dapat memperbaikinya. Global
+      Fishing Watch, sebuah organisasi nirlaba yang memetakan aktivitas di laut, menerbitkan petak-petak yang dipakainya
+      untuk melatih model kapalnya sendiri (Paolo dkk. 2024). Bagian metode mereka menggambarkannya: "a variety of
+      challenging scenarios such as icy locations, rocky locations, low-density and high-density vessel areas", dianotasi
+      oleh pakar, "cross-checking annotations from three independent labellers on the same samples", sekitar 12.000
+      seluruhnya (Methods, Vessel presence and length estimation). Setiap petak adalah citra Sentinel-1 berukuran 80 kali
+      80 piksel, VH dan VV, berlabel ada atau tidaknya kapal.
+
+      **Sebelum menjalankan** bagian ini, unduh `detection_tiles.zip` (143 MB) dari item figshare artikel itu,
+      <https://doi.org/10.6084/m9.figshare.24309469>, ekstrak, lalu berikan folder `detection_tiles_v4.zarr` sebagai
+      `gfw_tiles` di `config.yml`, atau di variabel lingkungan `GFW_TILES`. Figshare tidak mencantumkan lisensi untuk
+      berkas-berkas ini, sehingga berkas itu bukan bagian dari repositori ini; kutip artikelnya bila Anda memakainya.
+  - n: 40
+    en: "5b67bd3d4064"
+    id: |-
+      Petak-petak itu berasal dari tahun 2017 hingga 2021, dari perairan pesisir di seluruh dunia. Nilainya bilangan bulat
+      dari 0 hingga 255, dan tidak ada terbitan yang menyebutkan bagaimana nilai itu diskalakan; urutan band, VH lalu VV,
+      hanya dinyatakan dalam sebuah komentar di kode model (`nnets/vessels/model.py` di repositori artikel itu). Band 0
+      bernilai 0 pada sekitar seperempat pikselnya, karena VH di laut tenang mendekati derau dasar. Dua hal harus diukur
+      sebelum citra kita dapat dibandingkan dengan citra mereka: berapa satuan mereka yang setara dengan satu dB, dan
+      ukuran piksel mereka.
+
+      Untuk satuan, gunakan **speckle**, butiran citra radar di laut terbuka (Bab 2). Sebarannya dalam dB bergantung pada
+      cara citra dibuat, bukan pada lautnya, dan kedua citra adalah produk yang sama: Sentinel-1 IW GRDH pada 10 m. Jadi
+      sebaran laut terbuka di sekitar sebuah petak, dalam satuan mereka dan dalam dB kita, memberikan satuan per dB.
+      Sebagai cara kedua yang lebih kasar, sejajarkan desil petak-petak di sekitar objek, milik kita di sekitar kandidat di
+      atas 25 dan milik mereka yang berlabel kapal. Untuk piksel, bandingkan berapa piksel yang dibentangi sebuah objek
+      panjang dengan panjangnya:
+  - n: 42
+    en: "e13e5fe268c3"
+    id: |-
+      **Amati sebelum melanjutkan.** Sebaran laut terbuka kita, sekitar 2,3 dB, adalah yang semestinya dihasilkan speckle
+      produk ini, dan kedua sebaran itu memberikan satuan per dB yang dicetak pertama; nilai bawaan alat, 7,9, diukur
+      dengan cara yang sama pada tiga citra uji. Desil memberikan kemiringan yang berbeda: petak di sekitar objek berbeda
+      isinya, sehingga cara itu kasar, dan skalanya hanya diketahui secara kasar. Model bekerja pada setiap petak dikurangi
+      latar belakangnya sendiri, sehingga hanya kemiringan ini yang berpengaruh, bukan offset-nya; sel-sel berikutnya
+      menunjukkan seberapa besar pengaruhnya. Pikselnya: sebuah objek panjang membentangi kira-kira sebanyak piksel mereka
+      seperti piksel kita, sehingga piksel mereka sekitar 10 m, sama dengan piksel kita. Semua ini diukur, bukan
+      didokumentasikan.
+
+      Sekarang modelnya. Regresi logistik adalah pengklasifikasi paling sederhana atas seluruh 2.048 angka di bagian tengah
+      sebuah petak (32 kali 32 piksel, dua band): sebuah jumlah berbobot yang diubah menjadi skor antara 0 dan 1. Latih
+      model itu pada bagian pelatihan Global Fishing Watch, dengan setiap petak juga diputar dan dicerminkan dengan 8 cara,
+      lalu uji pada bagian uji mereka.
+  - n: 44
+    en: "46615941aee6"
+    id: |-
+      Model itu mempelajari tugas mereka dengan baik. Pertanyaannya adalah apakah model itu juga mengerjakan tugas kita.
+      Sebelum melihat label kita, tetapkan aturannya: pertahankan sebuah kandidat bila skornya di atas 80, seperti pada
+      detektor klasik, atau bila model citra memberikan $p \geq 0.5$. Uji aturan itu seperti random forest diuji, pada
+      petak acak dari lima citra uji. Potongan citra dari kandidat-kandidat di tabel disimpan di
+      `inputs/ml/image_crops.npz` (dibuat oleh `tools/image_model.py --build` dari lima folder citra), sehingga langkah ini
+      tidak memerlukan citra lain:
+  - n: 46
+    en: "5b1a6bf27607"
+    id: |-
+      **Amati sebelum melanjutkan.** Aturan itu gagal, dan tidak tipis: model citra menyebut sebagian besar bintik samar di
+      laut tenang sebagai kapal, dan mempertahankan 648 kandidat petak, 614 di antaranya berlabel nothing. Model itu
+      mengurutkan kandidat petak jauh lebih buruk daripada skor (luas di bawah kurva 0,600 dibandingkan 0,985). Skala
+      tidak menyelamatkannya: bila dibagi dua, aturan itu tidak menemukan lebih banyak target daripada detektor klasik dan
+      tetap mempertahankan 23 kandidat berlabel nothing; bila dikali dua, ia mempertahankan lebih banyak. Bila dipakai hanya
+      di atas ambang lebih rendah, model itu membuang 2 dari 7 kandidat berlabel nothing dan 4 dari 31 target, tidak lebih
+      baik daripada menaikkan ambang. Mengapa? Petak Global Fishing Watch yang berlabel "no vessel" adalah alarm palsu
+      dari detektor mereka sendiri, yang hanya mempertahankan objek yang lebih terang; bintik samar di laut tenang, kandidat
+      yang paling umum di sini, tidak ada dalam contoh mereka.
+
+      Dua perbaikan layak dicoba, masing-masing diuji dengan setiap citra disisihkan bergiliran, seperti di bagian 7:
+      menambahkan kandidat berlabel milik kita dari empat citra lainnya ke petak mereka, lalu melatih model citra pada
+      keduanya; atau membiarkan sebuah model dari dua angka, skor dan $p$ dari model citra, belajar cara menimbang keduanya
+      dari empat citra lainnya. Bandingkan masing-masing dengan skor saja pada jumlah dipertahankan yang sama, sebanyak yang
+      dipertahankan ambang lebih rendah pada setiap citra:
+
+      **Sel lambat:** sekitar satu menit di komputer penulis (sepuluh model).
+  - n: 48
+    en: "d56a4c54006f"
+    id: |-
+      **Amati sebelum melanjutkan.** Menambahkan contoh milik kita tidak menyelamatkan model citra: pada jumlah
+      dipertahankan yang sama, model itu menemukan 18 dari 36 target, skor 31. Membiarkan sebuah model menimbang skor dan
+      $p$ mengembalikan hasil skor itu sendiri, 31 target dan 7 berlabel nothing: model itu belajar untuk bersandar pada
+      skor. Di petak acak, model citra tidak menambahkan apa pun yang belum diketahui skor.
+
+      Masih ada satu tempat di mana model itu mungkin membantu: kandidat yang lebih sulit, yang harus dilihat oleh manusia.
+      Bab 6 menunjukkan 513 titik random forest, tanpa titik klasik di dekatnya, kepada dua pelabel secara buta. Potongan
+      citranya juga disimpan. Di antara titik dengan skor di atas 25, yaitu titik-titik ambang lebih rendah, apakah
+      $p \geq 0.5$ membuang titik yang tidak disebut target oleh para pelabel?
+  - n: 50
+    en: "d67a223f29ec"
+    id: |-
+      **Amati sebelum melanjutkan.** Di sini model citra sedikit lebih baik daripada skor: dari 334 titik, model itu
+      mempertahankan 195, dan 142 di antaranya target (0,728); 195 titik dengan skor tertinggi memuat 130 (0,667).
+      Intervalnya bertumpang tindih, titik-titik itu sejak awal dipilih oleh random forest, dan petak acak pada sel
+      sebelumnya tidak menunjukkan keunggulan semacam itu. Ini sebuah petunjuk, bukan sebuah hasil.
+
+      Jadi label yang lebih baik saja tidak membuat pembelajarannya membantu. Label Global Fishing Watch baik untuk tugas
+      mereka, tetapi contoh mereka tidak memuat kandidat yang sulit bagi detektor ini, dan sebuah model berupa satu jumlah
+      berbobot atas piksel tidak dapat membawa apa yang dipelajarinya di sana ke sini. Global Fishing Watch sendiri memakai
+      jaringan saraf konvolusional, yang memerlukan pustaka deep learning yang tidak dipakai tutorial ini. Dua gagasan tetap
+      berada dalam NumPy, SciPy, dan scikit-learn: menggambarkan bentuk setiap objek dalam citra dengan beberapa angka
+      (seberapa panjang dan ramping, seberapa tajam puncaknya, apakah VH dan VV sepakat tentangnya) lalu memberikannya ke
+      random forest bagian 6; atau melewatkan banyak filter acak kecil di atas setiap potongan citra dan melatih model
+      linear pada apa yang ditemukannya. Bagian berikutnya mencoba gagasan pertama.
+
+      ## 11. Angka bentuk: random forest yang mengurutkan titik-titik sulit
+
+      Model citra bagian 10 menimbang setiap piksel sebuah potongan citra. Seseorang yang melihat potongan citra melihat hal
+      yang lebih sederhana: puncak yang padat atau sebuah olesan, satu objek atau banyak, VH dan VV terang di tempat yang
+      sama atau tidak. Sebelas angka menggambarkan hal itu, masing-masing dihitung dari bagian tengah 32 kali 32 piksel
+      potongan citra yang disimpan, sebagai kontras dalam dB di atas latar belakang potongan itu
+      (`image_model.shape_numbers`):
+
+      - `sharp_vv`, `sharp_vh`: seberapa jauh piksel paling terang di dekat pusat menonjol di atas 8 tetangganya, di setiap
+        band;
+      - `area_px`, `length_px`, `elongation`, `fill`: gumpalan VV di sekitar puncak itu, yaitu piksel di atas separuh
+        kontrasnya: berapa banyak, seberapa panjang, seberapa lebih panjang daripada lebarnya, dan seberapa banyak elipsnya
+        yang terisi;
+      - `peak_offset_px`: seberapa jauh puncak VV dan VH terpisah;
+      - `corr_vh_vv`: seberapa baik VH dan VV sepakat di 12 kali 12 piksel bagian dalam;
+      - `sea_grain_vv`, `sea_grain_vh`: sebaran laut di sekitar pusat;
+      - `clutter_px`: berapa banyak piksel terang lain, yang tidak tersambung dengan objek, berada di potongan citra.
+
+      Angka-angka itu ditulis sekali, sebelum uji apa pun, dan tidak diubah sesudahnya. Pertama, seberapa baik
+      masing-masing angka saja memisahkan target di petak acak, lalu random forest bagian 6 atas skor dan 11 angka ini,
+      dengan setiap citra disisihkan seperti di bagian 7:
+  - n: 52
+    en: "dfcb81242462"
+    id: |-
+      **Amati sebelum melanjutkan.** Secara sendiri, angka yang paling jelas adalah `clutter_px` (0,869): sebuah target
+      cenderung berdiri sendiri di potongan citranya, sedangkan bintik laut kasar datang bersama piksel terang lain di
+      sekitarnya. Berikutnya VH dan VV yang sepakat (0,807) dan, mungkin mengejutkan, puncak VH yang kurang tajam (0,764):
+      satu piksel yang sangat tajam lebih sering speckle daripada objek. Namun di petak acak random forest tidak memperoleh
+      apa pun: 0,977 dibandingkan 0,985 untuk skor, dan pada jumlah dipertahankan yang sama keduanya menemukan 31 dari 36
+      target, random forest dengan satu kandidat berlabel nothing lebih banyak (8 dibandingkan 7). Petak-petak itu
+      kebanyakan laut tenang, tempat skor sudah hampir sempurna.
+
+      Titik-titik yang dinilai di bagian 10 lebih sulit: para pelabel melihat masing-masing titik itu, dan kebanyakan
+      memiliki skor lemah. Random forest yang sama, yang dilatih pada tabel dengan setiap citra disisihkan, mengurutkannya:
+  - n: 54
+    en: "944b918c70c8"
+    id: |-
+      Pada titik-titik ini random forest lebih baik: 0,663 dibandingkan 0,586. Tetapi kerangka ini dilihat setelah petak
+      tidak menunjukkan apa-apa, tiga versi random forest dicoba padanya, dan titik-titiknya dipilih oleh random forest
+      bagian 8. Hasil yang ditemukan dengan cara itu bisa saja kebetulan.
+
+      ### Uji yang belum tersentuh
+
+      Maka uji itu dijalankan sekali lagi, pada titik yang belum pernah dilabeli siapa pun, dengan semuanya ditetapkan
+      sebelumnya dan ditulis di `checks/ML_untouched/PLAN.md`, yang sidik jarinya dicatat sebelum satu pun potongan citra
+      dibuat:
+
+      - **Titik:** 400 diambil secara acak dari 1.958 titik yang ditambahkan ambang lebih rendah ke peta (tanpa titik klasik
+        dalam jarak 100 m) di 21 citra Juni hingga Oktober 2026. Tidak satu pun citra ini memiliki label apa pun, dan tidak
+        satu pun ada di tabel. 11 titik terlalu dekat tepi citra untuk dipotong, sehingga tersisa 389. Posisi laut acak
+        sebanyak itu dicampurkan.
+      - **Skor dibekukan:** random forest atas skor dan 11 angka, dilatih sekali pada seluruh tabel
+        (`image_model.shape_forest`), memberi skor pada setiap titik, dan skor-skor itu ditulis ke `scores.csv` dan diberi
+        sidik jari sebelum pelabelan.
+      - **Label:** dua pelabel, buta terhadap kunci, skor, dan satu sama lain, menilai 778 potongan citra seperti di Bab 6.
+        Sebuah titik adalah target bila keduanya menyebutnya target.
+      - **Aturan:** skor bentuk lulus bila interval 95% dari luas di bawah kurvanya dikurangi milik skor, dari 2.000
+        pengambilan ulang titik dengan pengembalian, berada di atas 0. Skor itu tidak disetel lalu dicoba lagi pada sampel
+        ini.
+
+      Folder citra tidak diperlukan untuk memeriksanya: masukan random forest untuk 389 titik itu disimpan, dan sel di bawah
+      membangun ulang skor yang dibekukan dari masukan itu sebelum menilai.
+  - n: 56
+    en: "441953b358ff"
+    id: |-
+      **Amati sebelum melanjutkan.** Sidik jarinya bertahan, skor yang dibekukan kembali, dan para pelabel menyebut 2 dari
+      389 posisi laut acak sebagai target, jadi mereka tidak sekadar menandai apa pun yang terang. Skor bentuk lulus: 0,802
+      dibandingkan 0,749, selisih +0,053 yang intervalnya, +0,023 hingga +0,083, berada di atas 0. Keunggulannya lebih
+      kecil daripada pada titik-titik yang dinilai, seperti yang bisa diduga setelah pilihan-pilihan yang dibuat sesudah
+      melihat dihilangkan. Skor itu mengurutkan lebih baik; sebagai penyaring hasilnya kurang jelas: separuh terbaik
+      menurut skor bentuk memuat 171 target (0,881), separuh terbaik menurut skor 164 (0,845), dan interval selisih itu
+      mencakup 0.
+
+      Jadi ambang lebih rendah tetap menjadi detektor kedua, dan skor bentuk menyatakan titik mana yang dapat dipercaya.
+      Tiga rentang di baris-baris terakhir adalah apa yang ditampilkan peta (Bab 8): sebuah titik merah muda diisi penuh
+      pada 0,75 ke atas, tempat 154 dari 175 titik adalah target (0,88), diisi separuh dari 0,5 hingga 0,75 (0,53), dan
+      kosong di bawah 0,5 (0,34). Rentang itu ditetapkan sebagai angka bulat setelah uji: rentang itu menggambarkan sampel
+      ini, bukan diuji. Setiap titik ambang lebih rendah dalam riwayat membawa skor bentuknya di kolom `p_shape` pada
+      `inputs/history/low_points.csv`; titik-titik dari lima citra uji diberi skor oleh random forest yang tidak pernah
+      melihat label citra itu.
+
+      ## 12. Apa yang diketahui, dan apa yang tidak
+
+      Apa yang telah ditunjukkan bab ini, dan apa yang belum:
 
       - **Ditunjukkan:** pada lima citra, masing-masing disisihkan bergiliran, ambang yang lebih rendah menemukan lebih
         banyak target di petak acak daripada detektor klasik: random forest 34 dari 36, skor saja dengan jumlah
@@ -313,29 +519,43 @@ cells:
       - **Tidak ditunjukkan: bahwa pembelajarannya membantu.** Random forest tidak menemukan lebih banyak target daripada
         skor saja pada jumlah dipertahankan yang sama, dan skor mengurutkan kandidat di petak setidaknya sama baiknya;
         random forest unggul hanya pada dua atau tiga target terakhir. Uji yang dapat menunjukkan lebih banyak memerlukan
-        contoh yang salah dinilai oleh skor, seperti bercak terang laut, yang hampir tidak ada di petak. Data pelatihan
-        semacam itulah yang diperlukan sebuah detektor hasil pembelajaran, lebih daripada algoritma lain.
+        contoh yang salah dinilai oleh skor, seperti bercak terang laut, yang hampir tidak ada di petak.
+      - **Label yang lebih baik juga tidak membantu.** Sebuah model yang dilatih pada petak berlabel pakar dari Global
+        Fishing Watch mempelajari tugas mereka, tetapi gagal pada aturan yang ditetapkan sebelum pengujian; menambahkan label
+        kita sendiri atau menimbangnya bersama skor tidak mengungguli skor. Model itu sedikit lebih baik pada titik
+        tersulit yang dinilai, sebuah petunjuk yang bertumpu pada interval yang bertumpang tindih. Contoh mereka tidak memuat
+        bintik samar di laut tenang, dan jumlah berbobot atas piksel tidak membawa apa yang dipelajarinya ke citra kita.
+      - **Ditunjukkan pada titik yang belum tersentuh: angka bentuk mengurutkan titik-titik sulit.** Sebuah random forest
+        atas skor dan 11 angka untuk bentuk setiap objek mengurutkan titik-titik ambang lebih rendah lebih baik daripada skor
+        saja, pada 389 titik dari 21 citra yang belum pernah dilabeli siapa pun, dengan aturan yang ditetapkan sebelumnya
+        (bagian 11). Ia mengurutkan; ia tidak membersihkan: separuh terbaik menurut skor bentuk tidak jelas lebih bersih
+        daripada separuh terbaik menurut skor. Di petak acak ia tidak menambahkan apa pun. Filter acak dengan model linear,
+        dan kasus sulit milik kita sendiri di laut terang, tidak dicoba di sini.
       - **Angka kecil.** Uji ini bertumpu pada 36 target di 500 petak; tingkat titik palsu bertumpu pada 8 atau 9 kasus.
         Interval memperlakukan target sebagai independen; target-target itu berasal dari lima citra, dan citra lebih
         berbeda satu sama lain daripada yang ditunjukkan interval.
       - **Dipilih dengan label di depan mata.** Ambang kandidat (10, tepat di bawah target berlabel yang paling lemah), 13
         ukuran, pengaturan random forest, dan ambang 25 dipilih ketika label dari kelima citra sudah diketahui. Citra
-        yang tidak pernah dipakai dalam pilihan apa pun adalah uji berikutnya.
+        yang tidak pernah dipakai dalam pilihan apa pun adalah uji berikutnya; bagian 11 menjalankan satu uji seperti itu,
+        hanya untuk skor bentuk.
       - **Label bukanlah kebenaran.** Label adalah tanda yang dibuat secara visual, mengikuti protokol tertulis, dan belum
         diperiksa terhadap posisi kapal (ledger L35, L36).
-      - **Presisi titik-titik baru tidak diukur di sini.** Potongan citra buta dari citra uji hanya menilai titik klasik.
-        Bab 6 menunjukkan titik-titik baru kepada pelabel secara buta.
+      - **Presisi titik-titik baru** diukur di Bab 6 pada citra uji; pada titik-titik yang belum tersentuh di bagian 11,
+        kedua pelabel menyebut sekitar dua dari tiga sebagai target. Pelabel bagian 11 adalah dua agen dari jenis yang sama
+        seperti sebelumnya: kesepakatan mereka yang erat bukanlah kebenaran.
       - **Lima citra, tiga bulan.** Juli, November, dan Desember 2026. Bulan dan keadaan laut lainnya tidak ada dalam
         tabel.
+      - **Diukur, bukan didokumentasikan.** Penskalaan petak Global Fishing Watch (satuan per dB) dan ukuran pikselnya
+        diukur di bagian 10 dari petak mereka dan petak kita; urutan band-nya diambil dari sebuah komentar di kode mereka.
       - **Belum masuk eksekusi harian.** Eksekusi terjadwal tidak boleh berubah selama dua minggu pertamanya. Titik-titik
-        ambang lebih rendah ada di peta, dengan warnanya sendiri, untuk citra hingga 2026-12-07 (Bab 8); apakah eksekusi
-        harian menambahkannya setelah itu adalah keputusan D13.
-  - n: 39
+        ambang lebih rendah ada di peta, dengan warnanya sendiri dan diisi menurut skor bentuknya, untuk citra hingga
+        2026-12-07 (Bab 8); apakah eksekusi harian menambahkannya setelah itu adalah keputusan D13.
+  - n: 57
     en: "0280347707ec"
     id: |-
       ## Checkpoint {#checkpoint}
-  - n: 41
-    en: "f89a6eb4a2fc"
+  - n: 59
+    en: "346960ab293c"
     id: |-
       ## Pemecahan masalah
 
@@ -345,6 +565,9 @@ cells:
       | pemeriksaan di bagian 4 gagal | citra di `config.yml` bukan salah satu dari lima citra uji, atau Bab 2 sampai 4 dijalankan dengan pengaturan lain | gunakan citra `config.yml` yang ada di repositori |
       | angka sedikit berbeda di bagian 7 | versi scikit-learn lain menyusun pohon secara berbeda | bandingkan dengan versi yang dicetak di bagian 1 |
       | `MemoryError` di bagian 2 | skor memerlukan sekitar 3 GB | seperti pada Bab 4 |
+      | `FileNotFoundError: ... detection_tiles_v4.zarr` di bagian 10 | petak Global Fishing Watch belum diunduh | unduh dan ekstrak `detection_tiles.zip`, lalu atur `gfw_tiles` di `config.yml` atau `GFW_TILES` |
+      | `ModuleNotFoundError: zarr` | zarr belum terpasang | pasang lagi environment dari `environment.yml` |
+      | skor bentuk yang dibekukan tidak kembali di bagian 11 | versi scikit-learn lain menyusun pohon secara berbeda, atau `inputs/ml/training.csv` atau `image_crops.npz` berubah | bandingkan dengan versi yang dicetak di bagian 1; skor di `scores.csv` tetap skor yang diuji |
 
       ## Selanjutnya
 
@@ -364,8 +587,17 @@ cells:
         <https://doi.org/10.1023/A:1010933404324>, sebagaimana dikutip di sana (artikelnya sendiri tidak dibaca) (ledger L76)
       - C. J. Clopper dan E. S. Pearson (1934), The use of confidence or fiducial limits illustrated in the case of the
         binomial, Biometrika 26(4), 404-413, <https://doi.org/10.1093/biomet/26.4.404>
+      - F. S. Paolo, D. Kroodsma, J. Raynor, T. Hochberg, P. Davis, J. Cleary, L. Marsaglia, S. Orofino, C. Thomas dan
+        P. Halpin (2024), Satellite mapping reveals extensive industrial activity at sea, Nature 625, 85-91,
+        <https://doi.org/10.1038/s41586-023-06825-8>: petak pelatihan, bagaimana petak itu dipilih dan dilabeli (Methods,
+        Vessel presence and length estimation); petaknya: <https://doi.org/10.6084/m9.figshare.24309469> (berkas
+        `detection_tiles.zip` dan `README.md`-nya, dibaca 2026-12-10; tanpa lisensi yang dicantumkan); urutan band: komentar
+        `# VH, VV` di `nnets/vessels/model.py` pada <https://github.com/GlobalFishingWatch/paper-industrial-activity>
+        (dibaca 2026-12-10) (ledger L90)
       - Label: `checks/M2_labelling.md`, ledger L34, L35, L37; hasil metode klasik pada label itu: ledger L36
       - Tabel pelatihan dan aturannya: `tools/ml_candidates.py`, ledger L75; keputusan D10; baseline dan ambang lebih
-        rendah: `tools/low_detect.py`, ledger L89, keputusan D13
+        rendah: `tools/low_detect.py`, ledger L89, keputusan D13; model citra dan potongan citranya:
+        `tools/image_model.py`, `inputs/ml/image_crops.npz`, ledger L90; skor bentuk dan uji yang belum tersentuh:
+        `image_model.shape_forest`, `checks/ML_untouched/PLAN.md` dan berkas-berkas di sampingnya, ledger L91
 
       Contains modified Copernicus Sentinel data 2026 (ledger L64).

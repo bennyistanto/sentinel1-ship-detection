@@ -24,6 +24,8 @@ body { display: flex; }
 }
 h1 { font-size: 18px; margin: 0 0 4px; }
 .lang { float: right; font-size: 12px; color: #1b64be; margin-left: 8px; }
+.back { display: block; font-size: 12px; color: #1b64be; margin: 0 0 6px; text-decoration: none; }
+.back:hover, .back:focus-visible { text-decoration: underline; }
 h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); margin: 18px 0 8px; font-weight: 600; }
 .sub, .small { color: var(--text-2); margin: 0; }
 .small { font-size: 12px; }
@@ -66,6 +68,12 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px 
 .asc { background: var(--asc); }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--point); box-shadow: 0 0 0 2px #fff, 0 0 0 3px #bbb; display: inline-block; }
 .lowdot { width: 9px; height: 9px; border-radius: 50%; background: #e0218a; box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px #7a0f4a; display: inline-block; }
+.lowsw { width: 9px; height: 9px; border-radius: 50%; display: inline-block; box-sizing: border-box; }
+.lowsw.l3 { background: #e0218a; box-shadow: 0 0 0 1px #fff, 0 0 0 2px #7a0f4a; }
+.lowsw.l2 { background: rgba(224, 33, 138, 0.4); border: 1.5px solid #e0218a; }
+.lowsw.l1 { background: transparent; border: 1.5px solid #e0218a; }
+.lowsw.l0 { background: transparent; border: 1.5px solid #9a9a9a; }
+.low-legend { flex-direction: column; align-items: flex-start; gap: 3px; }
 .ring { width: 12px; height: 12px; border-radius: 50%; border: 3.5px solid var(--recur); background: #fff; display: inline-block; }
 
 .chart { position: relative; }

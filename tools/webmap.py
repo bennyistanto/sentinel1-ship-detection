@@ -58,7 +58,8 @@ def assemble(site: Path) -> None:
         h = h.replace('<meta name="map-data" content="data/">', '<meta name="map-data" content="../../data/">', 1)
         h = h.replace('<meta name="other-lang" content="">', f'<meta name="other-lang" content="../../{other[lang]}/map/">' + NL
                       + f'<meta name="osgeoid:translation" content="../../{other[lang]}/map/">', 1)
-        if h.count("../../data/") != 1 or f'lang="{lang}"' not in h:
+        h = h.replace('<meta name="tutorial" content="">', '<meta name="tutorial" content="../">', 1)  # back to this language's tutorial
+        if h.count("../../data/") != 1 or f'lang="{lang}"' not in h or 'name="tutorial" content="../"' not in h:
             raise SystemExit("map/index.html: the lang or meta lines are not as tools/webmap.py expects")
         (d / "index.html").write_text(h, encoding="utf-8")
     (site / ".nojekyll").write_text("", encoding="utf-8")
@@ -105,7 +106,8 @@ def main() -> int:
         if any(r["scene"] == s["scene"] for r in low):
             only = [r for r in low if r["scene"] == s["scene"] and r["classic_near"] == "0"]
             lf = [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [float(r["lon"]), float(r["lat"])]},
-                   "properties": {"id": i + 1, "length_m": float(r["length_m"]), "max_z": float(r["max_z"])}}
+                   "properties": {"id": i + 1, "length_m": float(r["length_m"]), "max_z": float(r["max_z"]),
+                                  "p_shape": float(r["p_shape"]) if r.get("p_shape") else None}}
                   for i, r in enumerate(only)]
             (out / "points_low" / f"{s['scene']}.geojson").write_text(
                 json.dumps({"type": "FeatureCollection", "features": lf}, separators=(",", ":")), encoding="utf-8")

@@ -53,8 +53,8 @@ chapters:
       en: "Machine learning and the lower threshold"
       id: "Pembelajaran mesin dan ambang lebih rendah"
     summary:
-      en: "Lower the threshold of the classic detector, train a classifier on objects labelled visually to decide which candidates to keep, and test it against the lower threshold alone: it does no better, so the lower threshold becomes the second method."
-      id: "Menurunkan ambang detektor klasik, melatih pengklasifikasi pada objek yang ditandai secara visual untuk memutuskan kandidat mana yang dipertahankan, dan mengujinya terhadap ambang yang lebih rendah saja: hasilnya tidak lebih baik, sehingga ambang yang lebih rendah menjadi metode kedua."
+      en: "Lower the threshold of the classic detector, train a classifier on objects labelled visually to decide which candidates to keep, and test it against the lower threshold alone; then train an image model on the expert labels of Global Fishing Watch. Neither does better, so the lower threshold becomes the second method. Last, a few numbers for the shape of each object rank its points better, in a test on points nobody had labelled, and colour them on the map."
+      id: "Menurunkan ambang detektor klasik, melatih pengklasifikasi pada objek yang ditandai secara visual untuk memutuskan kandidat mana yang dipertahankan, dan mengujinya terhadap ambang yang lebih rendah saja; lalu melatih model citra pada label pakar Global Fishing Watch. Keduanya tidak lebih baik, sehingga ambang yang lebih rendah menjadi metode kedua. Terakhir, beberapa angka untuk bentuk setiap objek mengurutkan titik-titiknya lebih baik, dalam uji pada titik yang belum pernah dilabeli siapa pun, dan memberi warna pada titik-titik itu di peta."
 
   - slug: 06-how-good
     title:
