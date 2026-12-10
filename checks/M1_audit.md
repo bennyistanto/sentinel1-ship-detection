@@ -2,7 +2,7 @@
 
 > 2026-12-09. Audit of milestone M1 (`checks/M1.md`) under the rules of `checks/AUDIT.md`. Severities: wrong,
 > unsupported, overstated, assumption, note. Every finding names its evidence; scripts of the reviewers are summarised here;
-> those of tracks A and B were copied from the session scratchpad to `checks/M1_audit/` on 2026-12-09 (ledger L39).
+> those of tracks A and B were copied from a temporary working folder to `checks/M1_audit/` on 2026-12-09 (ledger L39).
 
 ## Summary
 
@@ -64,7 +64,7 @@ high resolution, resolution 20 by 22 m, pixel spacing 10 by 10 m, ENL 4.4, absol
 | D9 | unsupported | L26 | small points longer than their size "at 20 m resolution" | true size unknown; resolution uncited | cite 20 x 22 m (SentiWiki); drop "than their size" |
 | D10 | note | L20 | open-sea ENL 3.4 (VV) | ESA nominal ENL 4.4: the open sea has texture beyond speckle, heavier tails than speckle alone | add, link to track A |
 | D11 | overstated | M1.md, PLAN 6 | "a fixed structure" off Panipahan | one scene; fixed is inferred | "probably fixed" |
-| D12 | unsupported | M1.md | 9 of 12 "look like small boats" | judgement by Claude, unmarked | mark as such |
+| D12 | unsupported | M1.md | 9 of 12 "look like small boats" | judgement by the AI labeller, unmarked | mark as such |
 | D13 | unsupported | M1.md | "06:03 local time" | which zone; uncited | local solar time about 05:46 (23:03 UTC + 100.7 / 15 h) |
 | D14 | overstated | L26, PLAN 9 | ship 40 splits because it is longer than the 310 m guard square | the guard reaches 155 m from the tested pixel; end pixels of any ship over about 155 m have it in their ring | correct the explanation |
 | D15 | overstated | M1.md | "the image sits where the coast is" | compares with a radar coast defined by VH above -22 dB; not a geolocation test | say what was compared; cite ESA 7 m |
@@ -73,9 +73,9 @@ high resolution, resolution 20 by 22 m, pixel spacing 10 by 10 m, ENL 4.4, absol
 
 ## Track A: method
 
-An independent reviewer (a Claude agent, briefed with the code, data and documents but not the write-up's opinion)
+An independent reviewer (an AI agent, briefed with the code, data and documents but not the write-up's opinion)
 measured the score's statistics, ran sensitivity tests of steps 8 and 9 and read the CFAR literature. Its scripts and
-logs are in the session scratchpad (`audit_A/`). Its rerun with the same settings gives the same target pixels and the
+logs are in a temporary working folder (`audit_A/`). Its rerun with the same settings gives the same target pixels and the
 same 48 points. A3 was checked again by hand for this audit (distances and bearings from `targets.gpkg`, offset from the
 annotation values); the sensitivity counts were read from its logs.
 
@@ -101,9 +101,9 @@ texture or unlabelled targets; whether one fixed z holds across scenes; cap valu
 
 ## Track B: evaluation
 
-An independent reviewer (a second Claude agent, briefed without the write-up's conclusions) labelled the 68 candidates
+An independent reviewer (a second AI agent, briefed without the write-up's conclusions) labelled the 68 candidates
 blind from the same sheets before reading the existing labels, then re-scored and searched for objects the candidate
-rule never offered. Its scripts and outputs are in the session scratchpad (`audit_B/`); the agreement and the intervals
+rule never offered. Its scripts and outputs are in a temporary working folder (`audit_B/`); the agreement and the intervals
 were rerun and the pictures behind B2 and B4 looked at again before they went in here. Both labellers are AI working
 from the same sheets: agreement between them is not validation by a person.
 

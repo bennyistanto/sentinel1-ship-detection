@@ -3,9 +3,9 @@
 > 2026-12-09. Audit of milestone M2 (`checks/M2.md`) under the rules of `checks/AUDIT.md`. Severities: wrong,
 > unsupported, overstated, assumption, note.
 >
-> **How the review was run.** Four reviewers, one per track. Each was a separate Claude agent that got the code, the
+> **How the review was run.** Four reviewers, one per track. Each was a separate AI agent that got the code, the
 > data and the documents, and not the coordinator's view of the result. Their scripts and outputs are in `checks/M2_audit/`
-> (A to D, copied from the session scratchpad; see its README) and are summarised here. The coordinator reran the findings that change what
+> (A to D, copied from a temporary working folder; see its README) and are summarised here. The coordinator reran the findings that change what
 > M2.md says (A7, A8, B2, B3, D2, D19) before accepting them; those reruns are in the verdict below.
 
 ## Summary
@@ -110,7 +110,7 @@
 | B16 | note | L35 "opened nothing else" | Not checkable now (access times overwritten). The coordinator's merge removed one L2 target (T28 C6). | Separate folders and tool logs next time (M3) |
 | B17 | note | 600 m crops | 12 "target by both" points redrawn at 2 km: all still compact | None |
 | B18 | note | ghosts left | No excess of bright pairs along azimuth | None |
-| B19 | note | who labelled | All labellers are Claude agents reading the detector's pixels. L1 built the detector. | Put this limit in the verdict (done); one person on about 100 tiles (M3) |
+| B19 | note | who labelled | All labellers are AI agents reading the detector's pixels. L1 built the detector. | Put this limit in the verdict (done); one person on about 100 tiles (M3) |
 
 ### C. Code
 

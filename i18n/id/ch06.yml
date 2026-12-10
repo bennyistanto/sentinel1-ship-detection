@@ -341,16 +341,16 @@ cells:
       (224 dari 384) tidak ada dalam daftar Global Fishing Watch, jadi objeknya kecil atau sama sekali bukan kapal, atau
       tidak ada di sana.
   - n: 42
-    en: "ea83d282966c"
+    en: "33ebe90b911a"
     id: |-
       ### Lebih banyak citra
 
-      Empat citra itu sedikit. Riwayat eksekusi harian (Bab 7) kini memuat setiap citra sejak Juni 2026, dan citra-citra
-      Juni sampai Oktober diproses setelah detektor dibekukan, sehingga tidak ada yang disesuaikan pada citra-citra itu
-      (ledger L83). Titik-titik pembelajaran mesinnya ada di `checks/ML_backfill/points.csv`, dibuat oleh
-      `tools/ml_detect.py` dengan forest yang dilatih pada seluruh tabel Bab 5, dan titik-titik ambang lebih rendah ada di
-      `inputs/history/low_points.csv`. Bandingkan kedua metode dengan Global Fishing Watch pada setiap citra ini yang
-      dicakup oleh unduhan. Satu akuisisi, 2026-08-27, muncul dalam unduhan sebagai dua produk dari gambar yang sama,
+      Empat citra itu sedikit. Riwayat eksekusi harian (Bab 7) kini memuat setiap citra sejak Januari 2026, dan citra-citra
+      Januari sampai Oktober diproses setelah detektor dibekukan, sehingga tidak ada yang disesuaikan pada citra-citra itu
+      (ledger L83, L93). Titik-titik pembelajaran mesin untuk citra Juni sampai Oktober ada di
+      `checks/ML_backfill/points.csv`, dibuat oleh `tools/ml_detect.py` dengan forest yang dilatih pada seluruh tabel
+      Bab 5, dan titik-titik ambang lebih rendah setiap citra ada di `inputs/history/low_points.csv`. Bandingkan kedua
+      metode dengan Global Fishing Watch pada setiap citra Juni sampai Oktober yang dicakup oleh unduhan. Satu akuisisi, 2026-08-27, muncul dalam unduhan sebagai dua produk dari gambar yang sama,
       dengan deteksi yang hampir sama; pertahankan yang pertama:
   - n: 44
     en: "4b573747717f"

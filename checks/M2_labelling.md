@@ -1,7 +1,7 @@
 # M2 labelling protocol
 
 > Written 2026-12-09, before any M2 scene was opened. Its SHA-256 is recorded in the ledger (L32), so a later change
-> shows. Labeller: Claude (an AI), by the author's decision; a second, independent Claude agent labels the same tiles.
+> shows. Labeller: an AI labeller, by the author's decision; a second, independent AI labeller labels the same tiles.
 > Neither is a person. This protocol is written to keep the labels to what is visible and to measure how far they can be
 > trusted, not to make them look better.
 
@@ -41,7 +41,7 @@
    (VV) and 7.1 dB (VH) above the window's median (300 windows of the M1 scene; L32). A mark with z under 3 in both VV and VH is flagged: either the labeller saw something that is not in the
    data, or the mark is in the wrong cell. Flagged marks are looked at again once, recorded as corrected or withdrawn,
    and counted in the report. (No smoothing: on the M1 test a 3 by 3 mean flagged a real 3 pixel point; L32.)
-5. **Second labeller.** An independent Claude agent gets the same sheets and this protocol, nothing else: not the first
+5. **Second labeller.** An independent AI labeller gets the same sheets and this protocol, nothing else: not the first
    labeller's marks, not the detections. Agreement is reported (Cohen's kappa on tiles, matching of marks by cell).
    Disagreements are **not** settled by either labeller; they are reported as disputed.
 6. **Repeat test.** 10 tiles per scene, drawn at random, are shown again later in a shuffled sheet with new numbers. The

@@ -93,24 +93,25 @@ cells:
       tanpa aktivitas di repositori publik (G5). Umur citra terbaru menangkap keduanya. Seberapa tua citra itu boleh?
       Ukur selang antara citra-citra di riwayat:
   - n: 11
-    en: "daa55acf8c5d"
+    en: "f7d771582450"
     id: |-
-      **Lihat dulu sebelum lanjut.** Sebagian besar selang adalah 5,5 atau 6,5 hari: satu citra setiap 6 hari, bergantian
-      antara lintasan pukul 11.33 UTC dan lintasan pukul 23.03 UTC, itulah sebabnya selangnya tidak tepat 6. Selang
-      7,0 hari ada di bulan Juni, tempat citra Sentinel-1A berakhir dan citra Sentinel-1D dimulai. Dua selang berukuran
-      12 hari, di bulan Juni dan Oktober.
+      **Lihat dulu sebelum lanjut.** Sejak akhir Juni sebagian besar selang adalah 5,5 atau 6,5 hari: satu citra setiap
+      6 hari, bergantian antara lintasan pukul 11.33 UTC dan lintasan pukul 23.03 UTC, itulah sebabnya selangnya tidak
+      tepat 6. Selang 7,0 hari ada di bulan Juni, tempat citra Sentinel-1A berakhir dan citra Sentinel-1D dimulai.
+      Sebelumnya, dari Januari sampai Juni, citra naik (ascending) Sentinel-1A datang setiap 12 hari, dengan satu citra
+      turun (descending) pada 2026-04-04: 13 dari 14 selang 12 hari ada di sana, dan yang terakhir di bulan Oktober.
 
       Apakah selang yang panjang itu terlewat oleh eksekusi, atau memang tidak pernah ada di katalog? Cari di katalog pada
       setiap selang, seperti yang dilakukan Bab 1 (tidak perlu akun):
   - n: 13
-    en: "f4f7b0369c8a"
+    en: "f999a7b6ca4d"
     id: |-
-      **Lihat dulu sebelum lanjut.** Tidak satu pun dari kedua selang 12 hari itu memuat citra di katalog: tidak ada
+      **Lihat dulu sebelum lanjut.** Tidak satu pun dari selang 12 hari itu memuat citra di katalog: tidak ada
       lintasan yang meliput kotak pada hari-hari itu, dan eksekusi itu tidak kehilangan apa pun. Pemeriksaan umur citra
-      terbaru tetap akan memberi peringatan pada keduanya. Peringatan berarti "lihat", dan pencarian ini menunjukkan
+      terbaru tetap akan memberi peringatan pada setiap selang itu. Peringatan berarti "lihat", dan pencarian ini menunjukkan
       apakah ada yang perlu disusul.
 
-      Jadi pemeriksaan bisa sederhana. Selang reguler terpanjang adalah 6,5 hari; tambahkan waktu yang diperlukan sebuah
+      Jadi pemeriksaan bisa sederhana. Sejak akhir Juni selang reguler terpanjang adalah 6,5 hari; tambahkan waktu yang diperlukan sebuah
       citra untuk sampai di katalog (hingga 5,6 jam, ledger L49) dan waktu tunggu sampai eksekusi berikutnya (hingga 12 jam),
       maka citra terbaru semestinya berumur paling lama sekitar 7,2 hari. Lebih tua dari 7,5 hari berarti sebuah citra
       terlewat, atau tidak pernah datang. Tambahkan eksekusinya: kapan eksekusi terakhir dimulai, dan apakah eksekusi
@@ -128,12 +129,12 @@ cells:
       Semua di sini gratis, dalam batas tertentu. Letakkan apa yang dipakai eksekusi itu di samping batas-batas tersebut.
       Eksekusi 2026-11-01 di runner GitHub (ledger L52) menyimpan catatannya:
   - n: 17
-    en: "61898b67413c"
+    en: "495fd3107fd7"
     id: |-
       **Lihat dulu sebelum lanjut.** Satu citra memakan 141,9 detik untuk langkah 2 sampai 9 dan folder kerja sebesar 2,43 GB
-      di runner. Di repositori, satu titik memakan 142 byte, dan satu citra, dengan sekitar 69 titik, gambarnya yang
-      berukuran 183 KB dan titik-titik ambang lebih rendah, sekitar 214 KB. Dengan satu citra setiap 6 hari, itu berarti
-      61 citra dan 13,0 MB setahun. Repositori berukuran 10,3 MB menurut hitungan GitHub, yang mencakup riwayat setiap
+      di runner. Di repositori, satu titik memakan 142 byte, dan satu citra, dengan sekitar 67 titik, gambarnya yang
+      berukuran 189 KB dan titik-titik ambang lebih rendah, sekitar 219 KB. Dengan satu citra setiap 6 hari, itu berarti
+      61 citra dan 13,3 MB setahun. Repositori berukuran 22,2 MB menurut hitungan GitHub, yang mencakup riwayat setiap
       berkas, jadi lihatlah angka itu sekali sebulan, bukan menghitungnya sendiri.
 
       | Batas | Sumber | Apa yang dipakai pipeline ini |
@@ -143,8 +144,8 @@ cells:
       | disk 14 GB di runner | G1 | folder kerja 2,43 GB per citra, dan eksekusi itu menyimpan folder setiap citra: tiga citra memerlukan sekitar 7,3 GB; 9,6 GB masih kosong dengan satu citra |
       | log disimpan 90 hari secara bawaan; `run.json` disimpan 30 hari (`ships.yml`) | G8 | commit ke `inputs/history` tetap ada |
       | menjalankan ulang eksekusi yang gagal dalam 30 hari | GitHub Docs | bagian 7 |
-      | repositori idealnya di bawah 1 GB | G11 | 10,3 MB sekarang; riwayat bertambah sekitar 13,0 MB setahun |
-      | situs yang diterbitkan paling besar 1 GB | G6 | data peta 5,7 MB di Bab 8 |
+      | repositori idealnya di bawah 1 GB | G11 | 22,2 MB sekarang; riwayat bertambah sekitar 13,3 MB setahun |
+      | situs yang diterbitkan paling besar 1 GB | G6 | data peta 8,9 MB di Bab 8 |
       | CDSE: 12 TB sebulan, 2.000 permintaan S3 per menit | S8 | satu citra: 552 MB dalam 276 permintaan (ledger L52); sekitar 5 citra, 2,8 GB, sebulan |
       | jadwal berhenti setelah 60 hari tanpa aktivitas | G5 | apa yang dihitung sebagai aktivitas tidak didefinisikan di halaman GitHub; lihat bagian 7 |
 
@@ -204,7 +205,7 @@ cells:
       adalah berkas yang telah diuji (Bab 7, bagian 2). Lihat apa yang dicetaknya bila ada satu yang tidak, pada salinan
       catatan dengan satu sidik jari (fingerprint) diubah:
   - n: 21
-    en: "f01a4b9c8ea1"
+    en: "c005a711f655"
     id: |-
       **Lihat dulu sebelum lanjut.** Pemeriksaan itu menyebutkan berkas yang berbeda, di sini `tools/calibrate.py`, dan
       berakhir dengan kode keluar 1. Eksekusi itu kemudian berhenti sebelum pencarian. Hanya salinan catatan yang diubah,
@@ -217,7 +218,7 @@ cells:
       berikutnya menyusul dengan sendirinya, tiga citra sekaligus. Setelah berhenti lebih dari 40 hari, mulai `ships`
       secara manual dengan "How far back to search" yang lebih panjang, misalnya 90. Citra yang lebih tua daripada citra
       terbaru di riwayat tidak pernah diambil lagi dengan sendirinya: tambahkan masing-masing dengan id-nya, sebagaimana
-      citra Juni sampai Oktober 2026 ditambahkan (Bab 7):
+      citra Januari sampai Oktober 2026 ditambahkan (Bab 7), dengan `--days` yang menjangkau sampai citra itu:
 
       ```
       python tools/run.py --work <folder> --id <scene> --days 200 --add-to-history

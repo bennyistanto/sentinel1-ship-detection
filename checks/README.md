@@ -25,7 +25,7 @@ counts once), `label`, `note`.
 
 Limits:
 
-- Labelled from the image alone, by Claude (an AI assistant) from the sheets, on 2026-12-09. The author accepted them
+- Labelled from the image alone, by an AI labeller from the sheets, on 2026-12-09. The author accepted them
   for M1 without reviewing each object. There are no ship positions (AIS) to check them against (D6).
 - One ship can be two rows (noted), and one row can be two boats close together (9 to 11).
 - Only objects that pass the brightness and contrast rule of `tools/candidates.py` are here. Weaker boats are missing.

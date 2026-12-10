@@ -120,13 +120,13 @@ cells:
 
       Bangun data peta dari riwayat, ke dalam folder sementara:
   - n: 16
-    en: "03a1dccafd7d"
+    en: "ff6cf242fa38"
     id: |-
       **Lihat dulu sebelum lanjut.** `scenes.json` memuat satu baris per citra: waktunya, lintasannya, jumlah titik (di
       sini 50), berapa di antaranya yang merupakan tempat yang berulang (7), dan berapa titik yang hanya ditemukan oleh
       ambang lebih rendah (65). Setiap titik adalah fitur GeoJSON dengan posisinya, bujur dulu, dan beberapa angka yang
-      ditampilkan popup; sekitar 190 byte per titik. Seluruh data peta, termasuk gambar-gambarnya, berukuran 5,7 MB untuk
-      29 citra.
+      ditampilkan popup; sekitar 190 byte per titik. Seluruh data peta, termasuk gambar-gambarnya, berukuran 8,9 MB untuk
+      43 citra.
 
       ## 6. Tempat yang berulang
 
@@ -186,14 +186,14 @@ cells:
       Situs, yaitu tutorial ini dan peta, diterbitkan di GitHub Pages oleh workflow-nya sendiri, `pages`. Baca kapan
       workflow itu berjalan dan apa yang dilakukannya:
   - n: 25
-    en: "040539750c51"
+    en: "b7946161e78d"
     id: |-
       **Lihat dulu sebelum lanjut.** `pages` berjalan setelah setiap eksekusi `ships`, apa pun hasilnya, dan setelah push
       yang mengubah tutorial, peta, atau riwayat. Push oleh token milik eksekusi terjadwal itu sendiri tidak memulai workflow
       apa pun (sumber keputusan G13), itulah sebabnya `pages` justru mengikuti `ships`. Job build hanya dapat membaca
       repositori; hanya job deploy yang boleh menulis ke Pages, melalui dua action yang disediakan GitHub untuk workflow
       kustom ("The `deploy-pages` action handles the necessary setup for deploying artifacts", GitHub Docs). Data peta
-      berukuran 5,7 MB, jauh di bawah 1 GB yang boleh ditampung sebuah situs Pages (G6).
+      berukuran 8,9 MB, jauh di bawah 1 GB yang boleh ditampung sebuah situs Pages (G6).
 
       ## 10. Melihat peta di komputer Anda sendiri
 

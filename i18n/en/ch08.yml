@@ -113,12 +113,12 @@ cells:
 
       Build the data of the map from the history, into the scratch folder:
   - n: 16
-    en: "03a1dccafd7d"
+    en: "ff6cf242fa38"
     text: |-
       **Look before moving on.** `scenes.json` holds one row per scene: the time, the pass, the number of points (50
       here), how many are recurring places (7) and how many points only the lower threshold found (65). Each point is a
       GeoJSON feature with its position, longitude first, and the few numbers the popup shows; about 190 bytes a point. The
-      whole data of the map, pictures included, is 5.7 MB for 29 scenes.
+      whole data of the map, pictures included, is 8.9 MB for 43 scenes.
 
       ## 6. Places that come back
 
@@ -174,13 +174,13 @@ cells:
       The site, this tutorial and the map, is published on GitHub Pages by its own workflow, `pages`. Read when it runs and
       what it does:
   - n: 25
-    en: "040539750c51"
+    en: "b7946161e78d"
     text: |-
       **Look before moving on.** `pages` runs after every run of `ships`, whatever its result, and after a push that
       changes the tutorial, the map or the history. A push by the scheduled run's own token starts no workflow (decision
       source G13), which is why `pages` follows `ships` instead. The build job can only read the repository; only the
       deploy job may write to Pages, through the two actions GitHub provides for a custom workflow ("The `deploy-pages`
-      action handles the necessary setup for deploying artifacts", GitHub Docs). The data of the map is 5.7 MB, far below
+      action handles the necessary setup for deploying artifacts", GitHub Docs). The data of the map is 8.9 MB, far below
       the 1 GB a Pages site may hold (G6).
 
       ## 10. See the map on your own computer

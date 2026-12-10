@@ -86,22 +86,24 @@ cells:
       (decision source G4), and turns a schedule off after 60 days without activity in a public repository (G5). The age of
       the newest scene catches both. How old may it be? Measure the gaps between the scenes of the history:
   - n: 11
-    en: "daa55acf8c5d"
+    en: "f7d771582450"
     text: |-
-      **Look before moving on.** Most gaps are 5.5 or 6.5 days: a scene every 6 days, alternating between the pass at
-      11:33 UTC and the pass at 23:03 UTC, which is why the gaps are not exactly 6. The gap of 7.0 days is in June, where
-      the scenes of Sentinel-1A end and those of Sentinel-1D begin. Two gaps are 12 days, in June and in October.
+      **Look before moving on.** Since late June most gaps are 5.5 or 6.5 days: a scene every 6 days, alternating between
+      the pass at 11:33 UTC and the pass at 23:03 UTC, which is why the gaps are not exactly 6. The gap of 7.0 days is in
+      June, where the scenes of Sentinel-1A end and those of Sentinel-1D begin. Before it, from January to June, the
+      ascending scenes of Sentinel-1A came every 12 days, with one descending scene on 2026-04-04: 13 of the 14 gaps of 12
+      days are there, and the last is in October.
 
       Were the long gaps missed by the run, or never in the catalogue? Search the catalogue over each, as Chapter 1 did
       (no account needed):
   - n: 13
-    en: "f4f7b0369c8a"
+    en: "f999a7b6ca4d"
     text: |-
-      **Look before moving on.** Neither 12-day gap holds a scene in the catalogue: no pass covered the box in those days,
-      and the run lost nothing. A check of the age of the newest scene would still have warned in both. A warning means
+      **Look before moving on.** None of the 12-day gaps holds a scene in the catalogue: no pass covered the box in those
+      days, and the run lost nothing. A check of the age of the newest scene would still have warned in each. A warning means
       "look", and this search tells whether there is anything to catch up.
 
-      So a check can be simple. The longest regular gap is 6.5 days; add the time a scene takes to reach the catalogue (up
+      So a check can be simple. Since late June the longest regular gap is 6.5 days; add the time a scene takes to reach the catalogue (up
       to 5.6 h, ledger L49) and the wait for the next run (up to 12 h), and the newest scene should be at most about 7.2
       days old. Older than 7.5 days means a scene was missed, or never came. Add the runs: when did the last one start, and
       did the newest end well?
@@ -117,11 +119,11 @@ cells:
       Everything here is free, within limits. Put what the run uses next to them. The run of 2026-11-01 on GitHub's runner
       (ledger L52) kept its record:
   - n: 17
-    en: "61898b67413c"
+    en: "495fd3107fd7"
     text: |-
       **Look before moving on.** One scene takes 141.9 s for steps 2 to 9 and a work folder of 2.43 GB on the runner. In the
-      repository a point costs 142 bytes, and a scene, with about 69 points, its image of 183 KB and the points of the lower
-      threshold, about 214 KB. At one scene every 6 days that is 61 scenes and 13.0 MB a year. The repository is 10.3 MB as
+      repository a point costs 142 bytes, and a scene, with about 67 points, its image of 189 KB and the points of the lower
+      threshold, about 219 KB. At one scene every 6 days that is 61 scenes and 13.3 MB a year. The repository is 22.2 MB as
       GitHub counts it, which includes the history of every file, so look at that number once a month rather than
       working it out.
 
@@ -132,8 +134,8 @@ cells:
       | 14 GB of disk on the runner | G1 | 2.43 GB of work folder a scene, and the run keeps each scene's folder: three scenes need about 7.3 GB; 9.6 GB were still free with one |
       | logs kept 90 days by default; `run.json` kept 30 days (`ships.yml`) | G8 | the commit to `inputs/history` stays |
       | re-run a failed run within 30 days | GitHub Docs | section 7 |
-      | repository ideally under 1 GB | G11 | 10.3 MB now; the history adds about 13.0 MB a year |
-      | published site at most 1 GB | G6 | the data of the map was 5.7 MB in Chapter 8 |
+      | repository ideally under 1 GB | G11 | 22.2 MB now; the history adds about 13.3 MB a year |
+      | published site at most 1 GB | G6 | the data of the map was 8.9 MB in Chapter 8 |
       | CDSE: 12 TB a month, 2000 S3 requests a minute | S8 | one scene: 552 MB in 276 requests (ledger L52); about 5 scenes, 2.8 GB, a month |
       | a schedule stops after 60 days without activity | G5 | what counts as activity is not defined on GitHub's page; see section 7 |
 
@@ -189,7 +191,7 @@ cells:
       ones that were tested (Chapter 7, section 2). See what it prints when one is not, on a copy of the record with one
       fingerprint changed:
   - n: 21
-    en: "f01a4b9c8ea1"
+    en: "c005a711f655"
     text: |-
       **Look before moving on.** The check names the file that differs, `tools/calibrate.py` here, and ends with exit code
       1. The run then stops before the search. Only the copy of the record was changed, not the file. If you change the
@@ -200,7 +202,7 @@ cells:
       run, searching the last 40 days. After a stop of a few weeks the next runs catch up by themselves, three scenes at a
       time. After a stop longer than 40 days, start `ships` by hand with a longer "How far back to search", for example 90.
       Scenes older than the newest in the history are never taken again by themselves: add each with its id, as the
-      scenes of June to October 2026 were added (Chapter 7):
+      scenes of January to October 2026 were added (Chapter 7), with `--days` reaching back to the scene:
 
       ```
       python tools/run.py --work <folder> --id <scene> --days 200 --add-to-history

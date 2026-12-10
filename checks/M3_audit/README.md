@@ -1,10 +1,10 @@
 # Reviewer files of the M3 audit
 
 Scripts and outputs of the three reviewers of `checks/M3_audit.md` (folders `A_B` method and evaluation, `C` code, `D`
-claims) and of the coordinator (`coordinator`), copied from the session scratchpad on 2026-12-09 so they are not lost.
+claims) and of the coordinator (`coordinator`), copied from a temporary working folder on 2026-12-09 so they are not lost.
 They are evidence, kept as run, not maintained tools.
 
-- Paths inside them point where they ran: the session scratchpad (`C:/TEMP/claude/s/478285046627/scratchpad/audit_M3_X/`),
+- Paths inside them point where they ran: a temporary working folder (`C:/TEMP/claude/s/478285046627/scratchpad/audit_M3_X/`),
   the local run on `H:/temp/s1-data/m3/run1/` and the runner artifacts on `H:/temp/s1-data/m3/runner_48260163905/`.
   To rerun, change those paths.
 - Not copied: the copies of the history and of `targets.gpkg` that C tested on, its synthetic raster `partial.tif`,

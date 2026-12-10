@@ -9,7 +9,7 @@ comments:
   "# YAML 1.1 reads the key `on` as the value true": "# YAML 1.1 membaca kunci `on` sebagai nilai true"
   "# h, the latest publication of the 11 scenes (ledger L49)": "# jam, publikasi paling lambat dari 11 citra (ledger L49)"
   "#| fig-alt: \"Two horizontal bar charts of the 13 steps of one scene on the runner. Left, seconds: the four calibration steps take 20 to 25 s each, the four georeferencing steps 6 to 8 s, detection 16 s, points 5 s, the land steps under 3 s. Right, the work folder after each step grows from 334 MB to 2,428 MB, mostly during calibration and georeferencing.\"": "#| fig-alt: \"Dua diagram batang horizontal dari 13 langkah satu citra di runner. Kiri, detik: keempat langkah kalibrasi masing-masing memakan 20 sampai 25 detik, keempat langkah georeferensi 6 sampai 8 detik, deteksi 16 detik, titik 5 detik, langkah-langkah daratan di bawah 3 detik. Kanan, folder kerja setelah setiap langkah bertambah dari 334 MB menjadi 2.428 MB, sebagian besar selama kalibrasi dan georeferensi.\""
-  "#| fig-alt: \"Bar chart of points per scene against date, June to December 2026: ascending (blue) and descending (orange) scenes alternating every 5.5 to 7 days, with gaps of 12 days in June and October; 38 to 134 points each, the largest the ascending scene of 2026-11-07.\"": "#| fig-alt: \"Diagram batang jumlah titik per citra menurut tanggal, Juni sampai Desember 2026: citra lintasan naik (biru) dan turun (oranye) bergantian setiap 5,5 sampai 7 hari, dengan jeda 12 hari pada Juni dan Oktober; masing-masing 38 sampai 134 titik, yang terbesar adalah citra lintasan naik 2026-11-07.\""
+  "#| fig-alt: \"Bar chart of points per scene against date, January to December 2026: until June one ascending scene (blue) every 12 days, with one descending scene (orange) on 2026-04-04; from late June ascending and descending scenes alternating every 5.5 to 7 days, with a gap of 12 days in October; 36 to 134 points each, the fewest the descending scene of 2026-04-04, the most the ascending scene of 2026-11-07.\"": "#| fig-alt: \"Diagram batang jumlah titik per citra terhadap tanggal, Januari sampai Desember 2026: sampai Juni satu citra naik (biru) setiap 12 hari, dengan satu citra turun (oranye) pada 2026-04-04; sejak akhir Juni citra naik dan turun bergantian setiap 5,5 sampai 7 hari, dengan selang 12 hari di bulan Oktober; 36 sampai 134 titik per citra, paling sedikit citra turun 2026-04-04, paling banyak citra naik 2026-11-07.\""
 cells:
   - n: 0
     en: "42054f6245f5"
@@ -180,15 +180,16 @@ cells:
       Riwayat terdiri atas tiga berkas CSV dan satu folder gambar, yang di-commit ke `main` oleh eksekusi itu (keputusan D5,
       D8):
   - n: 21
-    en: "130116509e65"
+    en: "caa0f0fd3b42"
     id: |-
-      **Lihat dulu sebelum lanjut.** 29 citra sejauh ini, 2.014 titik, sekitar 140 byte per titik: dengan sekitar 60
+      **Lihat dulu sebelum lanjut.** 43 citra sejauh ini, 2.881 titik, sekitar 140 byte per titik: dengan sekitar 60
       citra setahun, tabel-tabelnya bertambah jauh di bawah satu megabyte per tahun; gambar-gambarnya, masing-masing
-      sekitar 180 KB, merupakan sebagian besar ukurannya: sekitar 11 MB setahun (Bab 9 mengukurnya bersama titik-titik
-      ambang lebih rendah). Eksekusi terjadwal dimulai pada 2026-12-09. Sebelum itu, citra-citra November dan
-      Desember diproses secara manual (ledger L36, L46, L52), dan citra Juni sampai Oktober ditambahkan kemudian, satu
-      per satu dengan
-      `tools/run.py --id <scene> --days 200 --add-to-history`, langkah-langkah beku yang sama (ledger L83).
+      sekitar 190 KB, merupakan sebagian besar ukurannya: sekitar 11,5 MB setahun (Bab 9 mengukurnya bersama titik-titik
+      ambang lebih rendah). Jadwalnya dimulai pada 2026-12-09. Sebelum itu, citra-citra November dan
+      Desember diproses secara manual (ledger L36, L46, L52), dan citra Juni sampai Oktober, lalu citra Januari sampai Mei,
+      ditambahkan kemudian, satu per satu dengan
+      `tools/run.py --id <scene> --days 200 --add-to-history` (`--days 365` untuk citra yang lebih lama), langkah-langkah
+      beku yang sama (ledger L83, L93).
 
       Setiap titik juga mendapat penanda bila terletak di tempat yang berulang: dengan $W$ 10 citra sebelumnya yang
       terbaru dengan arah lintasan yang sama, sebuah titik diberi penanda bila setidaknya 3 dari citra-citra $W$ dan citra

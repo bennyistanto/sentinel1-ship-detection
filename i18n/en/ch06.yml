@@ -321,15 +321,16 @@ cells:
       of machine learning are: most of those the labellers accepted (224 of 384) are not in the list of Global Fishing
       Watch, so they are small or not vessels at all, or they are not there.
   - n: 42
-    en: "ea83d282966c"
+    en: "33ebe90b911a"
     text: |-
       ### More scenes
 
-      Four scenes are few. The history of the daily run (Chapter 7) now holds every scene from June 2026, and the scenes of
-      June to October were processed after the detector was frozen, so nothing was tuned on them (ledger L83). Their
-      machine learning points are in `checks/ML_backfill/points.csv`, made by `tools/ml_detect.py` with the forest trained
-      on the whole table of Chapter 5, and the points of the lower threshold in `inputs/history/low_points.csv`. Compare both methods with Global Fishing Watch on every one of these scenes that the
-      download covers. One acquisition, 2026-08-27, comes in the download as two products of the same picture, with
+      Four scenes are few. The history of the daily run (Chapter 7) now holds every scene from January 2026, and the scenes
+      of January to October were processed after the detector was frozen, so nothing was tuned on them (ledger L83, L93).
+      The machine learning points of the scenes of June to October are in `checks/ML_backfill/points.csv`, made by
+      `tools/ml_detect.py` with the forest trained on the whole table of Chapter 5, and the points of the lower threshold
+      of every scene in `inputs/history/low_points.csv`. Compare both methods with Global Fishing Watch on every scene of
+      June to October that the download covers. One acquisition, 2026-08-27, comes in the download as two products of the same picture, with
       almost the same detections; keep the first:
   - n: 44
     en: "4b573747717f"
